@@ -1,0 +1,4 @@
+variant,protocol_version,backend,model,tasks,first_attempt_success_rate,final_success_rate,conclusion_accuracy,total_time_s,mean_time_s,total_tokens,estimated_cost_usd,failed_attempts
+baseline,2.0,workflow,none,4,1.0,1.0,1.0,1.1394635649999145,0.28486589124997863,0,0.0,0
+single,2.0,demo,deterministic-fixtures,4,1.0,1.0,1.0,1.1397690899998452,0.2849422724999613,0,0.0,0
+mas,2.0,demo,deterministic-fixtures,4,1.0,1.0,1.0,1.1366712690000895,0.2841678172500224,0,0.0,0
