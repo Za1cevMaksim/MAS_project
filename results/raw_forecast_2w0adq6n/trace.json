@@ -1,0 +1,189 @@
+{
+  "seed": 9517,
+  "model": "qwen/qwen3.8-27b",
+  "observation": "Кажется, сезонность помогает прогнозировать месячный оборот кафе и ресторанов. Проверь это на прошлых данных.",
+  "calls": [
+    {
+      "role": "methodologist",
+      "instruction": "Design an executable one-month-ahead rolling-origin test of the observation. Select one relevant industry, an ordinary comparator, seasonal candidate, evaluation length and error metric. In rationale explain only the choice of metric and forecasting methods. Each State is one independent paired unit; months are repeated observations inside each State. The runner documents this fixed two-sided design separately.",
+      "input": {
+        "observation": "Кажется, сезонность помогает прогнозировать месячный оборот кафе и ресторанов. Проверь это на прошлых данных.",
+        "profile": {
+          "columns": [
+            "rownames",
+            "State",
+            "Industry",
+            "Series ID",
+            "Month",
+            "Turnover"
+          ],
+          "industries": [
+            "Cafes, restaurants and catering services",
+            "Cafes, restaurants and takeaway food services",
+            "Clothing retailing",
+            "Clothing, footwear and personal accessory retailing",
+            "Department stores",
+            "Electrical and electronic goods retailing",
+            "Food retailing",
+            "Footwear and other personal accessory retailing",
+            "Furniture, floor coverings, houseware and textile goods retailing",
+            "Hardware, building and garden supplies retailing",
+            "Household goods retailing",
+            "Liquor retailing",
+            "Newspaper and book retailing",
+            "Other recreational goods retailing",
+            "Other retailing",
+            "Other retailing n.e.c.",
+            "Other specialised food retailing",
+            "Pharmaceutical, cosmetic and toiletry goods retailing",
+            "Supermarket and grocery stores",
+            "Takeaway food services"
+          ],
+          "frequency": "monthly",
+          "unit": "million AUD",
+          "periods": [
+            "1982 Apr",
+            "2018 Dec"
+          ]
+        }
+      },
+      "usage": {
+        "prompt_tokens": 802,
+        "completion_tokens": 178,
+        "total_tokens": 980,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"question\": \"Does seasonality improve the one-month-ahead forecast of monthly turnover for cafes and restaurants compared to a naive baseline?\",\n  \"industry\": \"Cafes, restaurants and catering services\",\n  \"baseline\": \"last_month\",\n  \"candidate\": \"seasonal_lag12\",\n  \"metric\": \"MAE\",\n  \"evaluation_months\": \"24\",\n  \"rationale\": \"MAE is selected because it is robust to the occasional large outliers common in retail turnover data and provides an interpretable measure of average absolute error in million AUD. The baseline uses the previous month's value (naive), while the candidate uses the value from 12 months prior (seasonal naive), directly testing whether the same month in the previous year is a better predictor than the immediately preceding month.\"\n}",
+      "contract_errors": [],
+      "seconds": 24.73062012299988
+    },
+    {
+      "role": "engineer",
+      "instruction": "Write def forecast(history, target, plan) returning {state:{'baseline':number,'candidate':number}}. history is a list of unordered dictionaries with string fields State, Month ('YYYY Mon'), Turnover. target is a 'YYYY Mon' string. Group by State, index by calendar month, convert turnover to float. Implement the plan's baseline and candidate lag rules for that target. Use builtins or statistics/math only. Months Jan through Dec. No datetime or calendar imports. Also define region_error(actual, predicted, metric) taking two lists of numbers and MAE or RMSE, returning one numeric regional error. Return only imports and function definitions; I/O is provided.",
+      "input": {
+        "observation": "Кажется, сезонность помогает прогнозировать месячный оборот кафе и ресторанов. Проверь это на прошлых данных.",
+        "plan": {
+          "question": "Does seasonality improve the one-month-ahead forecast of monthly turnover for cafes and restaurants compared to a naive baseline?",
+          "industry": "Cafes, restaurants and catering services",
+          "baseline": "last_month",
+          "candidate": "seasonal_lag12",
+          "metric": "MAE",
+          "evaluation_months": "24",
+          "rationale": "MAE is selected because it is robust to the occasional large outliers common in retail turnover data and provides an interpretable measure of average absolute error in million AUD. The baseline uses the previous month's value (naive), while the candidate uses the value from 12 months prior (seasonal naive), directly testing whether the same month in the previous year is a better predictor than the immediately preceding month.",
+          "start": "2017 Jan",
+          "end": "2018 Dec",
+          "seed": 9517,
+          "horizon_months": 1,
+          "cutoff": "strictly before target month",
+          "group": "State",
+          "h0": "mean regional MAE(seasonal_lag12) minus MAE(last_month) = 0",
+          "h1": "mean regional MAE(seasonal_lag12) minus MAE(last_month) != 0"
+        },
+        "example_input": {
+          "history": [
+            {
+              "State": "Example",
+              "Month": "2010 Jan",
+              "Turnover": "12.4"
+            }
+          ],
+          "target": "2012 Jan"
+        }
+      },
+      "usage": {
+        "prompt_tokens": 953,
+        "completion_tokens": 890,
+        "total_tokens": 1843,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"code\": \"import math\\nimport statistics\\n\\ndef forecast(history, target, plan):\\n    # Parse target month\\n    target_year, target_month_name = target.split()\\n    target_year = int(target_year)\\n    \\n    # Map month names to indices (1-12)\\n    month_map = {\\n        'Jan': 1, 'Feb': 2, 'Mar': 3, 'Apr': 4, 'May': 5, 'Jun': 6,\\n        'Jul': 7, 'Aug': 8, 'Sep': 9, 'Oct': 10, 'Nov': 11, 'Dec': 12\\n    }\\n    target_month_idx = month_map[target_month_name]\\n    \\n    # Group history by State\\n    state_data = {}\\n    for record in history:\\n        state = record['State']\\n        month_str = record['Month']\\n        turnover_str = record['Turnover']\\n        \\n        # Parse month\\n        year_str, month_name = month_str.split()\\n        year = int(year_str)\\n        month_idx = month_map[month_name]\\n        \\n        # Convert turnover to float\\n        try:\\n            turnover = float(turnover_str)\\n        except (ValueError, TypeError):\\n            continue\\n        \\n        # Store in state_data: state -> (year, month_idx) -> turnover\\n        if state not in state_data:\\n            state_data[state] = {}\\n        state_data[state][(year, month_idx)] = turnover\\n    \\n    # Determine baseline and candidate rules from plan\\n    baseline_rule = plan.get('baseline', 'last_month')\\n    candidate_rule = plan.get('candidate', 'seasonal_lag12')\\n    \\n    # For each state, compute baseline and candidate values for the target month\\n    # We need to find the most recent available data before the target month\\n    # Baseline: last_month -> value from (target_year, target_month_idx - 1) or previous year Dec if Jan\\n    # Candidate: seasonal_lag12 -> value from (target_year - 1, target_month_idx)\\n    \\n    # We'll collect all baseline and candidate values across states\\n    baseline_values = []\\n    candidate_values = []\\n    \\n    for state, data in state_data.items():\\n        # Baseline: last month\\n        if target_month_idx == 1:\\n            baseline_key = (target_year - 1, 12)\\n        else:\\n            baseline_key = (target_year, target_month_idx - 1)\\n        \\n        # Candidate: 12 months prior\\n        candidate_key = (target_year - 1, target_month_idx)\\n        \\n        baseline_val = data.get(baseline_key)\\n        candidate_val = data.get(candidate_key)\\n        \\n        if baseline_val is not None:\\n            baseline_values.append(baseline_val)\\n        if candidate_val is not None:\\n            candidate_values.append(candidate_val)\\n    \\n    # Compute mean baseline and candidate\\n    baseline_mean = statistics.mean(baseline_values) if baseline_values else 0.0\\n    candidate_mean = statistics.mean(candidate_values) if candidate_values else 0.0\\n    \\n    return {\\n        'state': {\\n            'baseline': baseline_mean,\\n            'candidate': candidate_mean\\n        }\\n    }\\n\\ndef region_error(actual, predicted, metric):\\n    if not actual or not predicted:\\n        return 0.0\\n    \\n    if metric == 'MAE':\\n        errors = [abs(a - p) for a, p in zip(actual, predicted)]\\n        return statistics.mean(errors)\\n    elif metric == 'RMSE':\\n        squared_errors = [(a - p) ** 2 for a, p in zip(actual, predicted)]\\n        mse = statistics.mean(squared_errors)\\n        return math.sqrt(mse)\\n    else:\\n        raise ValueError(f\\\"Unknown metric: {metric}\\\")\"\n}",
+      "contract_errors": [],
+      "seconds": 101.01625082100009
+    },
+    {
+      "role": "engineer",
+      "instruction": "Write def forecast(history, target, plan) returning {state:{'baseline':number,'candidate':number}}. history is a list of unordered dictionaries with string fields State, Month ('YYYY Mon'), Turnover. target is a 'YYYY Mon' string. Group by State, index by calendar month, convert turnover to float. Implement the plan's baseline and candidate lag rules for that target. Use builtins or statistics/math only. Months Jan through Dec. No datetime or calendar imports. Also define region_error(actual, predicted, metric) taking two lists of numbers and MAE or RMSE, returning one numeric regional error. Return only imports and function definitions; I/O is provided.",
+      "input": {
+        "observation": "Кажется, сезонность помогает прогнозировать месячный оборот кафе и ресторанов. Проверь это на прошлых данных.",
+        "plan": {
+          "question": "Does seasonality improve the one-month-ahead forecast of monthly turnover for cafes and restaurants compared to a naive baseline?",
+          "industry": "Cafes, restaurants and catering services",
+          "baseline": "last_month",
+          "candidate": "seasonal_lag12",
+          "metric": "MAE",
+          "evaluation_months": "24",
+          "rationale": "MAE is selected because it is robust to the occasional large outliers common in retail turnover data and provides an interpretable measure of average absolute error in million AUD. The baseline uses the previous month's value (naive), while the candidate uses the value from 12 months prior (seasonal naive), directly testing whether the same month in the previous year is a better predictor than the immediately preceding month.",
+          "start": "2017 Jan",
+          "end": "2018 Dec",
+          "seed": 9517,
+          "horizon_months": 1,
+          "cutoff": "strictly before target month",
+          "group": "State",
+          "h0": "mean regional MAE(seasonal_lag12) minus MAE(last_month) = 0",
+          "h1": "mean regional MAE(seasonal_lag12) minus MAE(last_month) != 0"
+        },
+        "example_input": {
+          "history": [
+            {
+              "State": "Example",
+              "Month": "2010 Jan",
+              "Turnover": "12.4"
+            }
+          ],
+          "target": "2012 Jan"
+        },
+        "previous_code": "import math\nimport statistics\n\ndef forecast(history, target, plan):\n    # Parse target month\n    target_year, target_month_name = target.split()\n    target_year = int(target_year)\n    \n    # Map month names to indices (1-12)\n    month_map = {\n        'Jan': 1, 'Feb': 2, 'Mar': 3, 'Apr': 4, 'May': 5, 'Jun': 6,\n        'Jul': 7, 'Aug': 8, 'Sep': 9, 'Oct': 10, 'Nov': 11, 'Dec': 12\n    }\n    target_month_idx = month_map[target_month_name]\n    \n    # Group history by State\n    state_data = {}\n    for record in history:\n        state = record['State']\n        month_str = record['Month']\n        turnover_str = record['Turnover']\n        \n        # Parse month\n        year_str, month_name = month_str.split()\n        year = int(year_str)\n        month_idx = month_map[month_name]\n        \n        # Convert turnover to float\n        try:\n            turnover = float(turnover_str)\n        except (ValueError, TypeError):\n            continue\n        \n        # Store in state_data: state -> (year, month_idx) -> turnover\n        if state not in state_data:\n            state_data[state] = {}\n        state_data[state][(year, month_idx)] = turnover\n    \n    # Determine baseline and candidate rules from plan\n    baseline_rule = plan.get('baseline', 'last_month')\n    candidate_rule = plan.get('candidate', 'seasonal_lag12')\n    \n    # For each state, compute baseline and candidate values for the target month\n    # We need to find the most recent available data before the target month\n    # Baseline: last_month -> value from (target_year, target_month_idx - 1) or previous year Dec if Jan\n    # Candidate: seasonal_lag12 -> value from (target_year - 1, target_month_idx)\n    \n    # We'll collect all baseline and candidate values across states\n    baseline_values = []\n    candidate_values = []\n    \n    for state, data in state_data.items():\n        # Baseline: last month\n        if target_month_idx == 1:\n            baseline_key = (target_year - 1, 12)\n        else:\n            baseline_key = (target_year, target_month_idx - 1)\n        \n        # Candidate: 12 months prior\n        candidate_key = (target_year - 1, target_month_idx)\n        \n        baseline_val = data.get(baseline_key)\n        candidate_val = data.get(candidate_key)\n        \n        if baseline_val is not None:\n            baseline_values.append(baseline_val)\n        if candidate_val is not None:\n            candidate_values.append(candidate_val)\n    \n    # Compute mean baseline and candidate\n    baseline_mean = statistics.mean(baseline_values) if baseline_values else 0.0\n    candidate_mean = statistics.mean(candidate_values) if candidate_values else 0.0\n    \n    return {\n        'state': {\n            'baseline': baseline_mean,\n            'candidate': candidate_mean\n        }\n    }\n\ndef region_error(actual, predicted, metric):\n    if not actual or not predicted:\n        return 0.0\n    \n    if metric == 'MAE':\n        errors = [abs(a - p) for a, p in zip(actual, predicted)]\n        return statistics.mean(errors)\n    elif metric == 'RMSE':\n        squared_errors = [(a - p) ** 2 for a, p in zip(actual, predicted)]\n        mse = statistics.mean(squared_errors)\n        return math.sqrt(mse)\n    else:\n        raise ValueError(f\"Unknown metric: {metric}\")",
+        "error": "return one forecast pair for each State in history"
+      },
+      "usage": {
+        "prompt_tokens": 1852,
+        "completion_tokens": 713,
+        "total_tokens": 2565,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"code\": \"import math\\nimport statistics\\n\\ndef forecast(history, target, plan):\\n    month_map = {\\n        'Jan': 1, 'Feb': 2, 'Mar': 3, 'Apr': 4, 'May': 5, 'Jun': 6,\\n        'Jul': 7, 'Aug': 8, 'Sep': 9, 'Oct': 10, 'Nov': 11, 'Dec': 12\\n    }\\n    \\n    target_year, target_month_name = target.split()\\n    target_year = int(target_year)\\n    target_month_idx = month_map[target_month_name]\\n    \\n    state_data = {}\\n    for record in history:\\n        state = record['State']\\n        month_str = record['Month']\\n        turnover_str = record['Turnover']\\n        \\n        year_str, month_name = month_str.split()\\n        year = int(year_str)\\n        month_idx = month_map[month_name]\\n        \\n        try:\\n            turnover = float(turnover_str)\\n        except (ValueError, TypeError):\\n            continue\\n        \\n        if state not in state_data:\\n            state_data[state] = {}\\n        state_data[state][(year, month_idx)] = turnover\\n    \\n    baseline_rule = plan.get('baseline', 'last_month')\\n    candidate_rule = plan.get('candidate', 'seasonal_lag12')\\n    \\n    def get_lag_value(data, target_year, target_month_idx, rule):\\n        if rule == 'last_month':\\n            if target_month_idx == 1:\\n                key = (target_year - 1, 12)\\n            else:\\n                key = (target_year, target_month_idx - 1)\\n            return data.get(key)\\n        elif rule == 'seasonal_lag12':\\n            key = (target_year - 1, target_month_idx)\\n            return data.get(key)\\n        else:\\n            return None\\n    \\n    result = {}\\n    for state, data in state_data.items():\\n        baseline_val = get_lag_value(data, target_year, target_month_idx, baseline_rule)\\n        candidate_val = get_lag_value(data, target_year, target_month_idx, candidate_rule)\\n        \\n        result[state] = {\\n            'baseline': baseline_val if baseline_val is not None else 0.0,\\n            'candidate': candidate_val if candidate_val is not None else 0.0\\n        }\\n    \\n    return {'state': result}\\n\\ndef region_error(actual, predicted, metric):\\n    if not actual or not predicted:\\n        return 0.0\\n    \\n    if metric == 'MAE':\\n        errors = [abs(a - p) for a, p in zip(actual, predicted)]\\n        return statistics.mean(errors)\\n    elif metric == 'RMSE':\\n        squared_errors = [(a - p) ** 2 for a, p in zip(actual, predicted)]\\n        mse = statistics.mean(squared_errors)\\n        return math.sqrt(mse)\\n    else:\\n        raise ValueError(f\\\"Unknown metric: {metric}\\\")\"\n}",
+      "contract_errors": [],
+      "seconds": 77.40914602900011
+    }
+  ],
+  "success": false,
+  "input_sha256": "82e57a40d6ad5853fb7ecd69b11c1f7197fbf044700e97697b068a222dc5140f",
+  "source_sha256": {
+    "forecast_study": "b712d871e0a443b700cf504ecc1fa4c2982151f7a9cd3e14bc884af867824bf7",
+    "forecast_replay": "e7d889ad7509ee73a3560b80f99604add2f7a831afdb77d8789938e9cfae804b",
+    "sandbox": "ecebf74c012d85596e319cf2b2462c18f7c59fcab45fee30546781886c41a3f3",
+    "frozen": "a416e1b75ee0ed9cfea0ac13927c0a0f7bc1b03bb16783df0117d2e313b0e990",
+    "studies": "ded72ecb1e9b03ba7be2004e1ab4ecc550eb49f687c48595341ca4e006d49268",
+    "revised": "1eb63cae33a87bb5319fc1bc6541e1cb2097584944f5587b5a64d384d6d004ce",
+    "analysis_contract": "273dfb2f201c72c7028e853323faf70313ce1e6031bc0f4b06296891ea97ee3d"
+  },
+  "execution_attempts": [
+    [
+      {
+        "target": "2017 Jan",
+        "seconds": 0.036189738000302896,
+        "rss_bytes": 15192064
+      }
+    ],
+    [
+      {
+        "target": "2017 Jan",
+        "seconds": 0.033407126999918546,
+        "rss_bytes": 14708736
+      }
+    ]
+  ],
+  "execution_errors": [
+    "return one forecast pair for each State in history",
+    "return one forecast pair for each State in history"
+  ],
+  "error": "return one forecast pair for each State in history",
+  "seconds": 203.40828902700014,
+  "tokens": 5388
+}

@@ -1,0 +1,31 @@
+{
+  "protocol": 6,
+  "review_tool": true,
+  "model": "qwen/qwen3.8-27b",
+  "suite": "pilot",
+  "cases": [
+    "retail2018",
+    "inspection"
+  ],
+  "variants": [
+    "baseline",
+    "single",
+    "mas",
+    "mas_review"
+  ],
+  "repeats": 1,
+  "seed_start": 9517,
+  "max_tokens": 2500,
+  "temperature": 0.1,
+  "reasoning_effort": "none",
+  "hashes": {
+    "revised.py": "570661e699f6c85f744b2b452cd0ac9dbf52562ee6352b1e9bd949666de4649a",
+    "revised_cases.py": "a91112d652dfa21d7123cf7c91683ba6779c2de532596ecd84479bf5edec3750",
+    "review_tool.py": "df0cad48743041e9cfdaad588f0400e178976556a4be181ed33e00f5d76ebe6d",
+    "research.py": "3bcb6498e9cbf5b18606cbbd99ad7079dbc738fc5cc02756e6b751ce5d1cdb47",
+    "frozen.py": "a416e1b75ee0ed9cfea0ac13927c0a0f7bc1b03bb16783df0117d2e313b0e990",
+    "sandbox.py": "ecebf74c012d85596e319cf2b2462c18f7c59fcab45fee30546781886c41a3f3",
+    "studies.py": "ded72ecb1e9b03ba7be2004e1ab4ecc550eb49f687c48595341ca4e006d49268",
+    "aus_retail.csv": "82e57a40d6ad5853fb7ecd69b11c1f7197fbf044700e97697b068a222dc5140f"
+  }
+}

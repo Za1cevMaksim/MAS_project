@@ -1,0 +1,17 @@
+{
+  "question": "Does seasonality improve the one-month-ahead forecast of monthly turnover for cafes and restaurants compared to a naive baseline?",
+  "industry": "Cafes, restaurants and catering services",
+  "baseline": "last_month",
+  "candidate": "seasonal_lag12",
+  "metric": "MAE",
+  "evaluation_months": "24",
+  "rationale": "MAE is selected because it is robust to the occasional large outliers common in retail turnover data and provides an interpretable measure of average absolute error in million AUD. The baseline uses the previous month's value (naive), while the candidate uses the value from 12 months prior (seasonal naive), directly testing whether the same month in the previous year is a better predictor than the immediately preceding month.",
+  "start": "2017 Jan",
+  "end": "2018 Dec",
+  "seed": 9517,
+  "horizon_months": 1,
+  "cutoff": "strictly before target month",
+  "group": "State",
+  "h0": "mean regional MAE(seasonal_lag12) minus MAE(last_month) = 0",
+  "h1": "mean regional MAE(seasonal_lag12) minus MAE(last_month) != 0"
+}

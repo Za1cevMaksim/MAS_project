@@ -1,0 +1,68 @@
+{
+  "variant": "mas",
+  "seed": 9517,
+  "model": "qwen/qwen3.8-27b",
+  "calls": [
+    {
+      "role": "methodologist",
+      "instruction": "Read the observation and any supplied label definition. Identify the PRIMARY decision criterion. Quote the clause specifying what determines the decision, not the secondary check, verbatim in primary_evidence. Identify the error to reduce and the population in whose members it is counted (per group). Explain the relative cost or priority of misses and false alarms in one sentence; say when it is unknown. Equal cost per item differs from equal weighting per class. If 'better' has no specified criterion, use unspecified for both fields. Use other for a specified objective outside the available choices. Do not infer priorities from prevalence. Definitions: missed_positive = a real event went undetected; false_alarm = a real negative was flagged; any_wrong_decision = either kind of wrong decision counts once per item, equivalently maximize correct decisions per item; equal_class_error = the two class-specific rates receive equal weight regardless of class sizes. Actual positives/negatives are defined by verified truth. all_observations includes both classes. Read the primary objective again, including the stated relative costs. If the requested quantity really is outside these definitions, retain other.",
+      "input": {
+        "observation": "Сколько годных изделий зря задерживает контроль? Для сравнения берите только подтверждённые годные изделия каждой площадки. Найденный брак интересует нас во вторую очередь.",
+        "label_definition": "Audited binary outcome; positive 1 denotes a defect."
+      },
+      "usage": {
+        "prompt_tokens": 1026,
+        "completion_tokens": 74,
+        "total_tokens": 1100,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"primary_evidence\": \"Найденный брак интересует нас во вторую очередь.\",\n  \"error_to_reduce\": \"false_alarm\",\n  \"denominator\": \"all_observations\",\n  \"error_cost_priority\": \"False alarms are prioritized for reduction over missed positives because the defect (positive) is of secondary interest.\"\n}",
+      "contract_errors": [],
+      "seconds": 9.76431432499885
+    },
+    {
+      "role": "methodologist",
+      "instruction": "Read the observation and any supplied label definition. Identify the PRIMARY decision criterion. Quote the clause specifying what determines the decision, not the secondary check, verbatim in primary_evidence. Identify the error to reduce and the population in whose members it is counted (per group). Explain the relative cost or priority of misses and false alarms in one sentence; say when it is unknown. Equal cost per item differs from equal weighting per class. If 'better' has no specified criterion, use unspecified for both fields. Use other for a specified objective outside the available choices. Do not infer priorities from prevalence. Definitions: missed_positive = a real event went undetected; false_alarm = a real negative was flagged; any_wrong_decision = either kind of wrong decision counts once per item, equivalently maximize correct decisions per item; equal_class_error = the two class-specific rates receive equal weight regardless of class sizes. Actual positives/negatives are defined by verified truth. all_observations includes both classes. Read the primary objective again, including the stated relative costs. If the requested quantity really is outside these definitions, retain other.",
+      "input": {
+        "observation": "Сколько годных изделий зря задерживает контроль? Для сравнения берите только подтверждённые годные изделия каждой площадки. Найденный брак интересует нас во вторую очередь.",
+        "label_definition": "Audited binary outcome; positive 1 denotes a defect.",
+        "previous": {
+          "primary_evidence": "Найденный брак интересует нас во вторую очередь.",
+          "error_to_reduce": "false_alarm",
+          "denominator": "all_observations",
+          "error_cost_priority": "False alarms are prioritized for reduction over missed positives because the defect (positive) is of secondary interest."
+        },
+        "contract_errors": [
+          "the error and reference population are inconsistent; reconsider both against the observation"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 1311,
+        "completion_tokens": 66,
+        "total_tokens": 1377,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\"primary_evidence\": \"Найденный брак интересует нас во вторую очередь.\", \"error_to_reduce\": \"missed_positive\", \"denominator\": \"all_observations\", \"error_cost_priority\": \"Missed positives are prioritized for reduction over false alarms because the defect (positive) is of primary interest.\"}",
+      "contract_errors": [],
+      "seconds": 8.103793540998595
+    }
+  ],
+  "checks": {},
+  "success": false,
+  "status": "failed",
+  "data_sha256": "d889f6f8e98aaa11ed7c85883e43c9b4fa303205463b02fce0dd92dd19ca8ff4",
+  "brief_sha256": "bc136d53f9b87229f462907fae9e8e8f97db3d27fccd2d3a1d54d2e04cd6e256",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  },
+  "error": "ValueError: the error and reference population are inconsistent; reconsider both against the observation",
+  "seconds": 17.86967554399962,
+  "tokens": 2477
+}

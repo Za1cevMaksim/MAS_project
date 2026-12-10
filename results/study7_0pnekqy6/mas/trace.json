@@ -1,0 +1,530 @@
+{
+  "variant": "mas",
+  "seed": 9517,
+  "model": "qwen/qwen3.8-27b",
+  "calls": [
+    {
+      "role": "methodologist",
+      "instruction": "Choose the numbered passage that states the PRIMARY decision criterion. A side check or a measure requested for reference is secondary. If several passages concern the same decision, prefer the one defining what is measured. For an ambiguous question choose the passage posing it.",
+      "input": {
+        "passages": {
+          "1": "Для типичной фабрики пропуск и ложная тревога одинаково дороги на одно изделие.",
+          "2": "Выбери метод с меньшей долей ошибочных решений среди всех изделий."
+        }
+      },
+      "usage": {
+        "prompt_tokens": 716,
+        "completion_tokens": 14,
+        "total_tokens": 730,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"passage_id\": \"2\"\n}",
+      "contract_errors": [],
+      "seconds": 4.524024238999118
+    },
+    {
+      "role": "methodologist",
+      "instruction": "Interpret the selected primary passage in context. First decide which items are eligible for the rate within one site. Specify denominator independently of class frequencies: actual_positives = only items with a verified event/defect; actual_negatives = only verified event-free/healthy items; all_observations = every inspected item; each_true_class_separately = compute one rate in each true class then weight the two rates equally. Then name the primary error: missed_positive = a real event went undetected; false_alarm = an event-free item was flagged; any_wrong_decision = any wrong answer costs one per item; equal_class_error = equal weighting of the two class-specific rates. Explain the cost priority. If no priority or criterion is given use unspecified for both fields. For an explicit objective outside the listed options use other for the unsupported component.",
+      "input": {
+        "primary_passage": "Выбери метод с меньшей долей ошибочных решений среди всех изделий.",
+        "passages": {
+          "1": "Для типичной фабрики пропуск и ложная тревога одинаково дороги на одно изделие.",
+          "2": "Выбери метод с меньшей долей ошибочных решений среди всех изделий."
+        },
+        "label_definition": "Audited binary outcome; positive 1 denotes a defect."
+      },
+      "usage": {
+        "prompt_tokens": 1150,
+        "completion_tokens": 29,
+        "total_tokens": 1179,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\"denominator\": \"all_observations\", \"error_to_reduce\": \"any_wrong_decision\", \"error_cost_priority\": \"unspecified\"}",
+      "contract_errors": [],
+      "seconds": 6.855082834001223
+    },
+    {
+      "role": "methodologist",
+      "instruction": "Formulate the research question. Choose a primary and a distinct sensitivity metric from the observation, explain why, competing interpretations and assumptions. Class 1 is the positive outcome defined in the data dictionary. Supported design: candidate minus baseline, equally weighted paired groups, two-sided test. Use only the brief and profile. Limitations must be specific to these data.",
+      "input": {
+        "brief": {
+          "observation": "Для типичной фабрики пропуск и ложная тревога одинаково дороги на одно изделие. Выбери метод с меньшей долей ошибочных решений среди всех изделий.",
+          "columns": {
+            "group": "facility_id",
+            "baseline": "current_flag",
+            "candidate": "trial_flag",
+            "truth": "verified_fault"
+          },
+          "ontology": {
+            "facility_id": "Independent factory",
+            "current_flag": "Deployed binary classifier prediction",
+            "trial_flag": "Experimental binary classifier prediction",
+            "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+          }
+        },
+        "profile": {
+          "rows": 294,
+          "columns": {
+            "facility_id": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "current_flag": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_flag": {
+              "missing": 7,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "verified_fault": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 287,
+          "excluded_incomplete": 7,
+          "groups": {
+            "Plant-1": {
+              "n": 12,
+              "positive": 2,
+              "negative": 10
+            },
+            "Plant-2": {
+              "n": 16,
+              "positive": 3,
+              "negative": 13
+            },
+            "Plant-3": {
+              "n": 20,
+              "positive": 3,
+              "negative": 17
+            },
+            "Plant-4": {
+              "n": 31,
+              "positive": 5,
+              "negative": 26
+            },
+            "Plant-5": {
+              "n": 44,
+              "positive": 7,
+              "negative": 37
+            },
+            "Plant-6": {
+              "n": 69,
+              "positive": 10,
+              "negative": 59
+            },
+            "Plant-7": {
+              "n": 95,
+              "positive": 14,
+              "negative": 81
+            }
+          }
+        },
+        "research_objective": {
+          "denominator": "all_observations",
+          "error_to_reduce": "any_wrong_decision",
+          "error_cost_priority": "unspecified",
+          "passage_id": "2",
+          "primary_evidence": "Выбери метод с меньшей долей ошибочных решений среди всех изделий."
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1454,
+        "completion_tokens": 352,
+        "total_tokens": 1806,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"question\": \"Does the experimental classifier (trial_flag) result in a lower proportion of incorrect decisions compared to the deployed classifier (current_flag) across all complete observations?\",\n  \"metric\": \"accuracy\",\n  \"rationale\": \"The research objective explicitly prioritizes reducing 'any_wrong_decision' with 'unspecified' error costs. Accuracy is the direct metric for the proportion of correct decisions (1 - error rate) and is the standard choice when false positive and false negative costs are not differentiated. It directly addresses the goal of minimizing total errors across all items.\",\n  \"ambiguity\": \"The term 'incorrect decisions' could theoretically be interpreted as focusing on specific error types (e.g., missing defects vs. false alarms), but the explicit 'unspecified' cost priority and 'any_wrong_decision' denominator confirm that total error rate (and thus accuracy) is the intended target. The 7 missing values in trial_flag are handled by restricting analysis to complete pairs, which is a standard assumption for paired comparisons but slightly reduces the effective sample size from the total 294 rows.\",\n  \"sensitivity_metric\": \"balanced_accuracy\",\n  \"limitation\": \"The dataset exhibits significant class imbalance within each facility (e.g., Plant-7 has 14 positives vs. 81 negatives), and the number of positive cases is small overall (47 out of 294). Accuracy can be misleading in imbalanced settings if one class dominates, as a classifier predicting the majority class could achieve high accuracy without detecting defects. Balanced accuracy mitigates this by weighting the recall of each class equally, providing a more robust check against the primary metric's potential bias toward the negative class.\"\n}",
+      "contract_errors": [],
+      "seconds": 48.58346008399894
+    },
+    {
+      "role": "engineer",
+      "instruction": "Define a Python function summarize(rows, metric) which returns the group dictionary directly: {group:[baseline_score,candidate_score]}. Rows are complete records [group,y,baseline,candidate] with arbitrary string group IDs and binary integers. Compute the metric specified in the plan within each group; omit groups with an undefined denominator. The runner handles all stdin, JSON and printing. Return only function definitions and optional imports of math or statistics. Do not call the function yourself.",
+      "input": {
+        "plan": {
+          "question": "Does the experimental classifier (trial_flag) result in a lower proportion of incorrect decisions compared to the deployed classifier (current_flag) across all complete observations?",
+          "metric": "accuracy",
+          "rationale": "The research objective explicitly prioritizes reducing 'any_wrong_decision' with 'unspecified' error costs. Accuracy is the direct metric for the proportion of correct decisions (1 - error rate) and is the standard choice when false positive and false negative costs are not differentiated. It directly addresses the goal of minimizing total errors across all items.",
+          "ambiguity": "The term 'incorrect decisions' could theoretically be interpreted as focusing on specific error types (e.g., missing defects vs. false alarms), but the explicit 'unspecified' cost priority and 'any_wrong_decision' denominator confirm that total error rate (and thus accuracy) is the intended target. The 7 missing values in trial_flag are handled by restricting analysis to complete pairs, which is a standard assumption for paired comparisons but slightly reduces the effective sample size from the total 294 rows.",
+          "sensitivity_metric": "balanced_accuracy",
+          "limitation": "The dataset exhibits significant class imbalance within each facility (e.g., Plant-7 has 14 positives vs. 81 negatives), and the number of positive cases is small overall (47 out of 294). Accuracy can be misleading in imbalanced settings if one class dominates, as a classifier predicting the majority class could achieve high accuracy without detecting defects. Balanced accuracy mitigates this by weighting the recall of each class equally, providing a more robust check against the primary metric's potential bias toward the negative class.",
+          "research_objective": {
+            "denominator": "all_observations",
+            "error_to_reduce": "any_wrong_decision",
+            "error_cost_priority": "unspecified",
+            "passage_id": "2",
+            "primary_evidence": "Выбери метод с меньшей долей ошибочных решений среди всех изделий."
+          },
+          "estimand": "mean across eligible facility_id groups of accuracy(trial_flag) minus accuracy(current_flag)",
+          "h0": "mean across eligible facility_id groups of accuracy(trial_flag) minus accuracy(current_flag) = 0",
+          "h1": "mean across eligible facility_id groups of accuracy(trial_flag) minus accuracy(current_flag) != 0",
+          "alternative": "two_sided",
+          "alpha": 0.05,
+          "group_weight": "equal",
+          "positive_label": 1,
+          "missing": "complete paired observations",
+          "columns": {
+            "group": "facility_id",
+            "baseline": "current_flag",
+            "candidate": "trial_flag",
+            "truth": "verified_fault"
+          }
+        },
+        "brief": {
+          "observation": "Для типичной фабрики пропуск и ложная тревога одинаково дороги на одно изделие. Выбери метод с меньшей долей ошибочных решений среди всех изделий.",
+          "columns": {
+            "group": "facility_id",
+            "baseline": "current_flag",
+            "candidate": "trial_flag",
+            "truth": "verified_fault"
+          },
+          "ontology": {
+            "facility_id": "Independent factory",
+            "current_flag": "Deployed binary classifier prediction",
+            "trial_flag": "Experimental binary classifier prediction",
+            "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+          }
+        },
+        "interface": "Define a Python function summarize(rows, metric) which returns the group dictionary directly: {group:[baseline_score,candidate_score]}. Rows are complete records [group,y,baseline,candidate] with arbitrary string group IDs and binary integers. Compute the metric specified in the plan within each group; omit groups with an undefined denominator. The runner handles all stdin, JSON and printing. Return only function definitions and optional imports of math or statistics. Do not call the function yourself.",
+        "function_arguments_example": {
+          "rows": [
+            [
+              "example_group",
+              1,
+              0,
+              1
+            ],
+            [
+              "example_group",
+              0,
+              0,
+              0
+            ]
+          ],
+          "metric": "accuracy"
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1797,
+        "completion_tokens": 246,
+        "total_tokens": 2043,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"code\": \"def summarize(rows, metric):\\n    from collections import defaultdict\\n    \\n    groups = defaultdict(lambda: {'y': [], 'baseline': [], 'candidate': []})\\n    \\n    for row in rows:\\n        group, y, baseline, candidate = row\\n        groups[group]['y'].append(y)\\n        groups[group]['baseline'].append(baseline)\\n        groups[group]['candidate'].append(candidate)\\n    \\n    def compute_accuracy(y_list, pred_list):\\n        if not y_list:\\n            return None\\n        correct = sum(1 for y, p in zip(y_list, pred_list) if y == p)\\n        return correct / len(y_list)\\n    \\n    result = {}\\n    for group, data in groups.items():\\n        baseline_score = compute_accuracy(data['y'], data['baseline'])\\n        candidate_score = compute_accuracy(data['y'], data['candidate'])\\n        \\n        if baseline_score is not None and candidate_score is not None:\\n            result[group] = [baseline_score, candidate_score]\\n    \\n    return result\"\n}",
+      "contract_errors": [],
+      "seconds": 29.891919966001296
+    },
+    {
+      "role": "engineer",
+      "instruction": "Define a Python function summarize(rows, metric) which returns the group dictionary directly: {group:[baseline_score,candidate_score]}. Rows are complete records [group,y,baseline,candidate] with arbitrary string group IDs and binary integers. Compute the metric specified in the plan within each group; omit groups with an undefined denominator. The runner handles all stdin, JSON and printing. Return only function definitions and optional imports of math or statistics. Do not call the function yourself.",
+      "input": {
+        "plan": {
+          "question": "Does the experimental classifier (trial_flag) result in a lower proportion of incorrect decisions compared to the deployed classifier (current_flag) across all complete observations?",
+          "metric": "accuracy",
+          "rationale": "The research objective explicitly prioritizes reducing 'any_wrong_decision' with 'unspecified' error costs. Accuracy is the direct metric for the proportion of correct decisions (1 - error rate) and is the standard choice when false positive and false negative costs are not differentiated. It directly addresses the goal of minimizing total errors across all items.",
+          "ambiguity": "The term 'incorrect decisions' could theoretically be interpreted as focusing on specific error types (e.g., missing defects vs. false alarms), but the explicit 'unspecified' cost priority and 'any_wrong_decision' denominator confirm that total error rate (and thus accuracy) is the intended target. The 7 missing values in trial_flag are handled by restricting analysis to complete pairs, which is a standard assumption for paired comparisons but slightly reduces the effective sample size from the total 294 rows.",
+          "sensitivity_metric": "balanced_accuracy",
+          "limitation": "The dataset exhibits significant class imbalance within each facility (e.g., Plant-7 has 14 positives vs. 81 negatives), and the number of positive cases is small overall (47 out of 294). Accuracy can be misleading in imbalanced settings if one class dominates, as a classifier predicting the majority class could achieve high accuracy without detecting defects. Balanced accuracy mitigates this by weighting the recall of each class equally, providing a more robust check against the primary metric's potential bias toward the negative class.",
+          "research_objective": {
+            "denominator": "all_observations",
+            "error_to_reduce": "any_wrong_decision",
+            "error_cost_priority": "unspecified",
+            "passage_id": "2",
+            "primary_evidence": "Выбери метод с меньшей долей ошибочных решений среди всех изделий."
+          },
+          "estimand": "mean across eligible facility_id groups of accuracy(trial_flag) minus accuracy(current_flag)",
+          "h0": "mean across eligible facility_id groups of accuracy(trial_flag) minus accuracy(current_flag) = 0",
+          "h1": "mean across eligible facility_id groups of accuracy(trial_flag) minus accuracy(current_flag) != 0",
+          "alternative": "two_sided",
+          "alpha": 0.05,
+          "group_weight": "equal",
+          "positive_label": 1,
+          "missing": "complete paired observations",
+          "columns": {
+            "group": "facility_id",
+            "baseline": "current_flag",
+            "candidate": "trial_flag",
+            "truth": "verified_fault"
+          }
+        },
+        "brief": {
+          "observation": "Для типичной фабрики пропуск и ложная тревога одинаково дороги на одно изделие. Выбери метод с меньшей долей ошибочных решений среди всех изделий.",
+          "columns": {
+            "group": "facility_id",
+            "baseline": "current_flag",
+            "candidate": "trial_flag",
+            "truth": "verified_fault"
+          },
+          "ontology": {
+            "facility_id": "Independent factory",
+            "current_flag": "Deployed binary classifier prediction",
+            "trial_flag": "Experimental binary classifier prediction",
+            "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+          }
+        },
+        "interface": "Define a Python function summarize(rows, metric) which returns the group dictionary directly: {group:[baseline_score,candidate_score]}. Rows are complete records [group,y,baseline,candidate] with arbitrary string group IDs and binary integers. Compute the metric specified in the plan within each group; omit groups with an undefined denominator. The runner handles all stdin, JSON and printing. Return only function definitions and optional imports of math or statistics. Do not call the function yourself.",
+        "function_arguments_example": {
+          "rows": [
+            [
+              "example_group",
+              1,
+              0,
+              1
+            ],
+            [
+              "example_group",
+              0,
+              0,
+              0
+            ]
+          ],
+          "metric": "accuracy"
+        },
+        "previous_code": "def summarize(rows, metric):\n    from collections import defaultdict\n    \n    groups = defaultdict(lambda: {'y': [], 'baseline': [], 'candidate': []})\n    \n    for row in rows:\n        group, y, baseline, candidate = row\n        groups[group]['y'].append(y)\n        groups[group]['baseline'].append(baseline)\n        groups[group]['candidate'].append(candidate)\n    \n    def compute_accuracy(y_list, pred_list):\n        if not y_list:\n            return None\n        correct = sum(1 for y, p in zip(y_list, pred_list) if y == p)\n        return correct / len(y_list)\n    \n    result = {}\n    for group, data in groups.items():\n        baseline_score = compute_accuracy(data['y'], data['baseline'])\n        candidate_score = compute_accuracy(data['y'], data['candidate'])\n        \n        if baseline_score is not None and candidate_score is not None:\n            result[group] = [baseline_score, candidate_score]\n    \n    return result",
+        "error": "import_denied:collections "
+      },
+      "usage": {
+        "prompt_tokens": 2048,
+        "completion_tokens": 245,
+        "total_tokens": 2293,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"code\": \"def summarize(rows, metric):\\n    groups = {}\\n    for row in rows:\\n        group, y, baseline, candidate = row\\n        if group not in groups:\\n            groups[group] = {'y': [], 'baseline': [], 'candidate': []}\\n        groups[group]['y'].append(y)\\n        groups[group]['baseline'].append(baseline)\\n        groups[group]['candidate'].append(candidate)\\n    \\n    def compute_accuracy(y_list, pred_list):\\n        if not y_list:\\n            return None\\n        correct = sum(1 for y, p in zip(y_list, pred_list) if y == p)\\n        return correct / len(y_list)\\n    \\n    result = {}\\n    for group, data in groups.items():\\n        baseline_score = compute_accuracy(data['y'], data['baseline'])\\n        candidate_score = compute_accuracy(data['y'], data['candidate'])\\n        \\n        if baseline_score is not None and candidate_score is not None:\\n            result[group] = [baseline_score, candidate_score]\\n    \\n    return result\"\n}",
+      "contract_errors": [],
+      "seconds": 25.983282848999806
+    },
+    {
+      "role": "analyst",
+      "instruction": "Interpret this paired comparison. direction is a statistical score label: when p < alpha, use higher for positive candidate_minus_baseline and lower for negative. Otherwise use unclear. It does not express causality. Use reject iff p < alpha, otherwise insufficient. State the effect with the literal unit fraction. Discuss sensitivity, false alarms, missingness, and group sizes. Justify the next experiment with a measured observation from evidence_group. Use the named baseline and candidate values for that group.",
+      "input": {
+        "log": {
+          "effect": 0.002716093114336277,
+          "p": 0.921875,
+          "ci95": [
+            -0.06635338345864661,
+            0.0643930126859927
+          ],
+          "iqr_flagged_units": [],
+          "test": "exact paired sign flip",
+          "unit_scores": {
+            "Plant-1": {
+              "baseline": 0.9166666666666666,
+              "candidate": 0.75,
+              "candidate_minus_baseline": -0.16666666666666663
+            },
+            "Plant-2": {
+              "baseline": 0.8125,
+              "candidate": 0.9375,
+              "candidate_minus_baseline": 0.125
+            },
+            "Plant-3": {
+              "baseline": 1.0,
+              "candidate": 0.95,
+              "candidate_minus_baseline": -0.050000000000000044
+            },
+            "Plant-4": {
+              "baseline": 0.9354838709677419,
+              "candidate": 0.9032258064516129,
+              "candidate_minus_baseline": -0.032258064516129004
+            },
+            "Plant-5": {
+              "baseline": 0.8636363636363636,
+              "candidate": 0.9090909090909091,
+              "candidate_minus_baseline": 0.045454545454545414
+            },
+            "Plant-6": {
+              "baseline": 0.8695652173913043,
+              "candidate": 0.9565217391304348,
+              "candidate_minus_baseline": 0.08695652173913049
+            },
+            "Plant-7": {
+              "baseline": 0.8947368421052632,
+              "candidate": 0.9052631578947369,
+              "candidate_minus_baseline": 0.010526315789473717
+            }
+          },
+          "metric": "accuracy",
+          "measurement_unit": "fraction",
+          "alpha": 0.05,
+          "contrast": "mean across eligible facility_id groups of accuracy(trial_flag) minus accuracy(current_flag)",
+          "metric_preference": "higher",
+          "profile": {
+            "rows": 294,
+            "columns": {
+              "facility_id": {
+                "missing": 0,
+                "distinct": 7,
+                "kind": "text"
+              },
+              "current_flag": {
+                "missing": 0,
+                "distinct": 2,
+                "kind": "binary"
+              },
+              "trial_flag": {
+                "missing": 7,
+                "distinct": 2,
+                "kind": "binary"
+              },
+              "verified_fault": {
+                "missing": 0,
+                "distinct": 2,
+                "kind": "binary"
+              }
+            },
+            "complete_pairs": 287,
+            "excluded_incomplete": 7,
+            "groups": {
+              "Plant-1": {
+                "n": 12,
+                "positive": 2,
+                "negative": 10
+              },
+              "Plant-2": {
+                "n": 16,
+                "positive": 3,
+                "negative": 13
+              },
+              "Plant-3": {
+                "n": 20,
+                "positive": 3,
+                "negative": 17
+              },
+              "Plant-4": {
+                "n": 31,
+                "positive": 5,
+                "negative": 26
+              },
+              "Plant-5": {
+                "n": 44,
+                "positive": 7,
+                "negative": 37
+              },
+              "Plant-6": {
+                "n": 69,
+                "positive": 10,
+                "negative": 59
+              },
+              "Plant-7": {
+                "n": 95,
+                "positive": 14,
+                "negative": 81
+              }
+            }
+          },
+          "sensitivity": {
+            "balanced_accuracy": {
+              "groups": [
+                "Plant-1",
+                "Plant-2",
+                "Plant-3",
+                "Plant-4",
+                "Plant-5",
+                "Plant-6",
+                "Plant-7"
+              ],
+              "effect": 0.13332344478667416
+            },
+            "false_positive_rate": {
+              "groups": [
+                "Plant-1",
+                "Plant-2",
+                "Plant-3",
+                "Plant-4",
+                "Plant-5",
+                "Plant-6",
+                "Plant-7"
+              ],
+              "effect": 0.05920345056270613
+            }
+          },
+          "excluded_groups": [],
+          "statistical_facts": {
+            "test_rejects_h0": false,
+            "interval_contains_zero": true,
+            "effect": 0.002716093114336277,
+            "measurement_unit": "fraction"
+          }
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1234,
+        "completion_tokens": 444,
+        "total_tokens": 1678,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"decision\": \"insufficient\",\n  \"direction\": \"unclear\",\n  \"measurement_unit\": \"fraction\",\n  \"interpretation\": \"The candidate model shows an effect of 0.002716093114336277 fraction relative to the baseline. Since the p-value (0.921875) is greater than the alpha threshold (0.05), the result is not statistically significant, and the direction is unclear. The 95% confidence interval [-0.06635338345864661, 0.0643930126859927] contains zero, further supporting the lack of a detectable difference. The exact paired sign flip test did not reject the null hypothesis.\",\n  \"limitation\": \"The analysis is limited by small group sizes in some plants (e.g., Plant-1 with n=12) and missing data in the trial_flag column (7 missing values), which may reduce statistical power and introduce bias. The high p-value suggests that any observed effect could be due to random variation rather than a true difference between the candidate and baseline models.\",\n  \"next_experiment\": \"To improve the reliability of the results, the next experiment should focus on increasing the sample size for smaller groups, particularly Plant-1 (n=12), where the baseline accuracy is 0.9166666666666666 and the candidate accuracy is 0.75. This group shows a notable negative difference (-0.16666666666666663 fraction), which could be a source of variability. By collecting more data for Plant-1, we can better assess whether this difference is consistent or an outlier, thereby improving the overall statistical power and reducing the impact of small sample sizes on the results.\",\n  \"ci_position\": \"includes_zero\",\n  \"evidence_group\": \"Plant-1\"\n}",
+      "contract_errors": [],
+      "seconds": 55.290411883997876
+    }
+  ],
+  "checks": {
+    "plan_feasible": true,
+    "code": true,
+    "replay": true,
+    "interpretation": true
+  },
+  "success": true,
+  "status": "completed",
+  "data_sha256": "d889f6f8e98aaa11ed7c85883e43c9b4fa303205463b02fce0dd92dd19ca8ff4",
+  "brief_sha256": "fc51edcb9984a866834fef721c56f6a64b50fc7ab00819ce4596237647892be8",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  },
+  "research_objective": {
+    "denominator": "all_observations",
+    "error_to_reduce": "any_wrong_decision",
+    "error_cost_priority": "unspecified",
+    "passage_id": "2",
+    "primary_evidence": "Выбери метод с меньшей долей ошибочных решений среди всех изделий."
+  },
+  "initial_plan": {
+    "question": "Does the experimental classifier (trial_flag) result in a lower proportion of incorrect decisions compared to the deployed classifier (current_flag) across all complete observations?",
+    "metric": "accuracy",
+    "rationale": "The research objective explicitly prioritizes reducing 'any_wrong_decision' with 'unspecified' error costs. Accuracy is the direct metric for the proportion of correct decisions (1 - error rate) and is the standard choice when false positive and false negative costs are not differentiated. It directly addresses the goal of minimizing total errors across all items.",
+    "ambiguity": "The term 'incorrect decisions' could theoretically be interpreted as focusing on specific error types (e.g., missing defects vs. false alarms), but the explicit 'unspecified' cost priority and 'any_wrong_decision' denominator confirm that total error rate (and thus accuracy) is the intended target. The 7 missing values in trial_flag are handled by restricting analysis to complete pairs, which is a standard assumption for paired comparisons but slightly reduces the effective sample size from the total 294 rows.",
+    "sensitivity_metric": "balanced_accuracy",
+    "limitation": "The dataset exhibits significant class imbalance within each facility (e.g., Plant-7 has 14 positives vs. 81 negatives), and the number of positive cases is small overall (47 out of 294). Accuracy can be misleading in imbalanced settings if one class dominates, as a classifier predicting the majority class could achieve high accuracy without detecting defects. Balanced accuracy mitigates this by weighting the recall of each class equally, providing a more robust check against the primary metric's potential bias toward the negative class.",
+    "research_objective": {
+      "denominator": "all_observations",
+      "error_to_reduce": "any_wrong_decision",
+      "error_cost_priority": "unspecified",
+      "passage_id": "2",
+      "primary_evidence": "Выбери метод с меньшей долей ошибочных решений среди всех изделий."
+    }
+  },
+  "executions": [
+    {
+      "seconds": 0.0,
+      "rss": 0
+    },
+    {
+      "seconds": 0.020833022997976514,
+      "rss": 11952128
+    }
+  ],
+  "seconds": 171.28708757099957,
+  "tokens": 9729
+}

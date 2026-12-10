@@ -1,0 +1,10 @@
+{
+  "decision": "insufficient",
+  "direction": "unclear",
+  "measurement_unit": "fraction",
+  "interpretation": "The measured effect is 0.15170068027210887 fraction. The 95% confidence interval [-0.26258503401360545, 0.42653061224489797] contains zero, and the p-value (0.53125) is greater than alpha (0.05). Therefore, the test does not reject the null hypothesis, and the direction of the effect is statistically indistinguishable from zero.",
+  "limitation": "The analysis is limited by small sample sizes per group (ranging from 12 to 95 units) and missing data in the trial_flag column (7 missing values), which may reduce statistical power and introduce bias. Additionally, the IQR flag for Plant-2 suggests potential outliers or variability that could affect the robustness of the mean-based contrast.",
+  "next_experiment": "Increase the sample size per facility group, particularly for smaller groups like Plant-1 (n=12) and Plant-2 (n=16), to improve statistical power. Additionally, investigate and address the missing values in the trial_flag column to ensure complete data. A follow-up experiment with a larger, balanced dataset and imputation or exclusion strategy for missing values would provide a more reliable estimate of the effect.",
+  "ci_position": "includes_zero",
+  "evidence_group": "Plant-7"
+}

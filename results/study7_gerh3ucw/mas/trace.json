@@ -1,0 +1,20 @@
+{
+  "variant": "mas",
+  "seed": 9517,
+  "model": "qwen/qwen3.8-27b",
+  "calls": [],
+  "checks": {},
+  "success": false,
+  "status": "insufficient_data",
+  "data_sha256": "31a3e66c7ef6718a2fc84561418e9e25b0bb8ecb65a587e22e7a2ff61484d529",
+  "brief_sha256": "96063e147b5dae5f83a2e2dff2e2af15a038e03a40959dfb6872a80dcc6a114c",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  },
+  "reason": "Недостающие роли колонок: truth",
+  "seconds": 0.0008655480000925309,
+  "tokens": 0
+}

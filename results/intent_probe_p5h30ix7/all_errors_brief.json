@@ -1,0 +1,15 @@
+{
+  "observation": "Для типичной фабрики пропуск и ложная тревога одинаково дороги на одно изделие. Выбери метод с меньшей долей ошибочных решений среди всех изделий.",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  },
+  "ontology": {
+    "facility_id": "Independent factory",
+    "current_flag": "Deployed binary classifier prediction",
+    "trial_flag": "Experimental binary classifier prediction",
+    "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+  }
+}

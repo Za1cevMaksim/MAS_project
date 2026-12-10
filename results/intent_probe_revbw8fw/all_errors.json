@@ -1,0 +1,113 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "seed": 9517,
+  "calls": [
+    {
+      "role": "methodologist",
+      "instruction": "Formulate the research question. Choose a primary and a distinct sensitivity metric from the observation, explain why, competing interpretations and assumptions. Class 1 is the positive outcome defined in the data dictionary. Supported design: candidate minus baseline, equally weighted paired groups, two-sided test. Use only the brief and profile. Limitations must be specific to these data.",
+      "input": {
+        "brief": {
+          "observation": "Для типичной фабрики пропуск и ложная тревога одинаково дороги на одно изделие. Выбери метод с меньшей долей ошибочных решений среди всех изделий.",
+          "columns": {
+            "group": "facility_id",
+            "baseline": "current_flag",
+            "candidate": "trial_flag",
+            "truth": "verified_fault"
+          },
+          "ontology": {
+            "facility_id": "Independent factory",
+            "current_flag": "Deployed binary classifier prediction",
+            "trial_flag": "Experimental binary classifier prediction",
+            "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+          }
+        },
+        "profile": {
+          "rows": 294,
+          "columns": {
+            "facility_id": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "current_flag": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_flag": {
+              "missing": 7,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "verified_fault": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 287,
+          "excluded_incomplete": 7,
+          "groups": {
+            "Plant-1": {
+              "n": 12,
+              "positive": 2,
+              "negative": 10
+            },
+            "Plant-2": {
+              "n": 16,
+              "positive": 3,
+              "negative": 13
+            },
+            "Plant-3": {
+              "n": 20,
+              "positive": 3,
+              "negative": 17
+            },
+            "Plant-4": {
+              "n": 31,
+              "positive": 5,
+              "negative": 26
+            },
+            "Plant-5": {
+              "n": 44,
+              "positive": 7,
+              "negative": 37
+            },
+            "Plant-6": {
+              "n": 69,
+              "positive": 10,
+              "negative": 59
+            },
+            "Plant-7": {
+              "n": 95,
+              "positive": 14,
+              "negative": 81
+            }
+          }
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1116,
+        "completion_tokens": 487,
+        "total_tokens": 1603,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"question\": \"Does the experimental classifier (trial_flag) demonstrate a statistically significant improvement in defect detection accuracy compared to the deployed classifier (current_flag) across the seven factories, using the audited verified_fault as the ground truth?\",\n  \"metric\": \"balanced_accuracy\",\n  \"rationale\": \"The data exhibits a significant class imbalance, with only 44 positive cases (defects) out of 294 total rows (approx. 15% prevalence). In such scenarios, standard accuracy is misleading because a model predicting 'no defect' for every instance would achieve ~85% accuracy. Balanced accuracy, which is the average of recall (sensitivity) for the positive class and specificity for the negative class, provides a more robust measure of performance by treating both classes equally. This is critical for a defect detection system where missing a defect (false negative) is often more costly than a false alarm (false positive), and the goal is to identify the method with fewer overall erroneous resolutions relative to the true state.\",\n  \"ambiguity\": \"The primary ambiguity lies in the definition of 'better.' The brief asks for the method with 'fewer erroneous resolutions.' This could be interpreted as minimizing the total number of errors (which favors accuracy) or minimizing the specific type of error that is most costly (which might favor high sensitivity/recall if missed defects are critical). Additionally, the term 'erroneous resolutions' is slightly ambiguous: does it refer to the binary prediction being wrong (classification error) or the operational outcome of the resolution process? Given the data only contains binary predictions and binary truths, we must assume 'erroneous resolution' equates to 'classification error' (mismatch between flag and verified_fault).\",\n  \"sensitivity_metric\": \"recall\",\n  \"limitation\": \"The sample size for the positive class (defects) is very small (n=44). This low count leads to high variance in the recall estimate and reduces the statistical power to detect small differences in sensitivity between the two classifiers. Furthermore, the 7 missing values in trial_flag (excluded from analysis) may introduce selection bias if the missingness is not random (e.g., if the experimental classifier failed to output a prediction for certain difficult cases), potentially skewing the comparison in favor of the deployed classifier which has no missing values.\"\n}",
+      "contract_errors": [],
+      "seconds": 67.04794877100039
+    }
+  ],
+  "plan": {
+    "question": "Does the experimental classifier (trial_flag) demonstrate a statistically significant improvement in defect detection accuracy compared to the deployed classifier (current_flag) across the seven factories, using the audited verified_fault as the ground truth?",
+    "metric": "balanced_accuracy",
+    "rationale": "The data exhibits a significant class imbalance, with only 44 positive cases (defects) out of 294 total rows (approx. 15% prevalence). In such scenarios, standard accuracy is misleading because a model predicting 'no defect' for every instance would achieve ~85% accuracy. Balanced accuracy, which is the average of recall (sensitivity) for the positive class and specificity for the negative class, provides a more robust measure of performance by treating both classes equally. This is critical for a defect detection system where missing a defect (false negative) is often more costly than a false alarm (false positive), and the goal is to identify the method with fewer overall erroneous resolutions relative to the true state.",
+    "ambiguity": "The primary ambiguity lies in the definition of 'better.' The brief asks for the method with 'fewer erroneous resolutions.' This could be interpreted as minimizing the total number of errors (which favors accuracy) or minimizing the specific type of error that is most costly (which might favor high sensitivity/recall if missed defects are critical). Additionally, the term 'erroneous resolutions' is slightly ambiguous: does it refer to the binary prediction being wrong (classification error) or the operational outcome of the resolution process? Given the data only contains binary predictions and binary truths, we must assume 'erroneous resolution' equates to 'classification error' (mismatch between flag and verified_fault).",
+    "sensitivity_metric": "recall",
+    "limitation": "The sample size for the positive class (defects) is very small (n=44). This low count leads to high variance in the recall estimate and reduces the statistical power to detect small differences in sensitivity between the two classifiers. Furthermore, the 7 missing values in trial_flag (excluded from analysis) may introduce selection bias if the missingness is not random (e.g., if the experimental classifier failed to output a prediction for certain difficult cases), potentially skewing the comparison in favor of the deployed classifier which has no missing values."
+  },
+  "issues": [],
+  "expected": "accuracy",
+  "matched": false
+}

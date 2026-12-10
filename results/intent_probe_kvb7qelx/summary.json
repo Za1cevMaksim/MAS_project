@@ -1,0 +1,29 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "seed": 9517,
+  "legacy": true,
+  "data_sha256": "d889f6f8e98aaa11ed7c85883e43c9b4fa303205463b02fce0dd92dd19ca8ff4",
+  "results": [
+    {
+      "suite": "transfer",
+      "case": "transfer_escapes",
+      "expected": "recall",
+      "selected": "balanced_accuracy",
+      "matched": false
+    },
+    {
+      "suite": "transfer",
+      "case": "transfer_reinspection",
+      "expected": "false_positive_rate",
+      "selected": "balanced_accuracy",
+      "matched": false
+    },
+    {
+      "suite": "transfer",
+      "case": "transfer_penalty",
+      "expected": "accuracy",
+      "selected": "balanced_accuracy",
+      "matched": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "question": "Does the candidate classifier (trial_flag) detect more true defects than the baseline classifier (current_flag) across the 7 facilities, and is this increase accompanied by a higher rate of false alarms?",
+  "metric": "balanced_accuracy",
+  "rationale": "The observation explicitly asks about detecting more true defects (sensitivity/recall) and more false alarms (specificity/precision). Balanced Accuracy is the most appropriate primary metric because it equally weights the performance on the positive class (defects) and the negative class (non-defects). This directly addresses the trade-off between sensitivity and specificity implied by the question. It is robust to the class imbalance present in the data (total positives = 44, total negatives = 243), where accuracy alone would be misleading. It provides a single scalar value that reflects the model's ability to correctly identify both defects and non-defects, which is the core concern of the observation.",
+  "ambiguity": "The term 'more true defects' could be interpreted as an absolute increase in the number of true positives (TP) or a relative increase in sensitivity (TP / (TP + FN)). Similarly, 'more false alarms' could mean an absolute increase in false positives (FP) or a decrease in specificity (TN / (TN + FP)). The choice of Balanced Accuracy assumes that the relative performance on both classes is equally important and that the goal is to improve overall discriminative power rather than just maximizing one class at the expense of the other. It also assumes that the cost of a false positive is comparable to the cost of a false negative, which may not be true in all industrial contexts.",
+  "sensitivity_metric": "recall",
+  "limitation": "The analysis is limited to 287 complete pairs out of 294 rows, with 7 rows excluded due to missing trial_flag values. This exclusion may introduce bias if the missingness is not random and is related to the facility size or defect status. Additionally, the sample size per facility is small, particularly for Plant-1 (n=12) and Plant-2 (n=16), which limits the statistical power to detect differences in performance at the facility level. The assumption of equally weighted paired groups may not hold if the facilities have different operational characteristics or defect rates, which could affect the generalizability of the results.",
+  "estimand": "mean across eligible facility_id groups of balanced_accuracy(trial_flag) minus balanced_accuracy(current_flag)",
+  "h0": "mean across eligible facility_id groups of balanced_accuracy(trial_flag) minus balanced_accuracy(current_flag) = 0",
+  "h1": "mean across eligible facility_id groups of balanced_accuracy(trial_flag) minus balanced_accuracy(current_flag) != 0",
+  "alternative": "two_sided",
+  "alpha": 0.05,
+  "group_weight": "equal",
+  "positive_label": 1,
+  "missing": "complete paired observations",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  }
+}

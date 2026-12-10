@@ -1,0 +1,1404 @@
+{
+  "effect": 2.3156250000000025,
+  "p": 0.3515625,
+  "ci95": [
+    -1.5755208333333248,
+    6.430208333333332
+  ],
+  "iqr_flagged_units": [],
+  "test": "exact paired sign flip",
+  "unit_scores": {
+    "Australian Capital Territory": [
+      2.641666666666666,
+      1.4291666666666665
+    ],
+    "New South Wales": [
+      33.675000000000004,
+      46.508333333333326
+    ],
+    "Northern Territory": [
+      1.5708333333333335,
+      1.6416666666666668
+    ],
+    "Queensland": [
+      23.295833333333324,
+      16.745833333333337
+    ],
+    "South Australia": [
+      6.8791666666666655,
+      16.3
+    ],
+    "Tasmania": [
+      1.5666666666666673,
+      2.108333333333334
+    ],
+    "Victoria": [
+      28.87916666666666,
+      33.645833333333336
+    ],
+    "Western Australia": [
+      14.208333333333329,
+      12.862500000000002
+    ]
+  },
+  "metric": "MAE",
+  "measurement_unit": "million AUD",
+  "alpha": 0.05,
+  "contrast": "candidate minus baseline error; lower is better",
+  "period": [
+    "2017 Jan",
+    "2018 Dec"
+  ],
+  "industry": "Cafes, restaurants and catering services",
+  "baseline_rule": "last_month",
+  "candidate_rule": "seasonal_lag12",
+  "paired_unit": "region",
+  "horizon_months": 1,
+  "forecast_count": 192,
+  "forecasts": [
+    {
+      "month": "2017 Jan",
+      "region": "Australian Capital Territory",
+      "actual": 35.1,
+      "baseline": 42.5,
+      "candidate": 38.6
+    },
+    {
+      "month": "2017 Jan",
+      "region": "New South Wales",
+      "actual": 687.7,
+      "baseline": 780.6,
+      "candidate": 719.3
+    },
+    {
+      "month": "2017 Jan",
+      "region": "Northern Territory",
+      "actual": 17.1,
+      "baseline": 20.5,
+      "candidate": 17.1
+    },
+    {
+      "month": "2017 Jan",
+      "region": "Queensland",
+      "actual": 407.8,
+      "baseline": 472.8,
+      "candidate": 409.9
+    },
+    {
+      "month": "2017 Jan",
+      "region": "South Australia",
+      "actual": 100.5,
+      "baseline": 103.2,
+      "candidate": 86.3
+    },
+    {
+      "month": "2017 Jan",
+      "region": "Tasmania",
+      "actual": 29.6,
+      "baseline": 29.4,
+      "candidate": 27.4
+    },
+    {
+      "month": "2017 Jan",
+      "region": "Victoria",
+      "actual": 535.1,
+      "baseline": 594.6,
+      "candidate": 490.0
+    },
+    {
+      "month": "2017 Jan",
+      "region": "Western Australia",
+      "actual": 271.3,
+      "baseline": 301.5,
+      "candidate": 256.0
+    },
+    {
+      "month": "2017 Feb",
+      "region": "Australian Capital Territory",
+      "actual": 39.8,
+      "baseline": 35.1,
+      "candidate": 43.8
+    },
+    {
+      "month": "2017 Feb",
+      "region": "New South Wales",
+      "actual": 646.5,
+      "baseline": 687.7,
+      "candidate": 661.3
+    },
+    {
+      "month": "2017 Feb",
+      "region": "Northern Territory",
+      "actual": 17.9,
+      "baseline": 17.1,
+      "candidate": 16.7
+    },
+    {
+      "month": "2017 Feb",
+      "region": "Queensland",
+      "actual": 359.4,
+      "baseline": 407.8,
+      "candidate": 367.4
+    },
+    {
+      "month": "2017 Feb",
+      "region": "South Australia",
+      "actual": 98.2,
+      "baseline": 100.5,
+      "candidate": 87.1
+    },
+    {
+      "month": "2017 Feb",
+      "region": "Tasmania",
+      "actual": 25.2,
+      "baseline": 29.6,
+      "candidate": 24.9
+    },
+    {
+      "month": "2017 Feb",
+      "region": "Victoria",
+      "actual": 479.7,
+      "baseline": 535.1,
+      "candidate": 461.0
+    },
+    {
+      "month": "2017 Feb",
+      "region": "Western Australia",
+      "actual": 261.6,
+      "baseline": 271.3,
+      "candidate": 247.3
+    },
+    {
+      "month": "2017 Mar",
+      "region": "Australian Capital Territory",
+      "actual": 44.6,
+      "baseline": 39.8,
+      "candidate": 45.6
+    },
+    {
+      "month": "2017 Mar",
+      "region": "New South Wales",
+      "actual": 680.9,
+      "baseline": 646.5,
+      "candidate": 668.4
+    },
+    {
+      "month": "2017 Mar",
+      "region": "Northern Territory",
+      "actual": 17.9,
+      "baseline": 17.9,
+      "candidate": 17.5
+    },
+    {
+      "month": "2017 Mar",
+      "region": "Queensland",
+      "actual": 393.2,
+      "baseline": 359.4,
+      "candidate": 406.3
+    },
+    {
+      "month": "2017 Mar",
+      "region": "South Australia",
+      "actual": 114.7,
+      "baseline": 98.2,
+      "candidate": 99.1
+    },
+    {
+      "month": "2017 Mar",
+      "region": "Tasmania",
+      "actual": 29.8,
+      "baseline": 25.2,
+      "candidate": 26.2
+    },
+    {
+      "month": "2017 Mar",
+      "region": "Victoria",
+      "actual": 541.5,
+      "baseline": 479.7,
+      "candidate": 486.4
+    },
+    {
+      "month": "2017 Mar",
+      "region": "Western Australia",
+      "actual": 297.8,
+      "baseline": 261.6,
+      "candidate": 276.8
+    },
+    {
+      "month": "2017 Apr",
+      "region": "Australian Capital Territory",
+      "actual": 41.0,
+      "baseline": 44.6,
+      "candidate": 41.2
+    },
+    {
+      "month": "2017 Apr",
+      "region": "New South Wales",
+      "actual": 668.6,
+      "baseline": 680.9,
+      "candidate": 679.7
+    },
+    {
+      "month": "2017 Apr",
+      "region": "Northern Territory",
+      "actual": 20.3,
+      "baseline": 17.9,
+      "candidate": 18.2
+    },
+    {
+      "month": "2017 Apr",
+      "region": "Queensland",
+      "actual": 388.7,
+      "baseline": 393.2,
+      "candidate": 396.2
+    },
+    {
+      "month": "2017 Apr",
+      "region": "South Australia",
+      "actual": 110.8,
+      "baseline": 114.7,
+      "candidate": 94.6
+    },
+    {
+      "month": "2017 Apr",
+      "region": "Tasmania",
+      "actual": 28.2,
+      "baseline": 29.8,
+      "candidate": 26.0
+    },
+    {
+      "month": "2017 Apr",
+      "region": "Victoria",
+      "actual": 536.1,
+      "baseline": 541.5,
+      "candidate": 499.4
+    },
+    {
+      "month": "2017 Apr",
+      "region": "Western Australia",
+      "actual": 282.6,
+      "baseline": 297.8,
+      "candidate": 282.4
+    },
+    {
+      "month": "2017 May",
+      "region": "Australian Capital Territory",
+      "actual": 41.0,
+      "baseline": 41.0,
+      "candidate": 40.4
+    },
+    {
+      "month": "2017 May",
+      "region": "New South Wales",
+      "actual": 693.7,
+      "baseline": 668.6,
+      "candidate": 656.6
+    },
+    {
+      "month": "2017 May",
+      "region": "Northern Territory",
+      "actual": 20.1,
+      "baseline": 20.3,
+      "candidate": 18.9
+    },
+    {
+      "month": "2017 May",
+      "region": "Queensland",
+      "actual": 393.6,
+      "baseline": 388.7,
+      "candidate": 396.7
+    },
+    {
+      "month": "2017 May",
+      "region": "South Australia",
+      "actual": 120.6,
+      "baseline": 110.8,
+      "candidate": 100.8
+    },
+    {
+      "month": "2017 May",
+      "region": "Tasmania",
+      "actual": 28.3,
+      "baseline": 28.2,
+      "candidate": 26.0
+    },
+    {
+      "month": "2017 May",
+      "region": "Victoria",
+      "actual": 534.0,
+      "baseline": 536.1,
+      "candidate": 505.6
+    },
+    {
+      "month": "2017 May",
+      "region": "Western Australia",
+      "actual": 298.2,
+      "baseline": 282.6,
+      "candidate": 276.3
+    },
+    {
+      "month": "2017 Jun",
+      "region": "Australian Capital Territory",
+      "actual": 39.4,
+      "baseline": 41.0,
+      "candidate": 36.9
+    },
+    {
+      "month": "2017 Jun",
+      "region": "New South Wales",
+      "actual": 682.2,
+      "baseline": 693.7,
+      "candidate": 618.9
+    },
+    {
+      "month": "2017 Jun",
+      "region": "Northern Territory",
+      "actual": 20.9,
+      "baseline": 20.1,
+      "candidate": 17.9
+    },
+    {
+      "month": "2017 Jun",
+      "region": "Queensland",
+      "actual": 392.6,
+      "baseline": 393.6,
+      "candidate": 391.9
+    },
+    {
+      "month": "2017 Jun",
+      "region": "South Australia",
+      "actual": 112.6,
+      "baseline": 120.6,
+      "candidate": 91.3
+    },
+    {
+      "month": "2017 Jun",
+      "region": "Tasmania",
+      "actual": 25.9,
+      "baseline": 28.3,
+      "candidate": 21.8
+    },
+    {
+      "month": "2017 Jun",
+      "region": "Victoria",
+      "actual": 521.2,
+      "baseline": 534.0,
+      "candidate": 467.7
+    },
+    {
+      "month": "2017 Jun",
+      "region": "Western Australia",
+      "actual": 286.9,
+      "baseline": 298.2,
+      "candidate": 265.3
+    },
+    {
+      "month": "2017 Jul",
+      "region": "Australian Capital Territory",
+      "actual": 42.5,
+      "baseline": 39.4,
+      "candidate": 41.6
+    },
+    {
+      "month": "2017 Jul",
+      "region": "New South Wales",
+      "actual": 691.4,
+      "baseline": 682.2,
+      "candidate": 668.7
+    },
+    {
+      "month": "2017 Jul",
+      "region": "Northern Territory",
+      "actual": 23.2,
+      "baseline": 20.9,
+      "candidate": 21.0
+    },
+    {
+      "month": "2017 Jul",
+      "region": "Queensland",
+      "actual": 428.0,
+      "baseline": 392.6,
+      "candidate": 422.4
+    },
+    {
+      "month": "2017 Jul",
+      "region": "South Australia",
+      "actual": 108.4,
+      "baseline": 112.6,
+      "candidate": 91.9
+    },
+    {
+      "month": "2017 Jul",
+      "region": "Tasmania",
+      "actual": 25.0,
+      "baseline": 25.9,
+      "candidate": 23.6
+    },
+    {
+      "month": "2017 Jul",
+      "region": "Victoria",
+      "actual": 541.2,
+      "baseline": 521.2,
+      "candidate": 503.9
+    },
+    {
+      "month": "2017 Jul",
+      "region": "Western Australia",
+      "actual": 304.9,
+      "baseline": 286.9,
+      "candidate": 275.7
+    },
+    {
+      "month": "2017 Aug",
+      "region": "Australian Capital Territory",
+      "actual": 43.0,
+      "baseline": 42.5,
+      "candidate": 44.5
+    },
+    {
+      "month": "2017 Aug",
+      "region": "New South Wales",
+      "actual": 706.3,
+      "baseline": 691.4,
+      "candidate": 671.6
+    },
+    {
+      "month": "2017 Aug",
+      "region": "Northern Territory",
+      "actual": 23.6,
+      "baseline": 23.2,
+      "candidate": 22.9
+    },
+    {
+      "month": "2017 Aug",
+      "region": "Queensland",
+      "actual": 413.9,
+      "baseline": 428.0,
+      "candidate": 429.6
+    },
+    {
+      "month": "2017 Aug",
+      "region": "South Australia",
+      "actual": 113.0,
+      "baseline": 108.4,
+      "candidate": 99.8
+    },
+    {
+      "month": "2017 Aug",
+      "region": "Tasmania",
+      "actual": 25.6,
+      "baseline": 25.0,
+      "candidate": 24.3
+    },
+    {
+      "month": "2017 Aug",
+      "region": "Victoria",
+      "actual": 546.8,
+      "baseline": 541.2,
+      "candidate": 538.7
+    },
+    {
+      "month": "2017 Aug",
+      "region": "Western Australia",
+      "actual": 300.5,
+      "baseline": 304.9,
+      "candidate": 284.2
+    },
+    {
+      "month": "2017 Sep",
+      "region": "Australian Capital Territory",
+      "actual": 44.3,
+      "baseline": 43.0,
+      "candidate": 43.9
+    },
+    {
+      "month": "2017 Sep",
+      "region": "New South Wales",
+      "actual": 723.1,
+      "baseline": 706.3,
+      "candidate": 692.3
+    },
+    {
+      "month": "2017 Sep",
+      "region": "Northern Territory",
+      "actual": 20.5,
+      "baseline": 23.6,
+      "candidate": 21.0
+    },
+    {
+      "month": "2017 Sep",
+      "region": "Queensland",
+      "actual": 410.2,
+      "baseline": 413.9,
+      "candidate": 432.8
+    },
+    {
+      "month": "2017 Sep",
+      "region": "South Australia",
+      "actual": 118.4,
+      "baseline": 113.0,
+      "candidate": 100.5
+    },
+    {
+      "month": "2017 Sep",
+      "region": "Tasmania",
+      "actual": 25.4,
+      "baseline": 25.6,
+      "candidate": 24.8
+    },
+    {
+      "month": "2017 Sep",
+      "region": "Victoria",
+      "actual": 544.1,
+      "baseline": 546.8,
+      "candidate": 533.7
+    },
+    {
+      "month": "2017 Sep",
+      "region": "Western Australia",
+      "actual": 299.7,
+      "baseline": 300.5,
+      "candidate": 281.5
+    },
+    {
+      "month": "2017 Oct",
+      "region": "Australian Capital Territory",
+      "actual": 41.7,
+      "baseline": 44.3,
+      "candidate": 41.9
+    },
+    {
+      "month": "2017 Oct",
+      "region": "New South Wales",
+      "actual": 766.4,
+      "baseline": 723.1,
+      "candidate": 696.5
+    },
+    {
+      "month": "2017 Oct",
+      "region": "Northern Territory",
+      "actual": 23.4,
+      "baseline": 20.5,
+      "candidate": 21.3
+    },
+    {
+      "month": "2017 Oct",
+      "region": "Queensland",
+      "actual": 420.4,
+      "baseline": 410.2,
+      "candidate": 427.9
+    },
+    {
+      "month": "2017 Oct",
+      "region": "South Australia",
+      "actual": 129.4,
+      "baseline": 118.4,
+      "candidate": 96.9
+    },
+    {
+      "month": "2017 Oct",
+      "region": "Tasmania",
+      "actual": 28.5,
+      "baseline": 25.4,
+      "candidate": 25.6
+    },
+    {
+      "month": "2017 Oct",
+      "region": "Victoria",
+      "actual": 569.9,
+      "baseline": 544.1,
+      "candidate": 540.5
+    },
+    {
+      "month": "2017 Oct",
+      "region": "Western Australia",
+      "actual": 296.3,
+      "baseline": 299.7,
+      "candidate": 290.2
+    },
+    {
+      "month": "2017 Nov",
+      "region": "Australian Capital Territory",
+      "actual": 40.9,
+      "baseline": 41.7,
+      "candidate": 41.6
+    },
+    {
+      "month": "2017 Nov",
+      "region": "New South Wales",
+      "actual": 771.9,
+      "baseline": 766.4,
+      "candidate": 690.0
+    },
+    {
+      "month": "2017 Nov",
+      "region": "Northern Territory",
+      "actual": 21.4,
+      "baseline": 23.4,
+      "candidate": 21.4
+    },
+    {
+      "month": "2017 Nov",
+      "region": "Queensland",
+      "actual": 395.1,
+      "baseline": 420.4,
+      "candidate": 424.8
+    },
+    {
+      "month": "2017 Nov",
+      "region": "South Australia",
+      "actual": 126.1,
+      "baseline": 129.4,
+      "candidate": 100.3
+    },
+    {
+      "month": "2017 Nov",
+      "region": "Tasmania",
+      "actual": 28.0,
+      "baseline": 28.5,
+      "candidate": 26.7
+    },
+    {
+      "month": "2017 Nov",
+      "region": "Victoria",
+      "actual": 576.0,
+      "baseline": 569.9,
+      "candidate": 536.8
+    },
+    {
+      "month": "2017 Nov",
+      "region": "Western Australia",
+      "actual": 293.9,
+      "baseline": 296.3,
+      "candidate": 282.9
+    },
+    {
+      "month": "2017 Dec",
+      "region": "Australian Capital Territory",
+      "actual": 39.6,
+      "baseline": 40.9,
+      "candidate": 42.5
+    },
+    {
+      "month": "2017 Dec",
+      "region": "New South Wales",
+      "actual": 853.6,
+      "baseline": 771.9,
+      "candidate": 780.6
+    },
+    {
+      "month": "2017 Dec",
+      "region": "Northern Territory",
+      "actual": 19.4,
+      "baseline": 21.4,
+      "candidate": 20.5
+    },
+    {
+      "month": "2017 Dec",
+      "region": "Queensland",
+      "actual": 438.0,
+      "baseline": 395.1,
+      "candidate": 472.8
+    },
+    {
+      "month": "2017 Dec",
+      "region": "South Australia",
+      "actual": 133.0,
+      "baseline": 126.1,
+      "candidate": 103.2
+    },
+    {
+      "month": "2017 Dec",
+      "region": "Tasmania",
+      "actual": 31.9,
+      "baseline": 28.0,
+      "candidate": 29.4
+    },
+    {
+      "month": "2017 Dec",
+      "region": "Victoria",
+      "actual": 628.3,
+      "baseline": 576.0,
+      "candidate": 594.6
+    },
+    {
+      "month": "2017 Dec",
+      "region": "Western Australia",
+      "actual": 322.1,
+      "baseline": 293.9,
+      "candidate": 301.5
+    },
+    {
+      "month": "2018 Jan",
+      "region": "Australian Capital Territory",
+      "actual": 33.8,
+      "baseline": 39.6,
+      "candidate": 35.1
+    },
+    {
+      "month": "2018 Jan",
+      "region": "New South Wales",
+      "actual": 753.3,
+      "baseline": 853.6,
+      "candidate": 687.7
+    },
+    {
+      "month": "2018 Jan",
+      "region": "Northern Territory",
+      "actual": 16.7,
+      "baseline": 19.4,
+      "candidate": 17.1
+    },
+    {
+      "month": "2018 Jan",
+      "region": "Queensland",
+      "actual": 395.7,
+      "baseline": 438.0,
+      "candidate": 407.8
+    },
+    {
+      "month": "2018 Jan",
+      "region": "South Australia",
+      "actual": 115.9,
+      "baseline": 133.0,
+      "candidate": 100.5
+    },
+    {
+      "month": "2018 Jan",
+      "region": "Tasmania",
+      "actual": 27.9,
+      "baseline": 31.9,
+      "candidate": 29.6
+    },
+    {
+      "month": "2018 Jan",
+      "region": "Victoria",
+      "actual": 562.1,
+      "baseline": 628.3,
+      "candidate": 535.1
+    },
+    {
+      "month": "2018 Jan",
+      "region": "Western Australia",
+      "actual": 282.9,
+      "baseline": 322.1,
+      "candidate": 271.3
+    },
+    {
+      "month": "2018 Feb",
+      "region": "Australian Capital Territory",
+      "actual": 37.2,
+      "baseline": 33.8,
+      "candidate": 39.8
+    },
+    {
+      "month": "2018 Feb",
+      "region": "New South Wales",
+      "actual": 704.9,
+      "baseline": 753.3,
+      "candidate": 646.5
+    },
+    {
+      "month": "2018 Feb",
+      "region": "Northern Territory",
+      "actual": 18.9,
+      "baseline": 16.7,
+      "candidate": 17.9
+    },
+    {
+      "month": "2018 Feb",
+      "region": "Queensland",
+      "actual": 341.1,
+      "baseline": 395.7,
+      "candidate": 359.4
+    },
+    {
+      "month": "2018 Feb",
+      "region": "South Australia",
+      "actual": 110.3,
+      "baseline": 115.9,
+      "candidate": 98.2
+    },
+    {
+      "month": "2018 Feb",
+      "region": "Tasmania",
+      "actual": 26.4,
+      "baseline": 27.9,
+      "candidate": 25.2
+    },
+    {
+      "month": "2018 Feb",
+      "region": "Victoria",
+      "actual": 510.0,
+      "baseline": 562.1,
+      "candidate": 479.7
+    },
+    {
+      "month": "2018 Feb",
+      "region": "Western Australia",
+      "actual": 271.6,
+      "baseline": 282.9,
+      "candidate": 261.6
+    },
+    {
+      "month": "2018 Mar",
+      "region": "Australian Capital Territory",
+      "actual": 44.3,
+      "baseline": 37.2,
+      "candidate": 44.6
+    },
+    {
+      "month": "2018 Mar",
+      "region": "New South Wales",
+      "actual": 747.7,
+      "baseline": 704.9,
+      "candidate": 680.9
+    },
+    {
+      "month": "2018 Mar",
+      "region": "Northern Territory",
+      "actual": 21.2,
+      "baseline": 18.9,
+      "candidate": 17.9
+    },
+    {
+      "month": "2018 Mar",
+      "region": "Queensland",
+      "actual": 366.7,
+      "baseline": 341.1,
+      "candidate": 393.2
+    },
+    {
+      "month": "2018 Mar",
+      "region": "South Australia",
+      "actual": 132.1,
+      "baseline": 110.3,
+      "candidate": 114.7
+    },
+    {
+      "month": "2018 Mar",
+      "region": "Tasmania",
+      "actual": 27.7,
+      "baseline": 26.4,
+      "candidate": 29.8
+    },
+    {
+      "month": "2018 Mar",
+      "region": "Victoria",
+      "actual": 579.3,
+      "baseline": 510.0,
+      "candidate": 541.5
+    },
+    {
+      "month": "2018 Mar",
+      "region": "Western Australia",
+      "actual": 292.7,
+      "baseline": 271.6,
+      "candidate": 297.8
+    },
+    {
+      "month": "2018 Apr",
+      "region": "Australian Capital Territory",
+      "actual": 40.6,
+      "baseline": 44.3,
+      "candidate": 41.0
+    },
+    {
+      "month": "2018 Apr",
+      "region": "New South Wales",
+      "actual": 737.5,
+      "baseline": 747.7,
+      "candidate": 668.6
+    },
+    {
+      "month": "2018 Apr",
+      "region": "Northern Territory",
+      "actual": 21.3,
+      "baseline": 21.2,
+      "candidate": 20.3
+    },
+    {
+      "month": "2018 Apr",
+      "region": "Queensland",
+      "actual": 365.7,
+      "baseline": 366.7,
+      "candidate": 388.7
+    },
+    {
+      "month": "2018 Apr",
+      "region": "South Australia",
+      "actual": 130.6,
+      "baseline": 132.1,
+      "candidate": 110.8
+    },
+    {
+      "month": "2018 Apr",
+      "region": "Tasmania",
+      "actual": 28.3,
+      "baseline": 27.7,
+      "candidate": 28.2
+    },
+    {
+      "month": "2018 Apr",
+      "region": "Victoria",
+      "actual": 586.5,
+      "baseline": 579.3,
+      "candidate": 536.1
+    },
+    {
+      "month": "2018 Apr",
+      "region": "Western Australia",
+      "actual": 278.4,
+      "baseline": 292.7,
+      "candidate": 282.6
+    },
+    {
+      "month": "2018 May",
+      "region": "Australian Capital Territory",
+      "actual": 40.9,
+      "baseline": 40.6,
+      "candidate": 41.0
+    },
+    {
+      "month": "2018 May",
+      "region": "New South Wales",
+      "actual": 737.9,
+      "baseline": 737.5,
+      "candidate": 693.7
+    },
+    {
+      "month": "2018 May",
+      "region": "Northern Territory",
+      "actual": 22.5,
+      "baseline": 21.3,
+      "candidate": 20.1
+    },
+    {
+      "month": "2018 May",
+      "region": "Queensland",
+      "actual": 367.2,
+      "baseline": 365.7,
+      "candidate": 393.6
+    },
+    {
+      "month": "2018 May",
+      "region": "South Australia",
+      "actual": 132.2,
+      "baseline": 130.6,
+      "candidate": 120.6
+    },
+    {
+      "month": "2018 May",
+      "region": "Tasmania",
+      "actual": 27.8,
+      "baseline": 28.3,
+      "candidate": 28.3
+    },
+    {
+      "month": "2018 May",
+      "region": "Victoria",
+      "actual": 546.5,
+      "baseline": 586.5,
+      "candidate": 534.0
+    },
+    {
+      "month": "2018 May",
+      "region": "Western Australia",
+      "actual": 289.9,
+      "baseline": 278.4,
+      "candidate": 298.2
+    },
+    {
+      "month": "2018 Jun",
+      "region": "Australian Capital Territory",
+      "actual": 40.7,
+      "baseline": 40.9,
+      "candidate": 39.4
+    },
+    {
+      "month": "2018 Jun",
+      "region": "New South Wales",
+      "actual": 725.2,
+      "baseline": 737.9,
+      "candidate": 682.2
+    },
+    {
+      "month": "2018 Jun",
+      "region": "Northern Territory",
+      "actual": 22.5,
+      "baseline": 22.5,
+      "candidate": 20.9
+    },
+    {
+      "month": "2018 Jun",
+      "region": "Queensland",
+      "actual": 345.3,
+      "baseline": 367.2,
+      "candidate": 392.6
+    },
+    {
+      "month": "2018 Jun",
+      "region": "South Australia",
+      "actual": 125.2,
+      "baseline": 132.2,
+      "candidate": 112.6
+    },
+    {
+      "month": "2018 Jun",
+      "region": "Tasmania",
+      "actual": 26.9,
+      "baseline": 27.8,
+      "candidate": 25.9
+    },
+    {
+      "month": "2018 Jun",
+      "region": "Victoria",
+      "actual": 549.0,
+      "baseline": 546.5,
+      "candidate": 521.2
+    },
+    {
+      "month": "2018 Jun",
+      "region": "Western Australia",
+      "actual": 276.4,
+      "baseline": 289.9,
+      "candidate": 286.9
+    },
+    {
+      "month": "2018 Jul",
+      "region": "Australian Capital Territory",
+      "actual": 43.8,
+      "baseline": 40.7,
+      "candidate": 42.5
+    },
+    {
+      "month": "2018 Jul",
+      "region": "New South Wales",
+      "actual": 772.7,
+      "baseline": 725.2,
+      "candidate": 691.4
+    },
+    {
+      "month": "2018 Jul",
+      "region": "Northern Territory",
+      "actual": 22.6,
+      "baseline": 22.5,
+      "candidate": 23.2
+    },
+    {
+      "month": "2018 Jul",
+      "region": "Queensland",
+      "actual": 393.7,
+      "baseline": 345.3,
+      "candidate": 428.0
+    },
+    {
+      "month": "2018 Jul",
+      "region": "South Australia",
+      "actual": 127.1,
+      "baseline": 125.2,
+      "candidate": 108.4
+    },
+    {
+      "month": "2018 Jul",
+      "region": "Tasmania",
+      "actual": 28.4,
+      "baseline": 26.9,
+      "candidate": 25.0
+    },
+    {
+      "month": "2018 Jul",
+      "region": "Victoria",
+      "actual": 566.7,
+      "baseline": 549.0,
+      "candidate": 541.2
+    },
+    {
+      "month": "2018 Jul",
+      "region": "Western Australia",
+      "actual": 285.3,
+      "baseline": 276.4,
+      "candidate": 304.9
+    },
+    {
+      "month": "2018 Aug",
+      "region": "Australian Capital Territory",
+      "actual": 41.7,
+      "baseline": 43.8,
+      "candidate": 43.0
+    },
+    {
+      "month": "2018 Aug",
+      "region": "New South Wales",
+      "actual": 791.6,
+      "baseline": 772.7,
+      "candidate": 706.3
+    },
+    {
+      "month": "2018 Aug",
+      "region": "Northern Territory",
+      "actual": 21.5,
+      "baseline": 22.6,
+      "candidate": 23.6
+    },
+    {
+      "month": "2018 Aug",
+      "region": "Queensland",
+      "actual": 392.8,
+      "baseline": 393.7,
+      "candidate": 413.9
+    },
+    {
+      "month": "2018 Aug",
+      "region": "South Australia",
+      "actual": 134.3,
+      "baseline": 127.1,
+      "candidate": 113.0
+    },
+    {
+      "month": "2018 Aug",
+      "region": "Tasmania",
+      "actual": 29.9,
+      "baseline": 28.4,
+      "candidate": 25.6
+    },
+    {
+      "month": "2018 Aug",
+      "region": "Victoria",
+      "actual": 588.2,
+      "baseline": 566.7,
+      "candidate": 546.8
+    },
+    {
+      "month": "2018 Aug",
+      "region": "Western Australia",
+      "actual": 291.4,
+      "baseline": 285.3,
+      "candidate": 300.5
+    },
+    {
+      "month": "2018 Sep",
+      "region": "Australian Capital Territory",
+      "actual": 41.4,
+      "baseline": 41.7,
+      "candidate": 44.3
+    },
+    {
+      "month": "2018 Sep",
+      "region": "New South Wales",
+      "actual": 785.2,
+      "baseline": 791.6,
+      "candidate": 723.1
+    },
+    {
+      "month": "2018 Sep",
+      "region": "Northern Territory",
+      "actual": 19.2,
+      "baseline": 21.5,
+      "candidate": 20.5
+    },
+    {
+      "month": "2018 Sep",
+      "region": "Queensland",
+      "actual": 399.2,
+      "baseline": 392.8,
+      "candidate": 410.2
+    },
+    {
+      "month": "2018 Sep",
+      "region": "South Australia",
+      "actual": 128.8,
+      "baseline": 134.3,
+      "candidate": 118.4
+    },
+    {
+      "month": "2018 Sep",
+      "region": "Tasmania",
+      "actual": 29.8,
+      "baseline": 29.9,
+      "candidate": 25.4
+    },
+    {
+      "month": "2018 Sep",
+      "region": "Victoria",
+      "actual": 577.0,
+      "baseline": 588.2,
+      "candidate": 544.1
+    },
+    {
+      "month": "2018 Sep",
+      "region": "Western Australia",
+      "actual": 287.8,
+      "baseline": 291.4,
+      "candidate": 299.7
+    },
+    {
+      "month": "2018 Oct",
+      "region": "Australian Capital Territory",
+      "actual": 41.7,
+      "baseline": 41.4,
+      "candidate": 41.7
+    },
+    {
+      "month": "2018 Oct",
+      "region": "New South Wales",
+      "actual": 770.0,
+      "baseline": 785.2,
+      "candidate": 766.4
+    },
+    {
+      "month": "2018 Oct",
+      "region": "Northern Territory",
+      "actual": 19.7,
+      "baseline": 19.2,
+      "candidate": 23.4
+    },
+    {
+      "month": "2018 Oct",
+      "region": "Queensland",
+      "actual": 403.4,
+      "baseline": 399.2,
+      "candidate": 420.4
+    },
+    {
+      "month": "2018 Oct",
+      "region": "South Australia",
+      "actual": 132.1,
+      "baseline": 128.8,
+      "candidate": 129.4
+    },
+    {
+      "month": "2018 Oct",
+      "region": "Tasmania",
+      "actual": 30.1,
+      "baseline": 29.8,
+      "candidate": 28.5
+    },
+    {
+      "month": "2018 Oct",
+      "region": "Victoria",
+      "actual": 600.8,
+      "baseline": 577.0,
+      "candidate": 569.9
+    },
+    {
+      "month": "2018 Oct",
+      "region": "Western Australia",
+      "actual": 306.9,
+      "baseline": 287.8,
+      "candidate": 296.3
+    },
+    {
+      "month": "2018 Nov",
+      "region": "Australian Capital Territory",
+      "actual": 44.0,
+      "baseline": 41.7,
+      "candidate": 40.9
+    },
+    {
+      "month": "2018 Nov",
+      "region": "New South Wales",
+      "actual": 792.5,
+      "baseline": 770.0,
+      "candidate": 771.9
+    },
+    {
+      "month": "2018 Nov",
+      "region": "Northern Territory",
+      "actual": 18.5,
+      "baseline": 19.7,
+      "candidate": 21.4
+    },
+    {
+      "month": "2018 Nov",
+      "region": "Queensland",
+      "actual": 386.3,
+      "baseline": 403.4,
+      "candidate": 395.1
+    },
+    {
+      "month": "2018 Nov",
+      "region": "South Australia",
+      "actual": 126.5,
+      "baseline": 132.1,
+      "candidate": 126.1
+    },
+    {
+      "month": "2018 Nov",
+      "region": "Tasmania",
+      "actual": 32.5,
+      "baseline": 30.1,
+      "candidate": 28.0
+    },
+    {
+      "month": "2018 Nov",
+      "region": "Victoria",
+      "actual": 626.8,
+      "baseline": 600.8,
+      "candidate": 576.0
+    },
+    {
+      "month": "2018 Nov",
+      "region": "Western Australia",
+      "actual": 306.0,
+      "baseline": 306.9,
+      "candidate": 293.9
+    },
+    {
+      "month": "2018 Dec",
+      "region": "Australian Capital Territory",
+      "actual": 40.9,
+      "baseline": 44.0,
+      "candidate": 39.6
+    },
+    {
+      "month": "2018 Dec",
+      "region": "New South Wales",
+      "actual": 886.6,
+      "baseline": 792.5,
+      "candidate": 853.6
+    },
+    {
+      "month": "2018 Dec",
+      "region": "Northern Territory",
+      "actual": 14.8,
+      "baseline": 18.5,
+      "candidate": 19.4
+    },
+    {
+      "month": "2018 Dec",
+      "region": "Queensland",
+      "actual": 432.3,
+      "baseline": 386.3,
+      "candidate": 438.0
+    },
+    {
+      "month": "2018 Dec",
+      "region": "South Australia",
+      "actual": 118.1,
+      "baseline": 126.5,
+      "candidate": 133.0
+    },
+    {
+      "month": "2018 Dec",
+      "region": "Tasmania",
+      "actual": 33.0,
+      "baseline": 32.5,
+      "candidate": 31.9
+    },
+    {
+      "month": "2018 Dec",
+      "region": "Victoria",
+      "actual": 672.9,
+      "baseline": 626.8,
+      "candidate": 628.3
+    },
+    {
+      "month": "2018 Dec",
+      "region": "Western Australia",
+      "actual": 322.1,
+      "baseline": 306.0,
+      "candidate": 322.1
+    }
+  ]
+}

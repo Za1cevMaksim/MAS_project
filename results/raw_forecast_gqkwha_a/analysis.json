@@ -1,0 +1,12 @@
+{
+  "interpretation": "The candidate rule (seasonal_lag12) shows a mean increase in MAE of 2.32 million AUD compared to the baseline (last_month), indicating worse performance on average. However, the 95% confidence interval [-1.58, 6.43] includes zero, and the p-value (0.35) is greater than the alpha level (0.05). This means the observed difference is not statistically significant; we cannot reject the null hypothesis that there is no difference in error between the two rules. The uncertainty is high relative to the effect size, suggesting the data does not provide sufficient evidence to conclude that one rule is superior to the other for this industry and period.",
+  "evidence_region": "New South Wales",
+  "regional_baseline_error": 33.68,
+  "regional_candidate_error": 46.51,
+  "limitation": "The analysis aggregates results across all regions, masking significant regional heterogeneity. For instance, while the overall effect is non-significant, New South Wales shows a large degradation (+12.83 million AUD), whereas Queensland shows a large improvement (-6.55 million AUD). A single global decision ignores these opposing trends, which may be driven by different underlying demand patterns or data quality issues in specific regions.",
+  "next_experiment": "Conduct a region-specific analysis or a stratified test to determine if the candidate rule's performance is consistently worse in high-volume regions like NSW and SA, or if the improvements in QLD and WA are robust. This would help identify if the rule is suitable for specific sub-markets rather than a blanket application.",
+  "decision": "insufficient",
+  "direction": "unclear",
+  "ci_position": "includes_zero",
+  "decision_source": "paired test in runner"
+}

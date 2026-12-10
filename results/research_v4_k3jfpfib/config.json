@@ -1,0 +1,13 @@
+{
+  "case": "all",
+  "variant": "baseline",
+  "repeats": 1,
+  "seed": 20261119,
+  "model": "google/gemma-4-12b-qat",
+  "max_tokens": 3500,
+  "local_reasoning": true,
+  "data": null,
+  "brief": null,
+  "gold_metric": null,
+  "gold_unit": null
+}

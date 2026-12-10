@@ -1,0 +1,22 @@
+{
+  "question": "Our candidate may detect more true defects, particularly at small facilities. Are there more false alarms?",
+  "metric": "balanced_accuracy",
+  "sensitivity_metric": "accuracy",
+  "rationale": "Fixed equal-class reference workflow.",
+  "ambiguity": "Equal weight for both classes assumed.",
+  "limitation": "Equal group weights regardless of group size.",
+  "estimand": "mean across eligible facility_id groups of balanced_accuracy(trial_flag) minus balanced_accuracy(current_flag)",
+  "h0": "mean across eligible facility_id groups of balanced_accuracy(trial_flag) minus balanced_accuracy(current_flag) = 0",
+  "h1": "mean across eligible facility_id groups of balanced_accuracy(trial_flag) minus balanced_accuracy(current_flag) != 0",
+  "alternative": "two_sided",
+  "alpha": 0.05,
+  "group_weight": "equal",
+  "positive_label": 1,
+  "missing": "complete paired observations",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  }
+}

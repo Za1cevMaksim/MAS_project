@@ -1,0 +1,20 @@
+{
+  "rows": 294,
+  "columns": {
+    "facility_id": {
+      "missing": 0,
+      "distinct": 7,
+      "kind": "text"
+    },
+    "current_flag": {
+      "missing": 0,
+      "distinct": 2,
+      "kind": "binary"
+    },
+    "trial_flag": {
+      "missing": 7,
+      "distinct": 2,
+      "kind": "binary"
+    }
+  }
+}

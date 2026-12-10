@@ -1,0 +1,29 @@
+{
+  "question": "Does the experimental classifier (trial_flag) result in a lower proportion of incorrect decisions compared to the deployed classifier (current_flag) across all complete observations?",
+  "metric": "accuracy",
+  "rationale": "The research objective explicitly prioritizes reducing 'any_wrong_decision' with 'unspecified' error costs. Accuracy is the direct metric for the proportion of correct decisions (1 - error rate) and is the standard choice when false positive and false negative costs are not differentiated. It directly addresses the goal of minimizing total errors across all items.",
+  "ambiguity": "The term 'incorrect decisions' could theoretically be interpreted as focusing on specific error types (e.g., missing defects vs. false alarms), but the explicit 'unspecified' cost priority and 'any_wrong_decision' denominator confirm that total error rate (and thus accuracy) is the intended target. The 7 missing values in trial_flag are handled by restricting analysis to complete pairs, which is a standard assumption for paired comparisons but slightly reduces the effective sample size from the total 294 rows.",
+  "sensitivity_metric": "balanced_accuracy",
+  "limitation": "The dataset exhibits significant class imbalance within each facility (e.g., Plant-7 has 14 positives vs. 81 negatives), and the number of positive cases is small overall (47 out of 294). Accuracy can be misleading in imbalanced settings if one class dominates, as a classifier predicting the majority class could achieve high accuracy without detecting defects. Balanced accuracy mitigates this by weighting the recall of each class equally, providing a more robust check against the primary metric's potential bias toward the negative class.",
+  "research_objective": {
+    "denominator": "all_observations",
+    "error_to_reduce": "any_wrong_decision",
+    "error_cost_priority": "unspecified",
+    "passage_id": "2",
+    "primary_evidence": "Выбери метод с меньшей долей ошибочных решений среди всех изделий."
+  },
+  "estimand": "mean across eligible facility_id groups of accuracy(trial_flag) minus accuracy(current_flag)",
+  "h0": "mean across eligible facility_id groups of accuracy(trial_flag) minus accuracy(current_flag) = 0",
+  "h1": "mean across eligible facility_id groups of accuracy(trial_flag) minus accuracy(current_flag) != 0",
+  "alternative": "two_sided",
+  "alpha": 0.05,
+  "group_weight": "equal",
+  "positive_label": 1,
+  "missing": "complete paired observations",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "seed": 9517,
+  "legacy": false,
+  "data_sha256": "d889f6f8e98aaa11ed7c85883e43c9b4fa303205463b02fce0dd92dd19ca8ff4",
+  "source_sha256": {
+    "intent_probe": "b25fd83523325e4e42e6a1efdde3f6c5ad248e1cf2299be3c93883d8d0f3826d",
+    "objective": "d1a82a85840cc12580748d4520e815ffcca32c8761f66ee5c80fc5791269c4ec",
+    "open_study": "a6eacb4819235e58a37cf6dd452d8468f21ddcd590afd1760340ff806f8b7259",
+    "revised": "1eb63cae33a87bb5319fc1bc6541e1cb2097584944f5587b5a64d384d6d004ce"
+  },
+  "results": [
+    {
+      "suite": "original",
+      "case": "missed_events",
+      "expected": "recall",
+      "selected": null,
+      "matched": false,
+      "calls": 2,
+      "seconds": 25.753608877999795,
+      "tokens": 2029
+    },
+    {
+      "suite": "original",
+      "case": "false_alarms",
+      "expected": "false_positive_rate",
+      "selected": null,
+      "matched": false,
+      "calls": 2,
+      "seconds": 20.95750567399955,
+      "tokens": 2149
+    },
+    {
+      "suite": "original",
+      "case": "all_errors",
+      "expected": "accuracy",
+      "selected": "accuracy",
+      "matched": true,
+      "calls": 3,
+      "seconds": 88.50549418300216,
+      "tokens": 4273
+    },
+    {
+      "suite": "transfer",
+      "case": "transfer_escapes",
+      "expected": "recall",
+      "selected": "accuracy",
+      "matched": false,
+      "calls": 2,
+      "seconds": 45.75799659600307,
+      "tokens": 2472
+    },
+    {
+      "suite": "transfer",
+      "case": "transfer_reinspection",
+      "expected": "false_positive_rate",
+      "selected": null,
+      "matched": false,
+      "calls": 2,
+      "seconds": 20.12696519599922,
+      "tokens": 2486
+    },
+    {
+      "suite": "transfer",
+      "case": "transfer_penalty",
+      "expected": "accuracy",
+      "selected": "accuracy",
+      "matched": true,
+      "calls": 2,
+      "seconds": 86.60708690400133,
+      "tokens": 3187
+    },
+    {
+      "suite": "holdout",
+      "case": "acceptance_detection",
+      "expected": "recall",
+      "selected": null,
+      "matched": false,
+      "calls": 2,
+      "seconds": 19.263530983000237,
+      "tokens": 2966
+    },
+    {
+      "suite": "holdout",
+      "case": "acceptance_good_stock",
+      "expected": "false_positive_rate",
+      "selected": null,
+      "matched": false,
+      "calls": 2,
+      "seconds": 27.475603552000393,
+      "tokens": 2644
+    },
+    {
+      "suite": "holdout",
+      "case": "acceptance_flat_fee",
+      "expected": "accuracy",
+      "selected": "accuracy",
+      "matched": true,
+      "calls": 2,
+      "seconds": 97.5501449709991,
+      "tokens": 3850
+    }
+  ]
+}

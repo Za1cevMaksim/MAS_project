@@ -1,0 +1,64 @@
+{
+  "rows": 294,
+  "columns": {
+    "facility_id": {
+      "missing": 0,
+      "distinct": 7,
+      "kind": "text"
+    },
+    "current_flag": {
+      "missing": 0,
+      "distinct": 2,
+      "kind": "binary"
+    },
+    "trial_flag": {
+      "missing": 7,
+      "distinct": 2,
+      "kind": "binary"
+    },
+    "verified_fault": {
+      "missing": 0,
+      "distinct": 2,
+      "kind": "binary"
+    }
+  },
+  "complete_pairs": 287,
+  "excluded_incomplete": 7,
+  "groups": {
+    "Plant-1": {
+      "n": 12,
+      "positive": 2,
+      "negative": 10
+    },
+    "Plant-2": {
+      "n": 16,
+      "positive": 3,
+      "negative": 13
+    },
+    "Plant-3": {
+      "n": 20,
+      "positive": 3,
+      "negative": 17
+    },
+    "Plant-4": {
+      "n": 31,
+      "positive": 5,
+      "negative": 26
+    },
+    "Plant-5": {
+      "n": 44,
+      "positive": 7,
+      "negative": 37
+    },
+    "Plant-6": {
+      "n": 69,
+      "positive": 10,
+      "negative": 59
+    },
+    "Plant-7": {
+      "n": 95,
+      "positive": 14,
+      "negative": 81
+    }
+  }
+}

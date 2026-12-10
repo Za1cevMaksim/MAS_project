@@ -1,0 +1,10 @@
+{
+  "decision": "insufficient",
+  "direction": "unclear",
+  "measurement_unit": "fraction",
+  "interpretation": "The candidate model shows an effect of 0.002716093114336277 fraction relative to the baseline. Since the p-value (0.921875) is greater than the alpha threshold (0.05), the result is not statistically significant, and the direction is unclear. The 95% confidence interval [-0.06635338345864661, 0.0643930126859927] contains zero, further supporting the lack of a detectable difference. The exact paired sign flip test did not reject the null hypothesis.",
+  "limitation": "The analysis is limited by small group sizes in some plants (e.g., Plant-1 with n=12) and missing data in the trial_flag column (7 missing values), which may reduce statistical power and introduce bias. The high p-value suggests that any observed effect could be due to random variation rather than a true difference between the candidate and baseline models.",
+  "next_experiment": "To improve the reliability of the results, the next experiment should focus on increasing the sample size for smaller groups, particularly Plant-1 (n=12), where the baseline accuracy is 0.9166666666666666 and the candidate accuracy is 0.75. This group shows a notable negative difference (-0.16666666666666663 fraction), which could be a source of variability. By collecting more data for Plant-1, we can better assess whether this difference is consistent or an outlier, thereby improving the overall statistical power and reducing the impact of small sample sizes on the results.",
+  "ci_position": "includes_zero",
+  "evidence_group": "Plant-1"
+}

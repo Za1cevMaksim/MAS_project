@@ -1,0 +1,21 @@
+{
+  "worker_contract": 2,
+  "temperature": 0.1,
+  "max_tokens_per_call": 2500,
+  "seed": 9517,
+  "model": "qwen/qwen3.8-27b",
+  "variant": "mas",
+  "source_sha256": {
+    "open_study.py": "a6eacb4819235e58a37cf6dd452d8468f21ddcd590afd1760340ff806f8b7259",
+    "open_data.py": "34a737e59c9c75c4149060c17600f47675304c56dd709166af513c2409a38b27",
+    "objective.py": "d8b2c6123b84836bdc7beff9845d18b5ee0fe778edee913768b3a7daef163081",
+    "open_report.py": "a03fe7385dcfb093476a41009bbf288d8f784df52dcd84226f9e9ae6febe57f7",
+    "revised.py": "1eb63cae33a87bb5319fc1bc6541e1cb2097584944f5587b5a64d384d6d004ce",
+    "study_replay.py": "8162da83f2ffa553837f4c12d5354b2cc4c22b06fe8c58ce8b65fce8f1b823f1",
+    "sandbox.py": "ecebf74c012d85596e319cf2b2462c18f7c59fcab45fee30546781886c41a3f3",
+    "analysis_contract.py": "273dfb2f201c72c7028e853323faf70313ce1e6031bc0f4b06296891ea97ee3d",
+    "studies.py": "ded72ecb1e9b03ba7be2004e1ab4ecc550eb49f687c48595341ca4e006d49268",
+    "frozen.py": "a416e1b75ee0ed9cfea0ac13927c0a0f7bc1b03bb16783df0117d2e313b0e990",
+    "contracts.py": "9ae22d8c44425a8fcb061ffaab773795455e50f99647d484158305d4884ec272"
+  }
+}

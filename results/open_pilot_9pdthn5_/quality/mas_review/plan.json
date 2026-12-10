@@ -1,0 +1,22 @@
+{
+  "question": "Does the experimental classifier (trial_flag) demonstrate a statistically significant difference in the rate of correctly identifying verified defects (verified_fault = 1) compared to the deployed classifier (current_flag) across the 7 independent factories?",
+  "metric": "recall",
+  "rationale": "The observation states the replacement is 'better overall,' but in the context of defect detection, 'better' typically implies a higher ability to catch actual defects (sensitivity/recall) rather than just overall accuracy, especially given the class imbalance (44 positives out of 294 rows, ~15% prevalence). Accuracy is a misleading metric here because a classifier predicting all negatives would achieve ~85% accuracy, masking poor defect detection. Recall directly measures the proportion of actual defects that are correctly identified, which aligns with the business priority of minimizing false negatives (missed defects). The data dictionary defines Class 1 as the positive outcome (defect), so recall is the most relevant metric for evaluating the classifier's effectiveness in detecting these critical events. The previous plan's choice of accuracy was flawed due to the imbalance and the specific context of defect detection.",
+  "ambiguity": "The term 'better' is ambiguous. It could mean higher sensitivity (catching more defects), higher specificity (fewer false alarms), or higher overall accuracy. However, in the context of defect detection, missing a defect (false negative) is typically far more costly than a false alarm (false positive). Therefore, prioritizing recall (sensitivity) is a reasonable interpretation of 'better' for this specific application. If the cost of false alarms were higher, precision or specificity would be more appropriate, but the brief does not specify this, and the default assumption in quality control is to minimize missed defects.",
+  "sensitivity_metric": "accuracy",
+  "limitation": "The primary limitation is the small number of positive cases (defects) in the dataset. With only 44 total positive cases across 7 plants, the power to detect a difference in recall is low. A small change in the number of true positives detected could lead to large swings in the recall estimate, making the sensitivity analysis unstable. Additionally, the 7 missing values in trial_flag are excluded, which could introduce bias if the missingness is related to the outcome (e.g., if the experimental classifier failed to output a prediction for certain difficult cases). The statistical test should account for the clustering by plant (mixed-effects model or cluster-robust standard errors) rather than treating all 287 complete pairs as independent observations, as the ontology defines 'facility_id' as 'Independent factory' but the data is clustered within these factories.",
+  "estimand": "mean across eligible facility_id groups of recall(trial_flag) minus recall(current_flag)",
+  "h0": "mean across eligible facility_id groups of recall(trial_flag) minus recall(current_flag) = 0",
+  "h1": "mean across eligible facility_id groups of recall(trial_flag) minus recall(current_flag) != 0",
+  "alternative": "two_sided",
+  "alpha": 0.05,
+  "group_weight": "equal",
+  "positive_label": 1,
+  "missing": "complete paired observations",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  }
+}

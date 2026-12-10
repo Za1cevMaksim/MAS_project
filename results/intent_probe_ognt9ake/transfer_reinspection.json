@@ -1,0 +1,182 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "seed": 9517,
+  "calls": [
+    {
+      "role": "methodologist",
+      "instruction": "Choose the numbered passage that states the PRIMARY decision criterion. A side check or a measure requested for reference is secondary. If several passages concern the same decision, prefer the one defining what is measured. For an ambiguous question choose the passage posing it.",
+      "input": {
+        "passages": {
+          "1": "Сколько годных изделий зря задерживает контроль?",
+          "2": "Для сравнения берите только подтверждённые годные изделия каждой площадки.",
+          "3": "Найденный брак интересует нас во вторую очередь."
+        }
+      },
+      "usage": {
+        "prompt_tokens": 845,
+        "completion_tokens": 9,
+        "total_tokens": 854,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\"passage_id\": \"1\"}",
+      "contract_errors": [],
+      "seconds": 4.3574774759981665
+    },
+    {
+      "role": "methodologist",
+      "instruction": "Interpret the selected primary passage in context. First decide which items are eligible for the rate within one site. Specify denominator independently of class frequencies: actual_positives = only items with a verified event/defect; actual_negatives = only verified event-free/healthy items; all_observations = every inspected item; each_true_class_separately = compute one rate in each true class then weight the two rates equally. Then name the primary error: missed_positive = a real event went undetected; false_alarm = an event-free item was flagged; any_wrong_decision = any wrong answer costs one per item; equal_class_error = equal weighting of the two class-specific rates. Explain the cost priority. If no priority or criterion is given use unspecified for both fields. For an explicit objective outside the listed options use other for the unsupported component.",
+      "input": {
+        "primary_passage": "Сколько годных изделий зря задерживает контроль?",
+        "passages": {
+          "1": "Сколько годных изделий зря задерживает контроль?",
+          "2": "Для сравнения берите только подтверждённые годные изделия каждой площадки.",
+          "3": "Найденный брак интересует нас во вторую очередь."
+        },
+        "label_definition": "Audited binary outcome; positive 1 denotes a defect."
+      },
+      "usage": {
+        "prompt_tokens": 1205,
+        "completion_tokens": 29,
+        "total_tokens": 1234,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\"denominator\": \"actual_positives\", \"error_to_reduce\": \"missed_positive\", \"error_cost_priority\": \"unspecified\"}",
+      "contract_errors": [],
+      "seconds": 7.332326660001854
+    },
+    {
+      "role": "methodologist",
+      "instruction": "Formulate the research question. Choose a primary and a distinct sensitivity metric from the observation, explain why, competing interpretations and assumptions. Class 1 is the positive outcome defined in the data dictionary. Supported design: candidate minus baseline, equally weighted paired groups, two-sided test. Use only the brief and profile. Limitations must be specific to these data.",
+      "input": {
+        "brief": {
+          "observation": "Сколько годных изделий зря задерживает контроль? Для сравнения берите только подтверждённые годные изделия каждой площадки. Найденный брак интересует нас во вторую очередь.",
+          "columns": {
+            "group": "facility_id",
+            "baseline": "current_flag",
+            "candidate": "trial_flag",
+            "truth": "verified_fault"
+          },
+          "ontology": {
+            "facility_id": "Independent factory",
+            "current_flag": "Deployed binary classifier prediction",
+            "trial_flag": "Experimental binary classifier prediction",
+            "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+          }
+        },
+        "profile": {
+          "rows": 294,
+          "columns": {
+            "facility_id": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "current_flag": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_flag": {
+              "missing": 7,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "verified_fault": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 287,
+          "excluded_incomplete": 7,
+          "groups": {
+            "Plant-1": {
+              "n": 12,
+              "positive": 2,
+              "negative": 10
+            },
+            "Plant-2": {
+              "n": 16,
+              "positive": 3,
+              "negative": 13
+            },
+            "Plant-3": {
+              "n": 20,
+              "positive": 3,
+              "negative": 17
+            },
+            "Plant-4": {
+              "n": 31,
+              "positive": 5,
+              "negative": 26
+            },
+            "Plant-5": {
+              "n": 44,
+              "positive": 7,
+              "negative": 37
+            },
+            "Plant-6": {
+              "n": 69,
+              "positive": 10,
+              "negative": 59
+            },
+            "Plant-7": {
+              "n": 95,
+              "positive": 14,
+              "negative": 81
+            }
+          }
+        },
+        "research_objective": {
+          "denominator": "actual_positives",
+          "error_to_reduce": "missed_positive",
+          "error_cost_priority": "unspecified",
+          "passage_id": "1",
+          "primary_evidence": "Сколько годных изделий зря задерживает контроль?"
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1506,
+        "completion_tokens": 373,
+        "total_tokens": 1879,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"question\": \"Does the experimental classifier (trial_flag) detect more verified defects (verified_fault = 1) than the deployed classifier (current_flag) across the 7 factories?\",\n  \"metric\": \"recall\",\n  \"rationale\": \"The research objective explicitly prioritizes reducing 'missed_positive' errors with a denominator of 'actual_positives'. Recall (True Positive Rate) is the standard metric for measuring the proportion of actual positives that are correctly identified, directly addressing the goal of catching more defects.\",\n  \"ambiguity\": \"The brief asks 'how many annual defects does control hold back?', which could be interpreted as a count of missed defects (False Negatives) rather than a rate. However, given the varying group sizes (n=12 to n=95), a rate (recall) is more appropriate for comparison than a raw count. Additionally, 'control' is ambiguous: it could refer to the baseline (current_flag) or the ground truth. The context 'candidate minus baseline' implies comparing trial vs current, so 'control' likely means the baseline system's performance relative to the candidate.\",\n  \"sensitivity_metric\": \"false_positive_rate\",\n  \"limitation\": \"The dataset contains only 44 total positive cases (verified_fault=1) across 7 groups. With such a small number of positives, the estimate of recall is highly unstable and sensitive to single-case changes. Furthermore, 7 rows are excluded due to missing trial_flag values, which may introduce selection bias if the missingness is related to the outcome or group characteristics. The small sample size per group (e.g., Plant-1 has only 2 positives) makes it impossible to draw reliable conclusions about group-specific performance or to conduct a robust two-sided test with adequate power.\"\n}",
+      "contract_errors": [],
+      "seconds": 52.03464135199829
+    }
+  ],
+  "research_objective": {
+    "denominator": "actual_positives",
+    "error_to_reduce": "missed_positive",
+    "error_cost_priority": "unspecified",
+    "passage_id": "1",
+    "primary_evidence": "Сколько годных изделий зря задерживает контроль?"
+  },
+  "plan": {
+    "question": "Does the experimental classifier (trial_flag) detect more verified defects (verified_fault = 1) than the deployed classifier (current_flag) across the 7 factories?",
+    "metric": "recall",
+    "rationale": "The research objective explicitly prioritizes reducing 'missed_positive' errors with a denominator of 'actual_positives'. Recall (True Positive Rate) is the standard metric for measuring the proportion of actual positives that are correctly identified, directly addressing the goal of catching more defects.",
+    "ambiguity": "The brief asks 'how many annual defects does control hold back?', which could be interpreted as a count of missed defects (False Negatives) rather than a rate. However, given the varying group sizes (n=12 to n=95), a rate (recall) is more appropriate for comparison than a raw count. Additionally, 'control' is ambiguous: it could refer to the baseline (current_flag) or the ground truth. The context 'candidate minus baseline' implies comparing trial vs current, so 'control' likely means the baseline system's performance relative to the candidate.",
+    "sensitivity_metric": "false_positive_rate",
+    "limitation": "The dataset contains only 44 total positive cases (verified_fault=1) across 7 groups. With such a small number of positives, the estimate of recall is highly unstable and sensitive to single-case changes. Furthermore, 7 rows are excluded due to missing trial_flag values, which may introduce selection bias if the missingness is related to the outcome or group characteristics. The small sample size per group (e.g., Plant-1 has only 2 positives) makes it impossible to draw reliable conclusions about group-specific performance or to conduct a robust two-sided test with adequate power."
+  },
+  "suite": "transfer",
+  "case": "transfer_reinspection",
+  "expected": "false_positive_rate",
+  "selected": "recall",
+  "matched": false,
+  "passage_id": "1",
+  "passage_matched": true,
+  "denominator": "actual_positives",
+  "denominator_matched": false,
+  "call_count": 3,
+  "seconds": 63.72444548799831,
+  "tokens": 3967
+}

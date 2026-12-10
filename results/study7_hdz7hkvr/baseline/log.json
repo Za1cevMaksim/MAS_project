@@ -1,0 +1,135 @@
+{
+  "effect": 0.13332344478667416,
+  "p": 0.09375,
+  "ci95": [
+    0.02131371066945296,
+    0.2505598308665299
+  ],
+  "iqr_flagged_units": [],
+  "test": "exact paired sign flip",
+  "unit_scores": {
+    "Plant-1": [
+      0.75,
+      0.65
+    ],
+    "Plant-2": [
+      0.6282051282051282,
+      0.9615384615384616
+    ],
+    "Plant-3": [
+      1.0,
+      0.9705882352941176
+    ],
+    "Plant-4": [
+      0.8,
+      0.8615384615384616
+    ],
+    "Plant-5": [
+      0.7451737451737452,
+      0.888030888030888
+    ],
+    "Plant-6": [
+      0.6330508474576271,
+      0.9745762711864407
+    ],
+    "Plant-7": [
+      0.6723985890652557,
+      0.8558201058201058
+    ]
+  },
+  "metric": "balanced_accuracy",
+  "measurement_unit": "fraction",
+  "alpha": 0.05,
+  "contrast": "mean across eligible facility_id groups of balanced_accuracy(trial_flag) minus balanced_accuracy(current_flag)",
+  "profile": {
+    "rows": 294,
+    "columns": {
+      "facility_id": {
+        "missing": 0,
+        "distinct": 7,
+        "kind": "text"
+      },
+      "current_flag": {
+        "missing": 0,
+        "distinct": 2,
+        "kind": "binary"
+      },
+      "trial_flag": {
+        "missing": 7,
+        "distinct": 2,
+        "kind": "binary"
+      },
+      "verified_fault": {
+        "missing": 0,
+        "distinct": 2,
+        "kind": "binary"
+      }
+    },
+    "complete_pairs": 287,
+    "excluded_incomplete": 7,
+    "groups": {
+      "Plant-1": {
+        "n": 12,
+        "positive": 2,
+        "negative": 10
+      },
+      "Plant-2": {
+        "n": 16,
+        "positive": 3,
+        "negative": 13
+      },
+      "Plant-3": {
+        "n": 20,
+        "positive": 3,
+        "negative": 17
+      },
+      "Plant-4": {
+        "n": 31,
+        "positive": 5,
+        "negative": 26
+      },
+      "Plant-5": {
+        "n": 44,
+        "positive": 7,
+        "negative": 37
+      },
+      "Plant-6": {
+        "n": 69,
+        "positive": 10,
+        "negative": 59
+      },
+      "Plant-7": {
+        "n": 95,
+        "positive": 14,
+        "negative": 81
+      }
+    }
+  },
+  "sensitivity": {
+    "accuracy": {
+      "groups": [
+        "Plant-1",
+        "Plant-2",
+        "Plant-3",
+        "Plant-4",
+        "Plant-5",
+        "Plant-6",
+        "Plant-7"
+      ],
+      "effect": 0.002716093114336277
+    },
+    "false_positive_rate": {
+      "groups": [
+        "Plant-1",
+        "Plant-2",
+        "Plant-3",
+        "Plant-4",
+        "Plant-5",
+        "Plant-6",
+        "Plant-7"
+      ],
+      "effect": 0.05920345056270613
+    }
+  },
+  "excluded_groups": []
+}

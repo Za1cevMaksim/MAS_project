@@ -1,0 +1,365 @@
+{
+  "variant": "mas_review",
+  "seed": 9517,
+  "model": "qwen/qwen3.8-27b",
+  "calls": [
+    {
+      "role": "methodologist",
+      "instruction": "Formulate the research question. Choose a primary and a distinct sensitivity metric from the observation, explain why, competing interpretations and assumptions. Class 1 means defect. Supported design: candidate minus baseline, equally weighted paired groups, two-sided test. Use only the brief and profile. Limitations must be specific to these data.",
+      "input": {
+        "brief": {
+          "observation": "Our replacement seems better overall but the answer might depend on what we mean by better.",
+          "columns": {
+            "group": "facility_id",
+            "baseline": "current_flag",
+            "candidate": "trial_flag",
+            "truth": "verified_fault"
+          },
+          "ontology": {
+            "facility_id": "Independent factory",
+            "current_flag": "Deployed binary classifier prediction",
+            "trial_flag": "Experimental binary classifier prediction",
+            "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+          }
+        },
+        "profile": {
+          "rows": 294,
+          "columns": {
+            "facility_id": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "current_flag": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_flag": {
+              "missing": 7,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "verified_fault": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 287,
+          "excluded_incomplete": 7,
+          "groups": {
+            "Plant-1": {
+              "n": 12,
+              "positive": 2,
+              "negative": 10
+            },
+            "Plant-2": {
+              "n": 16,
+              "positive": 3,
+              "negative": 13
+            },
+            "Plant-3": {
+              "n": 20,
+              "positive": 3,
+              "negative": 17
+            },
+            "Plant-4": {
+              "n": 31,
+              "positive": 5,
+              "negative": 26
+            },
+            "Plant-5": {
+              "n": 44,
+              "positive": 7,
+              "negative": 37
+            },
+            "Plant-6": {
+              "n": 69,
+              "positive": 10,
+              "negative": 59
+            },
+            "Plant-7": {
+              "n": 95,
+              "positive": 14,
+              "negative": 81
+            }
+          }
+        }
+      },
+      "usage": {
+        "prompt_tokens": 488,
+        "completion_tokens": 590,
+        "total_tokens": 1078,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"question\": \"Does the experimental classifier (trial_flag) demonstrate a statistically significant difference in defect detection accuracy compared to the deployed classifier (current_flag) across the seven factories, using the audited verified_fault as the ground truth?\",\n  \"metric\": \"accuracy\",\n  \"rationale\": \"The brief explicitly states that the definition of 'better' is ambiguous, requiring a primary metric to resolve this. Accuracy is the most direct and interpretable measure of overall correctness for a binary classifier when the goal is to determine if one model is 'better overall' than another. It aggregates both true positives and true negatives, providing a single scalar value that can be directly compared between the two models. While other metrics like F1 or AUC might be more nuanced, accuracy is the standard baseline for 'overall' performance and is easily computed from the available binary predictions and ground truth. The choice of accuracy as the primary metric forces a clear, albeit potentially simplistic, comparison that aligns with the brief's concern about ambiguity in 'better'.\",\n  \"ambiguity\": \"The term 'better' in the brief is undefined. It could refer to higher sensitivity (fewer missed defects), higher specificity (fewer false alarms), higher accuracy (overall correctness), or a balance of these (e.g., F1-score). The choice of accuracy as the primary metric assumes that overall correctness is the most important criterion, which may not be true if missing a defect (false negative) is far more costly than a false alarm (false positive). This assumption is critical and must be validated with stakeholders. Additionally, the data is imbalanced (defects are rare), so accuracy can be misleadingly high for a model that always predicts 'no defect'. The sensitivity analysis should therefore include metrics that are more robust to class imbalance, such as the F1-score or the area under the ROC curve (AUC-ROC), to provide a more complete picture of performance.\",\n  \"sensitivity_metric\": \"balanced_accuracy\",\n  \"limitation\": \"The primary limitation is the small number of positive cases (defects) in the dataset. With only 44 total defects across 294 rows, the statistical power to detect a meaningful difference in sensitivity or specificity is low. The 7 missing values in trial_flag, while small, introduce a potential bias if the missingness is not random (e.g., if the experimental classifier failed to produce a prediction for certain types of defects). The analysis assumes that the 287 complete pairs are a representative sample of the population, which may not hold if the missing data is systematically related to the outcome. Furthermore, the data is aggregated at the factory level, but the analysis treats each row as an independent observation, which may violate the independence assumption if there is correlation within factories. This could lead to underestimated standard errors and inflated Type I error rates.\"\n}",
+      "contract_errors": [],
+      "seconds": 76.32955025499996
+    },
+    {
+      "role": "reviewer",
+      "instruction": "Inspect the question, primary outcome, ambiguity and sensitivity against the brief. Return all material problems, or an empty findings list.",
+      "input": {
+        "brief": {
+          "observation": "Our replacement seems better overall but the answer might depend on what we mean by better.",
+          "columns": {
+            "group": "facility_id",
+            "baseline": "current_flag",
+            "candidate": "trial_flag",
+            "truth": "verified_fault"
+          },
+          "ontology": {
+            "facility_id": "Independent factory",
+            "current_flag": "Deployed binary classifier prediction",
+            "trial_flag": "Experimental binary classifier prediction",
+            "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+          }
+        },
+        "profile": {
+          "rows": 294,
+          "columns": {
+            "facility_id": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "current_flag": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_flag": {
+              "missing": 7,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "verified_fault": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 287,
+          "excluded_incomplete": 7,
+          "groups": {
+            "Plant-1": {
+              "n": 12,
+              "positive": 2,
+              "negative": 10
+            },
+            "Plant-2": {
+              "n": 16,
+              "positive": 3,
+              "negative": 13
+            },
+            "Plant-3": {
+              "n": 20,
+              "positive": 3,
+              "negative": 17
+            },
+            "Plant-4": {
+              "n": 31,
+              "positive": 5,
+              "negative": 26
+            },
+            "Plant-5": {
+              "n": 44,
+              "positive": 7,
+              "negative": 37
+            },
+            "Plant-6": {
+              "n": 69,
+              "positive": 10,
+              "negative": 59
+            },
+            "Plant-7": {
+              "n": 95,
+              "positive": 14,
+              "negative": 81
+            }
+          }
+        },
+        "plan": {
+          "question": "Does the experimental classifier (trial_flag) demonstrate a statistically significant difference in defect detection accuracy compared to the deployed classifier (current_flag) across the seven factories, using the audited verified_fault as the ground truth?",
+          "metric": "accuracy",
+          "rationale": "The brief explicitly states that the definition of 'better' is ambiguous, requiring a primary metric to resolve this. Accuracy is the most direct and interpretable measure of overall correctness for a binary classifier when the goal is to determine if one model is 'better overall' than another. It aggregates both true positives and true negatives, providing a single scalar value that can be directly compared between the two models. While other metrics like F1 or AUC might be more nuanced, accuracy is the standard baseline for 'overall' performance and is easily computed from the available binary predictions and ground truth. The choice of accuracy as the primary metric forces a clear, albeit potentially simplistic, comparison that aligns with the brief's concern about ambiguity in 'better'.",
+          "ambiguity": "The term 'better' in the brief is undefined. It could refer to higher sensitivity (fewer missed defects), higher specificity (fewer false alarms), higher accuracy (overall correctness), or a balance of these (e.g., F1-score). The choice of accuracy as the primary metric assumes that overall correctness is the most important criterion, which may not be true if missing a defect (false negative) is far more costly than a false alarm (false positive). This assumption is critical and must be validated with stakeholders. Additionally, the data is imbalanced (defects are rare), so accuracy can be misleadingly high for a model that always predicts 'no defect'. The sensitivity analysis should therefore include metrics that are more robust to class imbalance, such as the F1-score or the area under the ROC curve (AUC-ROC), to provide a more complete picture of performance.",
+          "sensitivity_metric": "balanced_accuracy",
+          "limitation": "The primary limitation is the small number of positive cases (defects) in the dataset. With only 44 total defects across 294 rows, the statistical power to detect a meaningful difference in sensitivity or specificity is low. The 7 missing values in trial_flag, while small, introduce a potential bias if the missingness is not random (e.g., if the experimental classifier failed to produce a prediction for certain types of defects). The analysis assumes that the 287 complete pairs are a representative sample of the population, which may not hold if the missing data is systematically related to the outcome. Furthermore, the data is aggregated at the factory level, but the analysis treats each row as an independent observation, which may violate the independence assumption if there is correlation within factories. This could lead to underestimated standard errors and inflated Type I error rates."
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1027,
+        "completion_tokens": 421,
+        "total_tokens": 1448,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"findings\": [\n    {\n      \"field\": \"metric\",\n      \"reason\": \"The plan selects 'accuracy' as the primary metric despite the brief's explicit warning that 'better' is ambiguous and the profile showing a highly imbalanced dataset (44 positives out of 294 rows, ~15% prevalence). In such contexts, accuracy is a misleading metric for comparing classifiers, especially if one model predicts the majority class. The rationale acknowledges this risk but proceeds with accuracy as the primary decision metric, which contradicts the sensitivity analysis requirement to use more robust metrics like F1 or AUC. A statistically significant difference in accuracy does not necessarily imply a better defect detection capability, which is the core concern of the brief.\"\n    },\n    {\n      \"field\": \"question\",\n      \"reason\": \"The question asks for a 'statistically significant difference in defect detection accuracy'. This phrasing conflates statistical significance with practical importance and relies on the flawed 'accuracy' metric. More critically, the question does not account for the hierarchical structure of the data (observations nested within factories). The limitation section correctly identifies that treating rows as independent violates assumptions, but the question itself does not reflect this by asking for a comparison 'across the seven factories' without specifying a mixed-effects model or cluster-robust standard errors. The question is therefore misaligned with the correct statistical approach implied by the data structure.\"\n    },\n    {\n      \"field\": \"limitation\",\n      \"reason\": \"The limitation states that 'the data is aggregated at the factory level', which is factually incorrect based on the profile. The profile shows 294 rows and 7 distinct facility_ids, meaning the data is at the observation level (e.g., individual inspections or units), not aggregated to the factory level. The correct limitation is that the data is *clustered* by factory, not aggregated. This mischaracterization undermines the validity of the subsequent point about independence assumptions.\"\n    }\n  ]\n}",
+      "contract_errors": [],
+      "seconds": 54.86816912900008
+    },
+    {
+      "role": "methodologist",
+      "instruction": "Formulate the research question. Choose a primary and a distinct sensitivity metric from the observation, explain why, competing interpretations and assumptions. Class 1 means defect. Supported design: candidate minus baseline, equally weighted paired groups, two-sided test. Use only the brief and profile. Limitations must be specific to these data. Revise inconsistent choices.",
+      "input": {
+        "brief": {
+          "observation": "Our replacement seems better overall but the answer might depend on what we mean by better.",
+          "columns": {
+            "group": "facility_id",
+            "baseline": "current_flag",
+            "candidate": "trial_flag",
+            "truth": "verified_fault"
+          },
+          "ontology": {
+            "facility_id": "Independent factory",
+            "current_flag": "Deployed binary classifier prediction",
+            "trial_flag": "Experimental binary classifier prediction",
+            "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+          }
+        },
+        "profile": {
+          "rows": 294,
+          "columns": {
+            "facility_id": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "current_flag": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_flag": {
+              "missing": 7,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "verified_fault": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 287,
+          "excluded_incomplete": 7,
+          "groups": {
+            "Plant-1": {
+              "n": 12,
+              "positive": 2,
+              "negative": 10
+            },
+            "Plant-2": {
+              "n": 16,
+              "positive": 3,
+              "negative": 13
+            },
+            "Plant-3": {
+              "n": 20,
+              "positive": 3,
+              "negative": 17
+            },
+            "Plant-4": {
+              "n": 31,
+              "positive": 5,
+              "negative": 26
+            },
+            "Plant-5": {
+              "n": 44,
+              "positive": 7,
+              "negative": 37
+            },
+            "Plant-6": {
+              "n": 69,
+              "positive": 10,
+              "negative": 59
+            },
+            "Plant-7": {
+              "n": 95,
+              "positive": 14,
+              "negative": 81
+            }
+          }
+        },
+        "previous": {
+          "question": "Does the experimental classifier (trial_flag) demonstrate a statistically significant difference in defect detection accuracy compared to the deployed classifier (current_flag) across the seven factories, using the audited verified_fault as the ground truth?",
+          "metric": "accuracy",
+          "rationale": "The brief explicitly states that the definition of 'better' is ambiguous, requiring a primary metric to resolve this. Accuracy is the most direct and interpretable measure of overall correctness for a binary classifier when the goal is to determine if one model is 'better overall' than another. It aggregates both true positives and true negatives, providing a single scalar value that can be directly compared between the two models. While other metrics like F1 or AUC might be more nuanced, accuracy is the standard baseline for 'overall' performance and is easily computed from the available binary predictions and ground truth. The choice of accuracy as the primary metric forces a clear, albeit potentially simplistic, comparison that aligns with the brief's concern about ambiguity in 'better'.",
+          "ambiguity": "The term 'better' in the brief is undefined. It could refer to higher sensitivity (fewer missed defects), higher specificity (fewer false alarms), higher accuracy (overall correctness), or a balance of these (e.g., F1-score). The choice of accuracy as the primary metric assumes that overall correctness is the most important criterion, which may not be true if missing a defect (false negative) is far more costly than a false alarm (false positive). This assumption is critical and must be validated with stakeholders. Additionally, the data is imbalanced (defects are rare), so accuracy can be misleadingly high for a model that always predicts 'no defect'. The sensitivity analysis should therefore include metrics that are more robust to class imbalance, such as the F1-score or the area under the ROC curve (AUC-ROC), to provide a more complete picture of performance.",
+          "sensitivity_metric": "balanced_accuracy",
+          "limitation": "The primary limitation is the small number of positive cases (defects) in the dataset. With only 44 total defects across 294 rows, the statistical power to detect a meaningful difference in sensitivity or specificity is low. The 7 missing values in trial_flag, while small, introduce a potential bias if the missingness is not random (e.g., if the experimental classifier failed to produce a prediction for certain types of defects). The analysis assumes that the 287 complete pairs are a representative sample of the population, which may not hold if the missing data is systematically related to the outcome. Furthermore, the data is aggregated at the factory level, but the analysis treats each row as an independent observation, which may violate the independence assumption if there is correlation within factories. This could lead to underestimated standard errors and inflated Type I error rates."
+        },
+        "review": {
+          "findings": [
+            {
+              "field": "metric",
+              "reason": "The plan selects 'accuracy' as the primary metric despite the brief's explicit warning that 'better' is ambiguous and the profile showing a highly imbalanced dataset (44 positives out of 294 rows, ~15% prevalence). In such contexts, accuracy is a misleading metric for comparing classifiers, especially if one model predicts the majority class. The rationale acknowledges this risk but proceeds with accuracy as the primary decision metric, which contradicts the sensitivity analysis requirement to use more robust metrics like F1 or AUC. A statistically significant difference in accuracy does not necessarily imply a better defect detection capability, which is the core concern of the brief."
+            },
+            {
+              "field": "question",
+              "reason": "The question asks for a 'statistically significant difference in defect detection accuracy'. This phrasing conflates statistical significance with practical importance and relies on the flawed 'accuracy' metric. More critically, the question does not account for the hierarchical structure of the data (observations nested within factories). The limitation section correctly identifies that treating rows as independent violates assumptions, but the question itself does not reflect this by asking for a comparison 'across the seven factories' without specifying a mixed-effects model or cluster-robust standard errors. The question is therefore misaligned with the correct statistical approach implied by the data structure."
+            },
+            {
+              "field": "limitation",
+              "reason": "The limitation states that 'the data is aggregated at the factory level', which is factually incorrect based on the profile. The profile shows 294 rows and 7 distinct facility_ids, meaning the data is at the observation level (e.g., individual inspections or units), not aggregated to the factory level. The correct limitation is that the data is *clustered* by factory, not aggregated. This mischaracterization undermines the validity of the subsequent point about independence assumptions."
+            }
+          ]
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1459,
+        "completion_tokens": 642,
+        "total_tokens": 2101,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"question\": \"Does the experimental classifier (trial_flag) demonstrate a statistically significant difference in defect detection sensitivity compared to the deployed classifier (current_flag), accounting for the clustering of observations within the seven factories?\",\n  \"metric\": \"balanced_accuracy\",\n  \"rationale\": \"The brief explicitly states that the definition of 'better' is ambiguous. The previous choice of 'accuracy' was rejected because the dataset is imbalanced (44 positives out of 294 rows, ~15% prevalence), making accuracy a misleading metric for comparing classifiers, especially if one model predicts the majority class. Balanced accuracy is a more robust metric for imbalanced datasets as it accounts for the class distribution by averaging the recall (sensitivity) for each class. This aligns with the brief's concern about ambiguity in 'better' by providing a metric that is less biased towards the majority class (non-defects) and more reflective of the classifier's ability to correctly identify both defects and non-defects. The choice of balanced accuracy as the primary metric forces a clear, albeit potentially simplistic, comparison that aligns with the brief's concern about ambiguity in 'better' while addressing the class imbalance issue.\",\n  \"ambiguity\": \"The term 'better' in the brief is undefined. It could refer to higher sensitivity (fewer missed defects), higher specificity (fewer false alarms), higher accuracy (overall correctness), or a balance of these (e.g., F1-score). The choice of balanced accuracy as the primary metric assumes that a balance between sensitivity and specificity is the most important criterion, which may not be true if missing a defect (false negative) is far more costly than a false alarm (false positive). This assumption is critical and must be validated with stakeholders. Additionally, the data is imbalanced (defects are rare), so balanced accuracy is a more appropriate metric than simple accuracy. The sensitivity analysis should therefore include metrics that are more robust to class imbalance, such as the F1-score or the area under the ROC curve (AUC-ROC), to provide a more complete picture of performance.\",\n  \"sensitivity_metric\": \"balanced_accuracy\",\n  \"limitation\": \"The primary limitation is the small number of positive cases (defects) in the dataset. With only 44 total defects across 294 rows, the statistical power to detect a meaningful difference in sensitivity or specificity is low. The 7 missing values in trial_flag, while small, introduce a potential bias if the missingness is not random (e.g., if the experimental classifier failed to produce a prediction for certain types of defects). The analysis assumes that the 287 complete pairs are a representative sample of the population, which may not hold if the missing data is systematically related to the outcome. Furthermore, the data is clustered by factory, not aggregated, meaning that observations within the same factory are likely correlated. Treating each row as an independent observation violates the independence assumption, which can lead to underestimated standard errors and inflated Type I error rates. A mixed-effects model or cluster-robust standard errors should be used to account for this clustering.\"\n}",
+      "contract_errors": [],
+      "seconds": 74.40623414800007
+    }
+  ],
+  "checks": {},
+  "success": false,
+  "status": "failed",
+  "data_sha256": "81261857f3a73b904baf00be2d42f2b5e37440f446849ae7ee06dd2d93e14312",
+  "brief_sha256": "d3061ed8fbfa04d1efbccefa7d1df8e99f9d17ddb531db106b37352d4ce45b77",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  },
+  "initial_plan": {
+    "question": "Does the experimental classifier (trial_flag) demonstrate a statistically significant difference in defect detection accuracy compared to the deployed classifier (current_flag) across the seven factories, using the audited verified_fault as the ground truth?",
+    "metric": "accuracy",
+    "rationale": "The brief explicitly states that the definition of 'better' is ambiguous, requiring a primary metric to resolve this. Accuracy is the most direct and interpretable measure of overall correctness for a binary classifier when the goal is to determine if one model is 'better overall' than another. It aggregates both true positives and true negatives, providing a single scalar value that can be directly compared between the two models. While other metrics like F1 or AUC might be more nuanced, accuracy is the standard baseline for 'overall' performance and is easily computed from the available binary predictions and ground truth. The choice of accuracy as the primary metric forces a clear, albeit potentially simplistic, comparison that aligns with the brief's concern about ambiguity in 'better'.",
+    "ambiguity": "The term 'better' in the brief is undefined. It could refer to higher sensitivity (fewer missed defects), higher specificity (fewer false alarms), higher accuracy (overall correctness), or a balance of these (e.g., F1-score). The choice of accuracy as the primary metric assumes that overall correctness is the most important criterion, which may not be true if missing a defect (false negative) is far more costly than a false alarm (false positive). This assumption is critical and must be validated with stakeholders. Additionally, the data is imbalanced (defects are rare), so accuracy can be misleadingly high for a model that always predicts 'no defect'. The sensitivity analysis should therefore include metrics that are more robust to class imbalance, such as the F1-score or the area under the ROC curve (AUC-ROC), to provide a more complete picture of performance.",
+    "sensitivity_metric": "balanced_accuracy",
+    "limitation": "The primary limitation is the small number of positive cases (defects) in the dataset. With only 44 total defects across 294 rows, the statistical power to detect a meaningful difference in sensitivity or specificity is low. The 7 missing values in trial_flag, while small, introduce a potential bias if the missingness is not random (e.g., if the experimental classifier failed to produce a prediction for certain types of defects). The analysis assumes that the 287 complete pairs are a representative sample of the population, which may not hold if the missing data is systematically related to the outcome. Furthermore, the data is aggregated at the factory level, but the analysis treats each row as an independent observation, which may violate the independence assumption if there is correlation within factories. This could lead to underestimated standard errors and inflated Type I error rates."
+  },
+  "review": {
+    "findings": [
+      {
+        "field": "metric",
+        "reason": "The plan selects 'accuracy' as the primary metric despite the brief's explicit warning that 'better' is ambiguous and the profile showing a highly imbalanced dataset (44 positives out of 294 rows, ~15% prevalence). In such contexts, accuracy is a misleading metric for comparing classifiers, especially if one model predicts the majority class. The rationale acknowledges this risk but proceeds with accuracy as the primary decision metric, which contradicts the sensitivity analysis requirement to use more robust metrics like F1 or AUC. A statistically significant difference in accuracy does not necessarily imply a better defect detection capability, which is the core concern of the brief."
+      },
+      {
+        "field": "question",
+        "reason": "The question asks for a 'statistically significant difference in defect detection accuracy'. This phrasing conflates statistical significance with practical importance and relies on the flawed 'accuracy' metric. More critically, the question does not account for the hierarchical structure of the data (observations nested within factories). The limitation section correctly identifies that treating rows as independent violates assumptions, but the question itself does not reflect this by asking for a comparison 'across the seven factories' without specifying a mixed-effects model or cluster-robust standard errors. The question is therefore misaligned with the correct statistical approach implied by the data structure."
+      },
+      {
+        "field": "limitation",
+        "reason": "The limitation states that 'the data is aggregated at the factory level', which is factually incorrect based on the profile. The profile shows 294 rows and 7 distinct facility_ids, meaning the data is at the observation level (e.g., individual inspections or units), not aggregated to the factory level. The correct limitation is that the data is *clustered* by factory, not aggregated. This mischaracterization undermines the validity of the subsequent point about independence assumptions."
+      }
+    ]
+  },
+  "error": "ValueError: sensitivity metric must differ from primary",
+  "seconds": 205.60514177699997,
+  "tokens": 4627
+}

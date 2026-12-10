@@ -1,0 +1,153 @@
+{
+  "effect": 0.36823734078958537,
+  "p": 0.0078125,
+  "ci95": [
+    0.28931953463203464,
+    0.4586143249165695
+  ],
+  "iqr_flagged_units": [
+    "South Australia"
+  ],
+  "test": "exact paired sign flip",
+  "unit_scores": {
+    "Australian Capital Territory": [
+      0.4375,
+      0.6375
+    ],
+    "New South Wales": [
+      0.38125,
+      0.71875
+    ],
+    "Northern Territory": [
+      0.33126934984520123,
+      0.6362229102167183
+    ],
+    "Queensland": [
+      0.325,
+      0.75
+    ],
+    "South Australia": [
+      0.2222222222222222,
+      0.8611111111111112
+    ],
+    "Tasmania": [
+      0.35714285714285715,
+      0.788961038961039
+    ],
+    "Victoria": [
+      0.5428571428571429,
+      0.8380952380952381
+    ],
+    "Western Australia": [
+      0.38125,
+      0.69375
+    ]
+  },
+  "metric": "balanced_accuracy",
+  "measurement_unit": "fraction",
+  "alpha": 0.05,
+  "contrast": "mean across eligible region groups of balanced_accuracy(seasonal_signal) minus balanced_accuracy(recent_signal)",
+  "profile": {
+    "rows": 288,
+    "columns": {
+      "region": {
+        "missing": 0,
+        "distinct": 8,
+        "kind": "text"
+      },
+      "target_month": {
+        "missing": 0,
+        "distinct": 36,
+        "kind": "text"
+      },
+      "decline_observed": {
+        "missing": 0,
+        "distinct": 2,
+        "kind": "binary"
+      },
+      "recent_signal": {
+        "missing": 0,
+        "distinct": 2,
+        "kind": "binary"
+      },
+      "seasonal_signal": {
+        "missing": 0,
+        "distinct": 2,
+        "kind": "binary"
+      }
+    },
+    "complete_pairs": 288,
+    "excluded_incomplete": 0,
+    "groups": {
+      "Australian Capital Territory": {
+        "n": 36,
+        "positive": 16,
+        "negative": 20
+      },
+      "New South Wales": {
+        "n": 36,
+        "positive": 16,
+        "negative": 20
+      },
+      "Northern Territory": {
+        "n": 36,
+        "positive": 17,
+        "negative": 19
+      },
+      "Queensland": {
+        "n": 36,
+        "positive": 16,
+        "negative": 20
+      },
+      "South Australia": {
+        "n": 36,
+        "positive": 18,
+        "negative": 18
+      },
+      "Tasmania": {
+        "n": 36,
+        "positive": 22,
+        "negative": 14
+      },
+      "Victoria": {
+        "n": 36,
+        "positive": 15,
+        "negative": 21
+      },
+      "Western Australia": {
+        "n": 36,
+        "positive": 16,
+        "negative": 20
+      }
+    }
+  },
+  "sensitivity": {
+    "recall": {
+      "groups": [
+        "Australian Capital Territory",
+        "New South Wales",
+        "Northern Territory",
+        "Queensland",
+        "South Australia",
+        "Tasmania",
+        "Victoria",
+        "Western Australia"
+      ],
+      "effect": 0.40305258467023175
+    },
+    "false_positive_rate": {
+      "groups": [
+        "Australian Capital Territory",
+        "New South Wales",
+        "Northern Territory",
+        "Queensland",
+        "South Australia",
+        "Tasmania",
+        "Victoria",
+        "Western Australia"
+      ],
+      "effect": -0.33342209690893904
+    }
+  },
+  "excluded_groups": []
+}

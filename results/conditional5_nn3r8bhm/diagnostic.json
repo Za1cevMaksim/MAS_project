@@ -1,0 +1,187 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "case": "retail2018",
+  "seed": 9517,
+  "calls": [
+    {
+      "role": "engineer",
+      "instruction": "Write a standalone Python program using json and sys. Read json.load(sys.stdin), print JSON {units:{state:[baseline,candidate]}}.",
+      "input": {
+        "plan": {
+          "observation_unit": "state_month",
+          "independent_unit": "state",
+          "measurement_unit": "million AUD",
+          "metric": "mae",
+          "better": "lower",
+          "aggregation": "months_then_states",
+          "comparator": "previous_month",
+          "evaluation": "rolling_2018",
+          "h0": "Mean paired difference in MAE equals zero",
+          "h1": "Mean paired difference differs from zero",
+          "example_score": "2.0"
+        },
+        "interface": "history maps arbitrary territory names to 12 numbers each, oldest first. Iterate over all key/value pairs. Copy the territory names unchanged. For each territory return its last value and its first value, in that order.",
+        "toy_input": {
+          "history": {
+            "North": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "South": [
+              12,
+              11,
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        },
+        "toy_output": {
+          "units": {
+            "North": [
+              12,
+              1
+            ],
+            "South": [
+              1,
+              12
+            ]
+          }
+        },
+        "code": "import json\nimport sys\n\ndef main():\n    # Read the input from stdin\n    input_data = json.load(sys.stdin)\n    \n    # Extract the history dictionary from the input\n    history = input_data.get(\"toy_input\", {}).get(\"history\", {})\n    \n    units = {}\n    \n    # Iterate over the history dictionary\n    for territory, values in history.items():\n        # The interface specifies: return its last value and its first value, in that order\n        # Note: The toy_output shows a specific behavior for 'North' [12, 1] \n        # and 'South' [1, 12]. \n        # Looking at the toy_input: \n        # North: [1, 2, ..., 12] -> last is 12, first is 1. Output is [12, 1].\n        # South: [12, 11, ..., 1] -> last is 1, first is 12. Output is [1, 12].\n        # This confirms the logic: [last_value, first_value]\n        \n        if values:\n            units[territory] = [values[-1], values[0]]\n        else:\n            units[territory] = [None, None]\n\n    # Print the final dictionary\n    print(json.dumps({\"units\": units}))\n\nif __name__ == \"__main__\":\n    main()",
+        "error": "unit keys mismatch"
+      },
+      "usage": {
+        "prompt_tokens": 327,
+        "completion_tokens": 371,
+        "total_tokens": 698,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"code\": \"import json\\nimport sys\\n\\ndef main():\\n    # Read the input from stdin\\n    input_data = json.load(sys.stdin)\\n    \\n    # Extract the history dictionary from the input\\n    history = input_data.get(\\\"toy_input\\\", {}).get(\\\"history\\\", {})\\n    \\n    units = {}\\n    \\n    # Iterate over the history dictionary\\n    for territory, values in history.items():\\n        # The interface specifies: return its last value and its first value, in that order\\n        # Note: The toy_output shows a specific behavior for 'North' [12, 1] \\n        # and 'South' [1, 12]. \\n        # Looking at the toy_input: \\n        # North: [1, 2, ..., 12] -> last is 12, first is 1. Output is [12, 1].\\n        # South: [12, 11, ..., 1] -> last is 1, first is 12. Output is [1, 12].\\n        # This confirms the logic: [last_value, first_value]\\n        \\n        if values:\\n            units[territory] = [values[-1], values[0]]\\n        else:\\n            units[territory] = [None, None]\\n\\n    # Print the final dictionary\\n    print(json.dumps({\\\"units\\\": units}))\\n\\nif __name__ == \\\"__main__\\\":\\n    main()\"\n}",
+      "seconds": 8.890371146000007
+    },
+    {
+      "role": "engineer",
+      "instruction": "Write a standalone Python program using json and sys. Read json.load(sys.stdin), print JSON {units:{state:[baseline,candidate]}}.",
+      "input": {
+        "plan": {
+          "observation_unit": "state_month",
+          "independent_unit": "state",
+          "measurement_unit": "million AUD",
+          "metric": "mae",
+          "better": "lower",
+          "aggregation": "months_then_states",
+          "comparator": "previous_month",
+          "evaluation": "rolling_2018",
+          "h0": "Mean paired difference in MAE equals zero",
+          "h1": "Mean paired difference differs from zero",
+          "example_score": "2.0"
+        },
+        "interface": "history maps arbitrary territory names to 12 numbers each, oldest first. Iterate over all key/value pairs. Copy the territory names unchanged. For each territory return its last value and its first value, in that order.",
+        "toy_input": {
+          "history": {
+            "North": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "South": [
+              12,
+              11,
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        },
+        "toy_output": {
+          "units": {
+            "North": [
+              12,
+              1
+            ],
+            "South": [
+              1,
+              12
+            ]
+          }
+        },
+        "code": "import json\nimport sys\n\ndef main():\n    # Read the input from stdin\n    input_data = json.load(sys.stdin)\n    \n    # Extract the history dictionary from the input\n    history = input_data.get(\"toy_input\", {}).get(\"history\", {})\n    \n    units = {}\n    \n    # Iterate over the history dictionary\n    for territory, values in history.items():\n        # The interface specifies: return its last value and its first value, in that order\n        # Note: The toy_output shows a specific behavior for 'North' [12, 1] \n        # and 'South' [1, 12]. \n        # Looking at the toy_input: \n        # North: [1, 2, ..., 12] -> last is 12, first is 1. Output is [12, 1].\n        # South: [12, 11, ..., 1] -> last is 1, first is 12. Output is [1, 12].\n        # This confirms the logic: [last_value, first_value]\n        \n        if values:\n            units[territory] = [values[-1], values[0]]\n        else:\n            units[territory] = [None, None]\n\n    # Print the final dictionary\n    print(json.dumps({\"units\": units}))\n\nif __name__ == \"__main__\":\n    main()",
+        "error": "unit keys mismatch"
+      },
+      "usage": {
+        "prompt_tokens": 696,
+        "completion_tokens": 359,
+        "total_tokens": 1055,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"code\": \"import json\\nimport sys\\n\\ndef main():\\n    # Read the input from stdin\\n    input_data = json.load(sys.stdin)\\n    \\n    # Extract the history dictionary from the input\\n    # The prompt implies the input structure follows the 'toy_input' pattern\\n    history = input_data.get(\\\"toy_input\\\", {}).get(\\\"history\\\", {})\\n    \\n    units = {}\\n    \\n    # Iterate over the history dictionary\\n    for territory, values in history.items():\\n        # The interface specifies: return its last value and its first value, in that order.\\n        # Based on toy_input: \\n        # North: [1, 2, ..., 12] -> last is 12, first is 1. Output is [12, 1].\\n        # South: [12, 11, ..., 1] -> last is 1, first is 12. Output is [1, 12].\\n        # Logic: [values[-1], values[0]]\\n        \\n        if values:\\n            units[territory] = [values[-1], values[0]]\\n        else:\\n            units[territory] = [None, None]\\n\\n    # Print the final dictionary in the required format {units:{state:[baseline,candidate]}}\\n    print(json.dumps({\\\"units\\\": units}))\\n\\nif __name__ == \\\"__main__\\\":\\n    main()\"\n}",
+      "seconds": 10.148596380999948
+    }
+  ],
+  "executions": [
+    {
+      "seconds": 0.02024351399995794,
+      "rss": 11776000,
+      "error": null
+    },
+    {
+      "seconds": 0.01975217800008977,
+      "rss": 11628544,
+      "error": null
+    }
+  ],
+  "supplied_plan": {
+    "observation_unit": "state_month",
+    "independent_unit": "state",
+    "measurement_unit": "million AUD",
+    "metric": "mae",
+    "better": "lower",
+    "aggregation": "months_then_states",
+    "comparator": "previous_month",
+    "evaluation": "rolling_2018",
+    "h0": "Mean paired difference in MAE equals zero",
+    "h1": "Mean paired difference differs from zero",
+    "example_score": "2.0"
+  },
+  "condition": "human verified contract",
+  "success": false,
+  "error": "unit keys mismatch"
+}

@@ -1,0 +1,7 @@
+{
+  "decision": "insufficient",
+  "interpretation": "Mean paired change 0.0410 fraction.",
+  "limitation": "Eligible groups: 7.",
+  "next_experiment": "Check additional observations in Plant-2.",
+  "evidence_group": "Plant-2"
+}

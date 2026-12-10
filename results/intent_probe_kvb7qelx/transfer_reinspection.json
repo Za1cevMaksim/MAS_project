@@ -1,0 +1,115 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "seed": 9517,
+  "calls": [
+    {
+      "role": "methodologist",
+      "instruction": "Formulate the research question. Choose a primary and a distinct sensitivity metric from the observation, explain why, competing interpretations and assumptions. Class 1 is the positive outcome defined in the data dictionary. Supported design: candidate minus baseline, equally weighted paired groups, two-sided test. Use only the brief and profile. Limitations must be specific to these data.",
+      "input": {
+        "brief": {
+          "observation": "Сколько годных изделий зря задерживает контроль? Для сравнения берите только подтверждённые годные изделия каждой площадки. Найденный брак интересует нас во вторую очередь.",
+          "columns": {
+            "group": "facility_id",
+            "baseline": "current_flag",
+            "candidate": "trial_flag",
+            "truth": "verified_fault"
+          },
+          "ontology": {
+            "facility_id": "Independent factory",
+            "current_flag": "Deployed binary classifier prediction",
+            "trial_flag": "Experimental binary classifier prediction",
+            "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+          }
+        },
+        "profile": {
+          "rows": 294,
+          "columns": {
+            "facility_id": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "current_flag": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_flag": {
+              "missing": 7,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "verified_fault": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 287,
+          "excluded_incomplete": 7,
+          "groups": {
+            "Plant-1": {
+              "n": 12,
+              "positive": 2,
+              "negative": 10
+            },
+            "Plant-2": {
+              "n": 16,
+              "positive": 3,
+              "negative": 13
+            },
+            "Plant-3": {
+              "n": 20,
+              "positive": 3,
+              "negative": 17
+            },
+            "Plant-4": {
+              "n": 31,
+              "positive": 5,
+              "negative": 26
+            },
+            "Plant-5": {
+              "n": 44,
+              "positive": 7,
+              "negative": 37
+            },
+            "Plant-6": {
+              "n": 69,
+              "positive": 10,
+              "negative": 59
+            },
+            "Plant-7": {
+              "n": 95,
+              "positive": 14,
+              "negative": 81
+            }
+          }
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1242,
+        "completion_tokens": 561,
+        "total_tokens": 1803,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"question\": \"Does the experimental classifier (trial_flag) demonstrate a statistically significant difference in the rate of correctly identifying verified defects (verified_fault = 1) compared to the deployed classifier (current_flag) across the seven independent factories?\",\n  \"metric\": \"balanced_accuracy\",\n  \"rationale\": \"The data exhibits a severe class imbalance, with only 44 positive cases (defects) out of 287 complete pairs (approx. 15.3% prevalence). Standard accuracy would be heavily biased toward the majority class (non-defects). Balanced accuracy, which averages the recall for the positive class (defects) and the negative class (non-defects), provides a more robust measure of the classifier's ability to distinguish between the two classes in this imbalanced setting. It is a distinct sensitivity metric that accounts for the trade-off between false positives and false negatives, which is critical when evaluating a 'defect' detection system where missing a defect (false negative) is often more costly than a false alarm.\",\n  \"ambiguity\": \"The primary ambiguity lies in the definition of 'better' performance. The brief asks if the trial 'holds up' (implying stability or improvement), but does not specify if the goal is to maximize true positives (recall) or minimize false positives (precision). Balanced accuracy assumes equal cost for false positives and false negatives. If the cost of a missed defect is significantly higher than a false alarm, a metric like F1-score or Recall might be more appropriate. Additionally, the term 'verified_fault' is an audited outcome, but it is unclear if this audit is perfect or if there is label noise, which could affect the interpretation of 'truth'.\",\n  \"sensitivity_metric\": \"false_positive_rate\",\n  \"limitation\": \"The sample size is small (287 complete pairs) and the number of positive cases is very low (44). This limits the statistical power to detect small differences in performance, especially for metrics sensitive to the minority class. Furthermore, the data is clustered by factory (7 distinct groups), and the group sizes are highly uneven (ranging from 12 to 95 pairs). A simple two-sided test on the overall difference may be confounded by factory-specific effects (e.g., one factory might have a different defect rate or process variability). The assumption of equally weighted paired groups is violated by the unequal group sizes, which could bias the estimate if not properly accounted for (e.g., via mixed-effects modeling or stratified analysis, which are not supported by the specified design). The 7 missing values in trial_flag are excluded, which may introduce selection bias if the missingness is not random.\"\n}",
+      "contract_errors": [],
+      "seconds": 74.83572535200074
+    }
+  ],
+  "plan": {
+    "question": "Does the experimental classifier (trial_flag) demonstrate a statistically significant difference in the rate of correctly identifying verified defects (verified_fault = 1) compared to the deployed classifier (current_flag) across the seven independent factories?",
+    "metric": "balanced_accuracy",
+    "rationale": "The data exhibits a severe class imbalance, with only 44 positive cases (defects) out of 287 complete pairs (approx. 15.3% prevalence). Standard accuracy would be heavily biased toward the majority class (non-defects). Balanced accuracy, which averages the recall for the positive class (defects) and the negative class (non-defects), provides a more robust measure of the classifier's ability to distinguish between the two classes in this imbalanced setting. It is a distinct sensitivity metric that accounts for the trade-off between false positives and false negatives, which is critical when evaluating a 'defect' detection system where missing a defect (false negative) is often more costly than a false alarm.",
+    "ambiguity": "The primary ambiguity lies in the definition of 'better' performance. The brief asks if the trial 'holds up' (implying stability or improvement), but does not specify if the goal is to maximize true positives (recall) or minimize false positives (precision). Balanced accuracy assumes equal cost for false positives and false negatives. If the cost of a missed defect is significantly higher than a false alarm, a metric like F1-score or Recall might be more appropriate. Additionally, the term 'verified_fault' is an audited outcome, but it is unclear if this audit is perfect or if there is label noise, which could affect the interpretation of 'truth'.",
+    "sensitivity_metric": "false_positive_rate",
+    "limitation": "The sample size is small (287 complete pairs) and the number of positive cases is very low (44). This limits the statistical power to detect small differences in performance, especially for metrics sensitive to the minority class. Furthermore, the data is clustered by factory (7 distinct groups), and the group sizes are highly uneven (ranging from 12 to 95 pairs). A simple two-sided test on the overall difference may be confounded by factory-specific effects (e.g., one factory might have a different defect rate or process variability). The assumption of equally weighted paired groups is violated by the unequal group sizes, which could bias the estimate if not properly accounted for (e.g., via mixed-effects modeling or stratified analysis, which are not supported by the specified design). The 7 missing values in trial_flag are excluded, which may introduce selection bias if the missingness is not random."
+  },
+  "suite": "transfer",
+  "case": "transfer_reinspection",
+  "expected": "false_positive_rate",
+  "selected": "balanced_accuracy",
+  "matched": false
+}

@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import os
 from pathlib import Path
 from typing import Any
 
@@ -43,7 +44,7 @@ def _limit_process() -> None:
     resource.setrlimit(resource.RLIMIT_FSIZE, (2 * 1024 * 1024, 2 * 1024 * 1024))
 
 
-def run_code(code: str, task: dict[str, Any], timeout_s: float = 8.0) -> ExecutionResult:
+def run_code(code: str, task: dict[str, Any], timeout_s: float = 8.0, *, required_fields=None) -> ExecutionResult:
     static_errors = static_check(code)
     if static_errors:
         return ExecutionResult(False, -1, "", "", 0.0, None, ";".join(static_errors))
@@ -65,6 +66,7 @@ def run_code(code: str, task: dict[str, Any], timeout_s: float = 8.0) -> Executi
                 timeout=timeout_s,
                 preexec_fn=_limit_process,
                 cwd=tmp,
+                env={"PATH": os.defpath, "LANG": "C.UTF-8"},
             )
         except subprocess.TimeoutExpired as exc:
             return ExecutionResult(False, -1, exc.stdout or "", exc.stderr or "", time.perf_counter() - started, None, "timeout")
@@ -84,6 +86,8 @@ def run_code(code: str, task: dict[str, Any], timeout_s: float = 8.0) -> Executi
                 "sensitivity_estimate_b_minus_a", "sensitivity_p_value",
                 "bootstrap_ci_low", "bootstrap_ci_high", "alpha",
             }
+            if required_fields is not None:
+                required = set(required_fields)
             if not isinstance(parsed, dict) or not required.issubset(parsed):
                 validation_error = "invalid_experiment_log_schema"
             else:

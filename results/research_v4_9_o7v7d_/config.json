@@ -1,0 +1,18 @@
+{
+  "case": "all",
+  "variant": "baseline",
+  "repeats": 1,
+  "seed": 20261119,
+  "model": "google/gemma-4-12b-qat",
+  "max_tokens": 3500,
+  "local_reasoning": true,
+  "data": null,
+  "brief": null,
+  "gold_metric": null,
+  "gold_unit": null,
+  "source_sha256": {
+    "research.py": "d37fc262844432791d442f8daad07fed68097ffad4e9304ac1d62e55d519b4a3",
+    "studies.py": "ded72ecb1e9b03ba7be2004e1ab4ecc550eb49f687c48595341ca4e006d49268",
+    "sandbox.py": "ecebf74c012d85596e319cf2b2462c18f7c59fcab45fee30546781886c41a3f3"
+  }
+}

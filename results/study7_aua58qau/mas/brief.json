@@ -1,0 +1,15 @@
+{
+  "observation": "Сколько годных изделий зря задерживает контроль? Для сравнения берите только подтверждённые годные изделия каждой площадки. Найденный брак интересует нас во вторую очередь.",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  },
+  "ontology": {
+    "facility_id": "Independent factory",
+    "current_flag": "Deployed binary classifier prediction",
+    "trial_flag": "Experimental binary classifier prediction",
+    "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+  }
+}

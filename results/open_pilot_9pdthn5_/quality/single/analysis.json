@@ -1,0 +1,10 @@
+{
+  "decision": "insufficient",
+  "direction": "unclear",
+  "measurement_unit": "fraction",
+  "interpretation": "The measured effect is 0.15170068027210887 fraction, but the 95% CI [-0.26258503401360545, 0.42653061224489797] contains zero and the exact paired sign flip test does not reject H0 (p=0.53125 > alpha=0.05). Therefore, we cannot conclude a statistically significant improvement in recall for trial_flag over current_flag. The point estimate suggests a potential positive shift, but it is not distinguishable from noise given the current sample size and variability.",
+  "limitation": "The analysis is limited by small group sizes (especially Plant-1 with n=12 and Plant-2 with n=16), high missingness in trial_flag (7 rows excluded), and low positive counts per group (e.g., Plant-1 has only 2 positives). This reduces statistical power and increases uncertainty. Additionally, the IQR flag on Plant-2 suggests potential outlier influence or data quality issues that may affect robustness.",
+  "next_experiment": "Increase the sample size for Plant-2 and Plant-1 by collecting more complete observations (reducing missing trial_flag values) and verify data quality for Plant-2 (investigate IQR flag). A targeted experiment should focus on these two groups to improve power and reduce variance, enabling a more reliable estimate of the recall difference.",
+  "ci_position": "includes_zero",
+  "evidence_group": "Plant-2"
+}

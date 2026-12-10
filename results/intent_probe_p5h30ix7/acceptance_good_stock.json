@@ -1,0 +1,13 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "seed": 9517,
+  "calls": 2,
+  "error": "primary_evidence must be a literal excerpt from the observation; the error and reference population are inconsistent; reconsider both against the observation",
+  "suite": "holdout",
+  "case": "acceptance_good_stock",
+  "expected": "false_positive_rate",
+  "selected": null,
+  "matched": false,
+  "seconds": 27.475603552000393,
+  "tokens": 2644
+}

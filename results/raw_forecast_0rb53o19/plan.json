@@ -1,0 +1,17 @@
+{
+  "question": "Does incorporating seasonality improve the one-month-ahead forecast of monthly turnover for cafes and restaurants compared to a naive baseline?",
+  "industry": "Cafes, restaurants and catering services",
+  "baseline": "last_month",
+  "candidate": "seasonal_lag12",
+  "metric": "MAE",
+  "evaluation_months": "24",
+  "rationale": "The observation suggests that seasonality helps predict monthly turnover for cafes and restaurants. To test this, we compare a naive baseline (last month's value) against a seasonal candidate (value from 12 months ago) using a rolling-origin evaluation. The metric is Mean Absolute Error (MAE), which is robust to outliers and interpretable in the same units as the data (million AUD). The evaluation period is the last 24 months of the dataset to ensure sufficient out-of-sample testing. The population consists of all available monthly observations for the selected industry. A two-sided comparison is used to determine if the seasonal model is significantly better or worse than the baseline. Regions (in this case, the entire dataset for the industry) carry equal weight, and the paired unit is each month in the evaluation period.",
+  "start": "2017 Jan",
+  "end": "2018 Dec",
+  "seed": 9517,
+  "horizon_months": 1,
+  "cutoff": "strictly before target month",
+  "group": "State",
+  "h0": "mean regional MAE(seasonal_lag12) minus MAE(last_month) = 0",
+  "h1": "mean regional MAE(seasonal_lag12) minus MAE(last_month) != 0"
+}

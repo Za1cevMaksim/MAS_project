@@ -1,0 +1,30 @@
+{
+  "variant": "baseline",
+  "seed": 9517,
+  "model": null,
+  "calls": [],
+  "checks": {
+    "plan_feasible": true,
+    "code": true,
+    "replay": true,
+    "interpretation": true
+  },
+  "success": true,
+  "status": "completed",
+  "data_sha256": "d889f6f8e98aaa11ed7c85883e43c9b4fa303205463b02fce0dd92dd19ca8ff4",
+  "brief_sha256": "75a7db5481aaf8eb6576514857dda76f30ccf158c11d76deea6f0b7e4208c40d",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  },
+  "executions": [
+    {
+      "seconds": 0.018436446999658074,
+      "rss": 11943936
+    }
+  ],
+  "seconds": 0.16205715399973997,
+  "tokens": 0
+}
