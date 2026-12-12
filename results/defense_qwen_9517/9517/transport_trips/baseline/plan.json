@@ -1,0 +1,22 @@
+{
+  "question": "В отчёте можно показать разбивку по маршрутам. Главный критерий — средняя абсолютная ошибка прогноза времени прибытия на одном рейсе во всей выборке. Каждый рейс с полной парой прогнозов получает одинаковый вес, даже если на разных маршрутах было разное число рейсов.",
+  "metric": "mae",
+  "group_weight": "equal",
+  "rationale": "Fixed route-level MAE reference workflow.",
+  "ambiguity": "Each group receives equal weight.",
+  "limitation": "Results depend on the groups observed in the table.",
+  "task_type": "numeric",
+  "measurement_unit": "minutes",
+  "estimand": "mean with equal group weights across eligible route groups of mae(trial_eta) minus mae(current_eta)",
+  "h0": "mean with equal group weights across eligible route groups of mae(trial_eta) minus mae(current_eta) = 0",
+  "h1": "mean with equal group weights across eligible route groups of mae(trial_eta) minus mae(current_eta) != 0",
+  "alternative": "two_sided",
+  "alpha": 0.05,
+  "missing": "complete paired observations",
+  "columns": {
+    "group": "route",
+    "truth": "actual_minutes",
+    "baseline": "current_eta",
+    "candidate": "trial_eta"
+  }
+}

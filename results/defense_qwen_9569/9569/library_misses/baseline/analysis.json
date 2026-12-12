@@ -1,0 +1,13 @@
+{
+  "decision": "insufficient",
+  "direction": "unclear",
+  "measurement_unit": "fraction",
+  "interpretation": "Парный тест не выявил статистически значимого различия по основной метрике.",
+  "ci_position": "excludes_zero",
+  "limitation": "Вывод относится к полным парам наблюдений. Пропуски могут влиять на оценку, если они систематичны.",
+  "next_experiment": "Повторить парное сравнение с тем же критерием на новых площадках.",
+  "evidence_group": null,
+  "decision_source": "measured log",
+  "recommendation_id": "replicate",
+  "limitation_id": "incomplete_pairs"
+}

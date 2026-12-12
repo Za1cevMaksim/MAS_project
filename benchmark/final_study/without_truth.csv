@@ -1,0 +1,121 @@
+facility_id,current_flag,trial_flag
+line-A,0,1
+line-A,0,1
+line-A,0,1
+line-A,0,1
+line-A,0,0
+line-A,0,0
+line-A,0,0
+line-A,0,0
+line-A,0,0
+line-A,0,0
+line-A,0,0
+line-A,0,0
+line-A,1,1
+line-A,0,1
+line-A,0,1
+line/B,1,1
+line/B,0,1
+line/B,0,1
+line/B,0,0
+line/B,0,0
+line/B,0,0
+line/B,1,1
+line/B,1,1
+line/B,1,1
+line/B,0,1
+line/B,0,1
+line/B,0,1
+line/B,0,1
+line/B,0,0
+service cold,0,1
+service cold,0,1
+service cold,0,0
+service cold,0,0
+service cold,0,0
+service cold,0,0
+service cold,0,0
+service cold,0,0
+service cold,0,0
+service cold,0,1
+service cold,0,1
+service cold,0,1
+service cold,0,0
+смена 4,1,1
+смена 4,0,1
+смена 4,0,0
+смена 4,0,0
+смена 4,0,0
+смена 4,0,0
+смена 4,0,0
+смена 4,0,0
+смена 4,1,1
+смена 4,1,1
+смена 4,1,1
+смена 4,1,1
+смена 4,0,1
+смена 4,0,1
+смена 4,0,1
+смена 4,0,1
+смена 4,0,0
+section 5,0,1
+section 5,0,1
+section 5,0,0
+section 5,0,0
+section 5,0,0
+section 5,0,0
+section 5,0,0
+section 5,1,1
+section 5,0,0
+station-006,1,1
+station-006,1,1
+station-006,0,1
+station-006,0,1
+station-006,0,1
+station-006,0,0
+station-006,0,0
+station-006,0,0
+station-006,0,0
+station-006,0,0
+station-006,0,0
+station-006,0,0
+station-006,0,0
+station-006,0,0
+station-006,0,0
+station-006,0,0
+station-006,1,1
+station-006,1,1
+station-006,0,1
+station-006,0,1
+station-006,0,0
+Pilot (north),1,1
+Pilot (north),0,1
+Pilot (north),0,0
+Pilot (north),0,0
+Pilot (north),0,0
+Pilot (north),1,1
+Pilot (north),1,1
+Pilot (north),1,1
+Pilot (north),1,1
+Pilot (north),0,1
+Pilot (north),0,1
+Pilot (north),0,1
+Pilot (north),0,0
+only good,0,1
+only good,0,1
+only good,0,0
+only good,0,0
+only good,0,0
+only good,0,0
+only good,0,0
+only good,0,0
+only good,0,0
+only good,0,0
+only defects,1,1
+only defects,1,1
+only defects,0,1
+only defects,0,1
+only defects,0,1
+смена 4,0,
+line/B,,0
+only good,0,0

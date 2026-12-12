@@ -1,0 +1,46 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "suite": "defense",
+  "seeds": [
+    9569
+  ],
+  "variants": [
+    "baseline",
+    "single",
+    "mas",
+    "mas_review",
+    "mas_review_no_handoff"
+  ],
+  "jobs": 1,
+  "cases": [
+    "library_reviews",
+    "library_misses",
+    "transport_routes",
+    "transport_trips"
+  ],
+  "inputs": {
+    "library.csv": "837abfc9b6717926367912aeb9f781f73bd01427206736d1f338270502d393b0",
+    "library_misses.json": "d6aca2b85d17bf7eae6e3ba41e15d9e6a14f387ef92094353a3dcbfe97a278ad",
+    "library_reviews.json": "96c1589e7468e6e1c536582aeddaaa7724a7d543dad342c2b2ce66b4ccc667ce",
+    "rubric.json": "9c10e1a4a49abf576b1f5410970464d52614a0d4b02b55f3f5a3090412f4e94a",
+    "transport.csv": "b5add9ecbacaa59dfee92f6bd79f0c1415da2cc59f24159f2dda65586e2617c5",
+    "transport_routes.json": "6fc503b957eb548946ac3f879502740920889423cd692fa56c10720936163b59",
+    "transport_trips.json": "13cd7384cc2bab4dac077dde12fd0692909134542da4cfed96d34d1310d08a3e"
+  },
+  "source": {
+    "study_matrix": "c076b17f2b5356955b4aa10061cf16642485efb434bd571619c623ba0ef991db",
+    "open_study": "43d3a104cfac2b79aa7aa75ec9ffe075e4af0750a5e219783098dc2669385e63",
+    "objective": "1f5d7dd9c416919643d32539e0516a1a48a67251b075e9e5b3d7cf675a806bc9",
+    "study_analysis": "c20f7133a455c668a13d7297563e49eaf191220f022093fd4a5f9cf8052ba6af",
+    "open_report": "5a32d6e502f1db434bd29524977f1c233b6e7c3c72274a3e5d39f3d5df154ceb",
+    "revised": "f25d3cb6c0ed3e23efbe6b0d79a17567d231f281db65a255070855f8136da8dd",
+    "sandbox": "ecebf74c012d85596e319cf2b2462c18f7c59fcab45fee30546781886c41a3f3",
+    "analysis_contract": "273dfb2f201c72c7028e853323faf70313ce1e6031bc0f4b06296891ea97ee3d",
+    "open_data": "dcf0f9ae7d7c3336995b50213c8f62003b05d39f55852f9b1cb86e3b3b58ae1e",
+    "study_replay": "6d5808e6160e4441186477736d15c82f4c0c25d0f36bb398a018974d6f391918",
+    "frozen": "a416e1b75ee0ed9cfea0ac13927c0a0f7bc1b03bb16783df0117d2e313b0e990",
+    "studies": "ded72ecb1e9b03ba7be2004e1ab4ecc550eb49f687c48595341ca4e006d49268",
+    "contracts": "9ae22d8c44425a8fcb061ffaab773795455e50f99647d484158305d4884ec272",
+    "research": "3bcb6498e9cbf5b18606cbbd99ad7079dbc738fc5cc02756e6b751ce5d1cdb47"
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "false_alerts",
+    "data": "inspections.csv",
+    "brief": "false_alerts.json",
+    "metric": "false_positive_rate",
+    "eligible_groups": 8
+  },
+  {
+    "id": "equal_classes",
+    "data": "inspections.csv",
+    "brief": "equal_classes.json",
+    "metric": "balanced_accuracy",
+    "eligible_groups": 7
+  },
+  {
+    "id": "missing_truth",
+    "data": "without_truth.csv",
+    "brief": "missing_truth.json",
+    "metric": null
+  }
+]

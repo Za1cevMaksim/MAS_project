@@ -1,0 +1,19 @@
+{
+  "decision": "insufficient",
+  "direction": "unclear",
+  "measurement_unit": "fraction",
+  "interpretation": "Парный тест не выявил статистически значимого различия по основной метрике.",
+  "ci_position": "excludes_zero",
+  "limitation": "Число парных групп ограничивает точность и переносимость оценки.",
+  "next_experiment": "Набрать новые размеченные наблюдения на площадке posters и повторить парное сравнение с тем же критерием.",
+  "evidence_group": "posters",
+  "decision_source": "measured log",
+  "group_evidence": {
+    "baseline": 0.7777777777777777,
+    "candidate": 0.8055555555555556,
+    "candidate_minus_baseline": 0.0277777777777779,
+    "complete_pairs": 15
+  },
+  "recommendation_id": "sample_small_group",
+  "limitation_id": "few_groups"
+}

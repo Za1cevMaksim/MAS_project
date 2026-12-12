@@ -1,0 +1,30 @@
+{
+  "question": "Does the trial review flag capture a higher equally weighted average of true unreadable and readable pages across collections compared to the current review flag?",
+  "metric": "balanced_accuracy",
+  "rationale": "The objective requires equal weighting of both true classes to ensure the system does not sacrifice detection of unreadable pages for excessive false positives.",
+  "ambiguity": "The term 'completeness' in the brief is interpreted as balanced accuracy because the research objective explicitly demands equal weight for both true classes rather than just recall.",
+  "sensitivity_metric": "recall",
+  "limitation": "The 'clean pamphlets' collection contains zero positive cases, making its recall undefined and forcing the exclusion of this group from the sensitivity calculation.",
+  "research_objective": {
+    "passage_id": "3",
+    "primary_evidence": "Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно.",
+    "criterion": "two_true_classes_weighted_equally",
+    "error_to_reduce": "equal_class_error",
+    "denominator": "each_true_class_separately",
+    "error_cost_priority": "The two class-specific rates receive equal weight."
+  },
+  "positive_label": 1,
+  "estimand": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review)",
+  "h0": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review) = 0",
+  "h1": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review) != 0",
+  "alternative": "two_sided",
+  "alpha": 0.05,
+  "group_weight": "equal",
+  "missing": "complete paired observations",
+  "columns": {
+    "group": "collection",
+    "truth": "audit_unreadable",
+    "baseline": "current_review",
+    "candidate": "trial_review"
+  }
+}

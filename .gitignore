@@ -1,2 +1,14 @@
 __pycache__/
 *.py[cod]
+.venv/
+.env
+.env.*
+/submission/
+/presentation/.build-defense/
+/presentation/node_modules/
+/results/*
+!/results/defense_episodes.csv
+!/results/defense_summary.json
+!/results/defense_qwen_9517/
+!/results/defense_qwen_9569/
+!/results/defense_security/

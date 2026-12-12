@@ -78,19 +78,20 @@ class StudyTests(unittest.TestCase):
         initial=dict(question="Which model detects events?",metric="accuracy",sensitivity_metric="recall",
                      rationale="all records",ambiguity="alternative weights",limitation="few groups")
         def fake(args,trace,role,prompt,payload,schema):
-            if "passage_id" in schema["properties"]:
-                return {"passage_id":"1"}, []
-            if "denominator" in schema["properties"]:
-                return dict(error_to_reduce="unspecified",
-                            denominator="unspecified",error_cost_priority="unknown"),[]
-            if role=="reviewer":
-                return {"findings":[{"field":"metric","reason":"focus on detection"}]},[]
+            if role == "reviewer":
+                return dict(passage_id="1", criterion="events_missed_among_real_events",
+                            findings=[{"field":"metric","reason":"focus on detection"}]), []
+            if "criterion" in schema["properties"]:
+                return {"passage_id": "1", "criterion": "unspecified"}, []
             if "sensitivity_rationale" in schema["properties"]:
                 self.assertNotIn("recall",schema["properties"]["sensitivity_metric"]["enum"])
                 return dict(sensitivity_metric="accuracy",sensitivity_rationale="class frequency weighting"),[]
             if role=="engineer":
                 raise ValueError("stop after admission")
-            return (initial | {"metric":"recall"} if "review" in payload else initial),[]
+            if "review" in payload:
+                self.assertEqual(schema["properties"]["metric"]["enum"], ["recall"])
+                return initial | {"metric": "recall"}, []
+            return initial, []
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)/"result"
             with patch("agent_experimenter.open_study.ask",side_effect=fake):
@@ -105,13 +106,10 @@ class StudyTests(unittest.TestCase):
                 calls=[]
                 def fake(_args,trace,role,prompt,payload,schema):
                     calls.append((role,set(payload)))
-                    if "passage_id" in schema["properties"]:
-                        return {"passage_id":"1"}, []
-                    if "denominator" in schema["properties"]:
-                        event, denominator = (("any_wrong_decision","all_observations") if metric=="accuracy"
-                                              else ("missed_positive","actual_positives"))
-                        return dict(error_to_reduce=event,
-                                    denominator=denominator,error_cost_priority="user priority"),[]
+                    if "criterion" in schema["properties"]:
+                        criterion = ("any_error_among_all_items" if metric == "accuracy"
+                                     else "events_missed_among_real_events")
+                        return {"passage_id": "1", "criterion": criterion}, []
                     if role=="methodologist":
                         self.assertEqual(schema["properties"]["metric"]["enum"],[metric])
                         return dict(question="Do rates differ?",metric=metric,rationale="research objective",
@@ -123,18 +121,137 @@ class StudyTests(unittest.TestCase):
                         source="def summarize(rows, metric):\n    data={'rows':rows,'metric':metric}\n"
                         source+="\n".join("    "+line for line in body.splitlines())+"\n    return units"
                         return {"code":source},[]
-                    log=payload["log"]
-                    reject=log["p"]<.05
-                    return dict(decision="reject" if reject else "insufficient",
-                                direction=("higher" if log["effect"]>0 else "lower") if reject else "unclear",
-                                measurement_unit="fraction",interpretation="paired fraction",limitation="small sites",
-                                next_experiment="collect more labels",evidence_group=next(iter(log["unit_scores"])),
-                                ci_position="includes_zero" if log["ci95"][0]<=0<=log["ci95"][1] else "excludes_zero"),[]
+                    self.assertEqual(role, "analyst")
+                    self.assertIn("unit_scores", payload["log"])
+                    return {"recommendation_id": "sample_small_group", "limitation_id": "few_groups"}, []
                 with patch("agent_experimenter.open_study.ask",side_effect=fake):
                     out=Path(tmp)/metric
                     trace=run(args,ROOT/"defects.csv",ROOT/"defects.json","mas",out)
                 self.assertTrue(trace["success"],trace.get("error"))
-                self.assertEqual(calls[-1],("analyst",{"log"}))
+                self.assertEqual(calls[-1], ("analyst", {"log", "recommendations", "limitations"}))
                 plan=json.loads((out/"plan.json").read_text())
                 self.assertEqual(plan["alternative"],"two_sided")
                 self.assertIn("!= 0",plan["h1"])
+
+    def test_cross_domain_workflow_uses_same_plan_budget_and_reproduces_aggregation(self):
+        from agent_experimenter.study_matrix import evaluate
+
+        fixtures = frozen.ROOT/"benchmark/cross_domain"
+        cases = json.loads((fixtures/"rubric.json").read_text())
+        selections = {
+            "library_reviews": "false_alerts_among_event_free_items",
+            "library_misses": "events_missed_among_real_events",
+            "transport_routes": "equal_group_weight",
+            "transport_trips": "equal_record_weight",
+        }
+        args = SimpleNamespace(seed=9517, model="test")
+        with tempfile.TemporaryDirectory() as tmp:
+            for case in cases:
+                with self.subTest(case=case["id"]):
+                    passes = Path(tmp)/case["id"]
+                    passes.mkdir()
+                    out = passes/"workflow"
+
+                    def fake(_args, trace, role, prompt, payload, schema):
+                        self.assertEqual(role, "methodologist")
+                        self.assertNotIn("rubric", payload)
+                        if "criterion" in schema["properties"]:
+                            return {"passage_id": "1", "criterion": selections[case["id"]]}, []
+                        plan = dict(question="Compare paired predictions.", metric=case["metric"],
+                                    rationale="Research criterion.", ambiguity="Group weights.",
+                                    limitation="Limited groups.")
+                        if "group_weight" in case:
+                            self.assertEqual(schema["properties"]["group_weight"]["enum"], [case["group_weight"]])
+                            plan["group_weight"] = case["group_weight"]
+                        else:
+                            plan["sensitivity_metric"] = "accuracy"
+                        return plan, []
+
+                    with (patch("agent_experimenter.open_study.ask", side_effect=fake) as requests,
+                          patch("agent_experimenter.open_study.run_code", side_effect=AssertionError("generated worker"))):
+                        trace = run(args, fixtures/case["data"], fixtures/case["brief"], "workflow", out)
+                    self.assertTrue(trace["success"], trace.get("error"))
+                    self.assertEqual(requests.call_count, 2)
+                    self.assertFalse((out/"worker.py").exists())
+                    results = evaluate(fixtures, case, out, trace, args.model, args.seed)
+                    self.assertTrue(results["first"], results)
+                    self.assertAlmostEqual(results["effect"], case["effect"])
+                    if "group_weight" in case:
+                        log = json.loads((out/"log.json").read_text())
+                        self.assertEqual(log["measurement_unit"], "minutes")
+                        self.assertNotIn("Положительных", (out/"report.md").read_text())
+                        alternate = next(iter(log["sensitivity"].values()))["effect"]
+                        self.assertLess(log["effect"] * alternate, 0)
+
+    def test_numeric_review_can_change_weights_before_generated_code_runs(self):
+        fixtures = frozen.ROOT/"benchmark/cross_domain"
+        args = SimpleNamespace(seed=9517, model="test")
+        program = """def summarize(rows, metric):
+    groups = {}
+    for group, actual, baseline, candidate in rows:
+        groups.setdefault(group, []).append((abs(baseline-actual), abs(candidate-actual)))
+    return {group: [sum(column)/len(pairs) for column in zip(*pairs)] for group, pairs in groups.items()}
+"""
+        def fake(_args, trace, role, prompt, payload, schema):
+            if role == "reviewer":
+                self.assertEqual(payload["plan"]["group_weight"], "equal")
+                return dict(passage_id="3", criterion="equal_record_weight", findings=[]), []
+            if "criterion" in schema["properties"]:
+                return dict(passage_id="1", criterion="equal_group_weight"), []
+            if role == "methodologist":
+                weight = schema["properties"]["group_weight"]["enum"][0]
+                return dict(question="Compare bus ETAs.", metric="mae", group_weight=weight,
+                            rationale="Mean absolute error.", ambiguity="Group weights.",
+                            limitation="Few routes."), []
+            if role == "engineer":
+                self.assertEqual(payload["plan"]["group_weight"], "by_rows")
+                self.assertIn("finite numbers", payload["interface"])
+                return {"code": program}, []
+            self.assertEqual(payload["log"]["measurement_unit"], "minutes")
+            return dict(recommendation_id="replicate", limitation_id="few_groups"), []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)/"run"
+            with patch("agent_experimenter.open_study.ask", side_effect=fake):
+                trace = run(args, fixtures/"transport.csv", fixtures/"transport_trips.json", "mas_review", out)
+            self.assertTrue(trace["success"], trace.get("error"))
+            self.assertTrue((out/"worker.py").is_file())
+            log = json.loads((out/"log.json").read_text())
+            self.assertAlmostEqual(log["effect"], 1.96)
+            self.assertEqual(log["group_weight"], "by_rows")
+
+    def test_defense_ablations_remove_one_mechanism(self):
+        fixtures = frozen.ROOT / "benchmark/cross_domain"
+        args = SimpleNamespace(seed=395, model="test")
+        program = """def summarize(rows, metric):
+    groups = {}
+    for group, actual, baseline, candidate in rows:
+        groups.setdefault(group, []).append((abs(baseline-actual), abs(candidate-actual)))
+    return {group: [sum(column)/len(pairs) for column in zip(*pairs)] for group, pairs in groups.items()}
+"""
+        states = {}
+        for variant in ("mas_review", "mas", "mas_review_no_handoff"):
+            calls = []
+            def fake(_args, trace, role, prompt, payload, schema):
+                calls.append((role,prompt,payload))
+                selection = dict(passage_id="3", criterion="equal_record_weight")
+                if role=="reviewer":
+                    return selection | {"findings":[]}, []
+                if "criterion" in schema["properties"]:
+                    return selection, []
+                if role=="methodologist":
+                    return dict(question="Compare bus ETAs.",metric="mae",group_weight="by_rows",
+                                rationale="MAE.",ambiguity="Weights specified.",limitation="Few routes."), []
+                if role=="engineer":
+                    return {"code": program}, []
+                return dict(recommendation_id="replicate", limitation_id="few_groups"), []
+            with tempfile.TemporaryDirectory() as tmp:
+                with patch("agent_experimenter.open_study.ask", side_effect=fake):
+                    outcome = run(args, fixtures/"transport.csv", fixtures/"transport_trips.json", variant, Path(tmp)/"run")
+                self.assertTrue(outcome["success"], outcome.get("error"))
+                states[variant] = calls
+        reviewed = states["mas_review"]
+        self.assertEqual(states["mas"], [x for x in reviewed if x[0] != "reviewer"])
+        expected = [(role,prompt,{k:v for k,v in payload.items() if k not in ("plan","brief")})
+                    if role=="engineer" else (role,prompt,payload) for role,prompt,payload in reviewed]
+        self.assertEqual(states["mas_review_no_handoff"], expected)

@@ -1,0 +1,22 @@
+{
+  "question": "Редакторы хотят уменьшить число нечитаемых страниц, прошедших без дополнительной проверки. Для каждой коллекции проверьте, какую долю всех подтверждённых нечитаемых страниц системы выявили. Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно.",
+  "metric": "balanced_accuracy",
+  "sensitivity_metric": "accuracy",
+  "rationale": "Fixed equal-class reference workflow.",
+  "ambiguity": "Equal weight for both classes assumed.",
+  "limitation": "Equal group weights regardless of group size.",
+  "positive_label": 1,
+  "estimand": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review)",
+  "h0": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review) = 0",
+  "h1": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review) != 0",
+  "alternative": "two_sided",
+  "alpha": 0.05,
+  "group_weight": "equal",
+  "missing": "complete paired observations",
+  "columns": {
+    "group": "collection",
+    "truth": "audit_unreadable",
+    "baseline": "current_review",
+    "candidate": "trial_review"
+  }
+}

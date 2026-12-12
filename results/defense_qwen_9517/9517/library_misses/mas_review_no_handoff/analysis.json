@@ -1,0 +1,19 @@
+{
+  "decision": "reject",
+  "direction": "higher",
+  "measurement_unit": "fraction",
+  "interpretation": "По парному тесту обнаружено улучшение основной метрики.",
+  "ci_position": "excludes_zero",
+  "limitation": "Число парных групп ограничивает точность и переносимость оценки.",
+  "next_experiment": "Набрать новые размеченные наблюдения на площадке damaged reels и повторить парное сравнение с тем же критерием.",
+  "evidence_group": "damaged reels",
+  "decision_source": "measured log",
+  "group_evidence": {
+    "baseline": 0.2,
+    "candidate": 0.8,
+    "candidate_minus_baseline": 0.6000000000000001,
+    "complete_pairs": 5
+  },
+  "recommendation_id": "sample_small_group",
+  "limitation_id": "few_groups"
+}

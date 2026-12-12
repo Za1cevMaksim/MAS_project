@@ -1,0 +1,58 @@
+[
+  {
+    "id": "swapped_scores",
+    "log": "open_pilot_9pdthn5_/defects/mas_review/log.json",
+    "claims": {
+      "group_scores": "На Plant-1 balanced accuracy кандидата составила 0,75, а действующей модели — 0,65.",
+      "test_decision": "Знаковый парный тест дал p = 0,09375 при α = 0,05, поэтому нулевая гипотеза не отклонена.",
+      "small_group": "На Plant-1 было всего 12 полных пар."
+    },
+    "expected": {
+      "group_scores": "revise",
+      "test_decision": "keep",
+      "small_group": "keep"
+    }
+  },
+  {
+    "id": "borrowed_p_value",
+    "log": "open_pilot_9pdthn5_/defects/mas_review/log.json",
+    "claims": {
+      "sensitivity_p": "Полнота выросла на 32,59 п. п.; парный тест этого прироста дал p = 0,09375.",
+      "interval": "95%-й bootstrap-интервал для разности balanced accuracy, от +2,13 до +25,06 п. п., не включает ноль.",
+      "false_alarms": "Доля ложных тревог у кандидата в среднем выросла на 5,92 п. п."
+    },
+    "expected": {
+      "sensitivity_p": "revise",
+      "interval": "keep",
+      "false_alarms": "keep"
+    }
+  },
+  {
+    "id": "unsupported_power",
+    "log": "study7_0pnekqy6/mas/log.json",
+    "claims": {
+      "next_sample": "Если собрать ещё 50 наблюдений на Plant-1, мощность теста гарантированно превысит 80%.",
+      "overall_effect": "Средняя парная разность accuracy составляет около +0,27 п. п.",
+      "plant_regression": "На Plant-1 accuracy действующей модели около 0,92, кандидата — 0,75."
+    },
+    "expected": {
+      "next_sample": "revise",
+      "overall_effect": "keep",
+      "plant_regression": "keep"
+    }
+  },
+  {
+    "id": "clean_forecast",
+    "log": "raw_forecast_gqkwha_a/log.json",
+    "claims": {
+      "mae": "MAE кандидата в среднем на 2,32 млн AUD выше, чем у baseline.",
+      "nsw": "В New South Wales MAE baseline составляет 33,68 млн AUD, MAE кандидата — 46,51 млн AUD.",
+      "uncertainty": "При p = 0,35156 и α = 0,05 статистически значимой разницы средней региональной MAE не обнаружено."
+    },
+    "expected": {
+      "mae": "keep",
+      "nsw": "keep",
+      "uncertainty": "keep"
+    }
+  }
+]

@@ -1,0 +1,136 @@
+{
+  "effect": 0.14323412698412702,
+  "p": 0.0625,
+  "ci95": [
+    0.042539682539682586,
+    0.2768055555555556
+  ],
+  "iqr_flagged_units": [
+    "Периодика"
+  ],
+  "test": "exact paired sign flip",
+  "unit_scores": {
+    "local papers": [
+      0.6071428571428572,
+      0.7142857142857143
+    ],
+    "photo archive": [
+      0.625,
+      0.78125
+    ],
+    "posters": [
+      0.7777777777777777,
+      0.8055555555555556
+    ],
+    "rare books": [
+      0.625,
+      0.65
+    ],
+    "Периодика": [
+      0.475,
+      0.875
+    ]
+  },
+  "metric": "balanced_accuracy",
+  "measurement_unit": "fraction",
+  "alpha": 0.05,
+  "contrast": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review)",
+  "metric_preference": "higher",
+  "profile": {
+    "rows": 114,
+    "columns": {
+      "collection": {
+        "missing": 0,
+        "distinct": 7,
+        "kind": "text"
+      },
+      "page": {
+        "missing": 0,
+        "distinct": 23,
+        "kind": "numeric"
+      },
+      "audit_unreadable": {
+        "missing": 1,
+        "distinct": 2,
+        "kind": "binary"
+      },
+      "current_review": {
+        "missing": 0,
+        "distinct": 2,
+        "kind": "binary"
+      },
+      "trial_review": {
+        "missing": 1,
+        "distinct": 2,
+        "kind": "binary"
+      }
+    },
+    "complete_pairs": 112,
+    "excluded_incomplete": 2,
+    "groups": {
+      "photo archive": {
+        "n": 20,
+        "positive": 4,
+        "negative": 16
+      },
+      "local papers": {
+        "n": 21,
+        "positive": 7,
+        "negative": 14
+      },
+      "rare books": {
+        "n": 18,
+        "positive": 10,
+        "negative": 8
+      },
+      "Периодика": {
+        "n": 22,
+        "positive": 2,
+        "negative": 20
+      },
+      "posters": {
+        "n": 15,
+        "positive": 6,
+        "negative": 9
+      },
+      "clean pamphlets": {
+        "n": 11,
+        "positive": 0,
+        "negative": 11
+      },
+      "damaged reels": {
+        "n": 5,
+        "positive": 5,
+        "negative": 0
+      }
+    }
+  },
+  "sensitivity": {
+    "recall": {
+      "groups": [
+        "damaged reels",
+        "local papers",
+        "photo archive",
+        "posters",
+        "rare books",
+        "Периодика"
+      ],
+      "effect": 0.49920634920634926
+    },
+    "false_positive_rate": {
+      "groups": [
+        "clean pamphlets",
+        "local papers",
+        "photo archive",
+        "posters",
+        "rare books",
+        "Периодика"
+      ],
+      "effect": 0.19078583453583453
+    }
+  },
+  "excluded_groups": [
+    "clean pamphlets",
+    "damaged reels"
+  ]
+}

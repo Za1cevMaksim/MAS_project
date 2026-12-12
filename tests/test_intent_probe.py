@@ -17,60 +17,58 @@ class IntentTests(unittest.TestCase):
         self.assertTrue(result.ok,result.validation_error)
         self.assertEqual(result.parsed["units"],expected)
 
-    def test_objective_repair_and_metric_constraint(self):
+    def test_objective_binds_false_alarm_denominator_and_metric(self):
         from agent_experimenter.objective import plan_design
         from agent_experimenter.open_study import PLAN, DESIGN
-        observation="Report recall separately. Count unnecessary inspections among healthy products."
-        replies=iter([
-            {"passage_id":"2"},
-            dict(error_to_reduce="false_alarm",
-                 denominator="actual_positives",error_cost_priority="excess inspections"),
-            dict(error_to_reduce="false_alarm",
-                 denominator="actual_negatives",error_cost_priority="excess inspections"),
-            {"metric":"false_positive_rate"},
-        ])
-        calls=[]
-        def query(role,prompt,payload,schema):
-            calls.append((payload,schema))
-            return next(replies)
-        context={"brief":{"observation":observation},"profile":{"rows":100}}
-        plan,objective,_,schema=plan_design(query,"methodologist",context,PLAN,DESIGN)
+
+        observation = "Report recall separately. Count unnecessary inspections among healthy products."
+        calls = []
+
+        def query(role, prompt, payload, schema):
+            calls.append((payload, schema))
+            if "criterion" in schema["properties"]:
+                return {"passage_id": "2", "criterion": "false_alerts_among_event_free_items"}
+            return {"metric": "false_positive_rate"}
+
+        context = {"brief": {"observation": observation}, "profile": {"rows": 100}}
+        plan, objective, _, schema = plan_design(query, "methodologist", context, PLAN, DESIGN)
+        self.assertEqual(len(calls), 2)
         self.assertEqual(calls[0][0]["passages"]["2"], objective["primary_evidence"])
-        self.assertEqual(calls[1][0]["primary_passage"],"Count unnecessary inspections among healthy products.")
-        self.assertEqual(len(calls[2][0]["contract_errors"]),1)
-        self.assertNotIn("profile",calls[1][0])
-        self.assertEqual(schema["properties"]["metric"]["enum"],["false_positive_rate"])
-        self.assertEqual(plan["metric"],"false_positive_rate")
-        self.assertEqual(objective["denominator"],"actual_negatives")
+        self.assertNotIn("profile", calls[0][0])
+        self.assertEqual(calls[1][0]["research_objective"], objective)
+        self.assertEqual(schema["properties"]["metric"]["enum"], ["false_positive_rate"])
+        self.assertEqual(plan["metric"], "false_positive_rate")
+        self.assertEqual(objective["denominator"], "actual_negatives")
 
     def test_ambiguous_intent_preserves_choice(self):
         from agent_experimenter.objective import plan_design
         from agent_experimenter.open_study import PLAN, DESIGN
-        def query(role,prompt,payload,schema):
-            if "passage_id" in schema["properties"]:
-                return {"passage_id":"1"}
-            if "denominator" in schema["properties"]:
-                return dict(error_to_reduce="unspecified",
-                            denominator="unspecified",error_cost_priority="unknown")
-            self.assertIn("assumption",prompt)
-            return {"metric":"accuracy"}
-        _,_,_,schema=plan_design(query,"methodologist",{"brief":{"observation":"Is it better?"}},PLAN,DESIGN)
-        self.assertEqual(schema["properties"]["metric"],PLAN["properties"]["metric"])
 
-    def test_unsupported_denominator_does_not_get_forced_to_supported_metric(self):
+        def query(role, prompt, payload, schema):
+            if "criterion" in schema["properties"]:
+                return {"passage_id": "1", "criterion": "unspecified"}
+            self.assertIn("assumption", prompt)
+            return {"metric": "accuracy"}
+
+        context = {"brief": {"observation": "Is it better?"}}
+        _, objective, _, schema = plan_design(query, "methodologist", context, PLAN, DESIGN)
+        self.assertEqual(objective["denominator"], "unspecified")
+        self.assertEqual(schema["properties"]["metric"], PLAN["properties"]["metric"])
+
+    def test_unsupported_criterion_stops_before_plan(self):
         from agent_experimenter.objective import plan_design
         from agent_experimenter.open_study import PLAN, DESIGN
-        calls=[]
-        def query(role,prompt,payload,schema):
+
+        calls = []
+
+        def query(role, prompt, payload, schema):
             calls.append(payload)
-            if "passage_id" in schema["properties"]:
-                return {"passage_id":"1"}
-            return dict(error_to_reduce="false_alarm",
-                        denominator="other",error_cost_priority="wasted investigations")
-        with self.assertRaisesRegex(ValueError,"outside the supported measures"):
-            plan_design(query,"methodologist",{"brief":{"observation":"Count false alarms among alerts."}},PLAN,DESIGN)
-        self.assertEqual(len(calls),3)
-        self.assertIn("contract_errors",calls[-1])
+            return {"passage_id": "1", "criterion": "unsupported"}
+
+        context = {"brief": {"observation": "Count false alarms among alerts."}}
+        with self.assertRaisesRegex(ValueError, "outside the supported measures"):
+            plan_design(query, "methodologist", context, PLAN, DESIGN)
+        self.assertEqual(len(calls), 1)
 
     def test_probe_preserves_failed_call_trace_and_cost(self):
         import json
@@ -101,3 +99,26 @@ class IntentTests(unittest.TestCase):
             "1": "Вес 0.25.", "2": "Учитывайте подтверждённый брак;",
             "3": "годные покажите отдельно!",
         })
+
+    def test_api_receives_cyrillic_in_message_text(self):
+        import io
+        import json
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from agent_experimenter.research import STRING
+        from agent_experimenter.revised import ask
+
+        payload = {"observation": "Доля годных изделий"}
+        reply = {"choices": [{"message": {"content": '"ok"'}}]}
+
+        def mock_urlopen(request, timeout):
+            request_body = json.loads(request.data)
+            message = request_body["messages"][1]["content"]
+            self.assertIn("Доля годных изделий", message)
+            self.assertEqual(json.loads(message), payload)
+            return io.BytesIO(json.dumps(reply).encode())
+
+        args = SimpleNamespace(model="test", base_url="http://localhost/v1")
+        with patch("agent_experimenter.revised.urllib.request.urlopen", side_effect=mock_urlopen):
+            value, issues = ask(args, {"seed": 1, "calls": []}, "methodologist", "test", payload, STRING)
+        self.assertEqual((value, issues), ("ok", []))

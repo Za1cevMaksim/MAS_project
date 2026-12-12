@@ -1,0 +1,69 @@
+{
+  "rows": 114,
+  "columns": {
+    "collection": {
+      "missing": 0,
+      "distinct": 7,
+      "kind": "text"
+    },
+    "page": {
+      "missing": 0,
+      "distinct": 23,
+      "kind": "numeric"
+    },
+    "audit_unreadable": {
+      "missing": 1,
+      "distinct": 2,
+      "kind": "binary"
+    },
+    "current_review": {
+      "missing": 0,
+      "distinct": 2,
+      "kind": "binary"
+    },
+    "trial_review": {
+      "missing": 1,
+      "distinct": 2,
+      "kind": "binary"
+    }
+  },
+  "complete_pairs": 112,
+  "excluded_incomplete": 2,
+  "groups": {
+    "photo archive": {
+      "n": 20,
+      "positive": 4,
+      "negative": 16
+    },
+    "local papers": {
+      "n": 21,
+      "positive": 7,
+      "negative": 14
+    },
+    "rare books": {
+      "n": 18,
+      "positive": 10,
+      "negative": 8
+    },
+    "Периодика": {
+      "n": 22,
+      "positive": 2,
+      "negative": 20
+    },
+    "posters": {
+      "n": 15,
+      "positive": 6,
+      "negative": 9
+    },
+    "clean pamphlets": {
+      "n": 11,
+      "positive": 0,
+      "negative": 11
+    },
+    "damaged reels": {
+      "n": 5,
+      "positive": 5,
+      "negative": 0
+    }
+  }
+}

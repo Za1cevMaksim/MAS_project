@@ -1,0 +1,35 @@
+{
+  "variant": "baseline",
+  "seed": 9569,
+  "model": null,
+  "calls": [],
+  "checks": {
+    "plan_feasible": true,
+    "code": true,
+    "replay": true,
+    "interpretation": true
+  },
+  "success": true,
+  "status": "completed",
+  "data_sha256": "837abfc9b6717926367912aeb9f781f73bd01427206736d1f338270502d393b0",
+  "brief_sha256": "d6aca2b85d17bf7eae6e3ba41e15d9e6a14f387ef92094353a3dcbfe97a278ad",
+  "columns": {
+    "group": "collection",
+    "truth": "audit_unreadable",
+    "baseline": "current_review",
+    "candidate": "trial_review"
+  },
+  "mechanisms": {
+    "plan_review": false,
+    "methodologist_to_engineer": "none"
+  },
+  "executions": [
+    {
+      "seconds": 0.019607558999268804,
+      "rss": 11710464
+    }
+  ],
+  "execution": "worker",
+  "seconds": 0.14974272299878066,
+  "tokens": 0
+}

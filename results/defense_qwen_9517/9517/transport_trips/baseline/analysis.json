@@ -1,0 +1,19 @@
+{
+  "decision": "insufficient",
+  "direction": "unclear",
+  "measurement_unit": "minutes",
+  "interpretation": "Парный тест не выявил статистически значимого различия по основной метрике.",
+  "ci_position": "excludes_zero",
+  "limitation": "Вывод относится к полным парам наблюдений. Пропуски могут влиять на оценку, если они систематичны.",
+  "next_experiment": "На площадке Central 2 провести слепую перепроверку разметки и сравнить ошибки по условиям работы. Затем повторить расчёт на новых наблюдениях.",
+  "evidence_group": "Central 2",
+  "decision_source": "measured log",
+  "group_evidence": {
+    "baseline": 7.0,
+    "candidate": 10.5,
+    "candidate_minus_baseline": 3.5,
+    "complete_pairs": 80
+  },
+  "recommendation_id": "investigate_regression",
+  "limitation_id": "incomplete_pairs"
+}

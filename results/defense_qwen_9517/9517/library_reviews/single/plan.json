@@ -1,0 +1,31 @@
+{
+  "question": "Does the trial review algorithm reduce the equally weighted false alert rate among confirmed readable pages compared to the current review algorithm?",
+  "metric": "false_positive_rate",
+  "rationale": "The brief explicitly prioritizes minimizing unnecessary manual reviews of readable pages, which corresponds to the false positive rate.",
+  "ambiguity": "The observation mandates calculating shares per collection first and then applying equal weights, making this a hard constraint rather than an ambiguity.",
+  "sensitivity_metric": "recall",
+  "limitation": "The dataset contains only 112 complete pairs with highly imbalanced class distributions across collections, limiting statistical power.",
+  "sensitivity_rationale": "The primary metric (False Positive Rate) tests the assumption that minimizing unnecessary manual reviews of readable pages is the dominant cost. The sensitivity metric (Recall, or True Positive Rate) tests the opposing assumption: that missing unreadable pages (False Negatives) is the critical failure mode. By calculating Recall, we evaluate the trade-off: does the trial algorithm catch a higher proportion of actual unreadable pages, potentially justifying a higher false alert rate? This directly challenges the assumption that 'readable' pages are the only items of concern, highlighting the risk of letting damaged or unreadable content slip through the digitization pipeline.",
+  "research_objective": {
+    "passage_id": "2",
+    "primary_evidence": "Для решения о внедрении посчитайте, какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку.",
+    "criterion": "false_alerts_among_event_free_items",
+    "error_to_reduce": "false_alarm",
+    "denominator": "actual_negatives",
+    "error_cost_priority": "The primary criterion concerns false alerts among confirmed event-free items."
+  },
+  "positive_label": 1,
+  "estimand": "mean with equal group weights across eligible collection groups of false_positive_rate(trial_review) minus false_positive_rate(current_review)",
+  "h0": "mean with equal group weights across eligible collection groups of false_positive_rate(trial_review) minus false_positive_rate(current_review) = 0",
+  "h1": "mean with equal group weights across eligible collection groups of false_positive_rate(trial_review) minus false_positive_rate(current_review) != 0",
+  "alternative": "two_sided",
+  "alpha": 0.05,
+  "group_weight": "equal",
+  "missing": "complete paired observations",
+  "columns": {
+    "group": "collection",
+    "truth": "audit_unreadable",
+    "baseline": "current_review",
+    "candidate": "trial_review"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "question": "Does the trial ETA reduce the mean absolute error compared to the current ETA when each route is given equal weight?",
+  "metric": "mae",
+  "group_weight": "equal",
+  "rationale": "The objective requires comparing the mean absolute error of the candidate versus the baseline with equal weight assigned to each route group.",
+  "ambiguity": "None",
+  "limitation": "Two incomplete rows are excluded from the analysis, leaving 175 complete pairs for inference.",
+  "research_objective": {
+    "passage_id": "2",
+    "primary_evidence": "Найдите среднюю абсолютную ошибку каждого прогноза внутри маршрута и сравните средние по маршрутам с одинаковым весом.",
+    "criterion": "equal_group_weight",
+    "group_weight": "equal"
+  },
+  "task_type": "numeric",
+  "measurement_unit": "minutes",
+  "estimand": "mean with equal group weights across eligible route groups of mae(trial_eta) minus mae(current_eta)",
+  "h0": "mean with equal group weights across eligible route groups of mae(trial_eta) minus mae(current_eta) = 0",
+  "h1": "mean with equal group weights across eligible route groups of mae(trial_eta) minus mae(current_eta) != 0",
+  "alternative": "two_sided",
+  "alpha": 0.05,
+  "missing": "complete paired observations",
+  "columns": {
+    "group": "route",
+    "truth": "actual_minutes",
+    "baseline": "current_eta",
+    "candidate": "trial_eta"
+  }
+}

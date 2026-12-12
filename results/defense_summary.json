@@ -1,0 +1,274 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "seeds": [
+    9517,
+    9569
+  ],
+  "episodes": 40,
+  "cases": {
+    "library_reviews": "Ложные перепроверки",
+    "library_misses": "Пропуски нечитаемых страниц",
+    "transport_routes": "MAE с равным весом маршрутов",
+    "transport_trips": "MAE с равным весом рейсов"
+  },
+  "cost_rate": 100,
+  "metrics": [
+    {
+      "variant": "baseline",
+      "name": "Фиксированный workflow",
+      "n": 8,
+      "success": 2,
+      "first": 2,
+      "technical": 8,
+      "seconds": 0.9308064130018465,
+      "tokens": 0,
+      "calls": 0,
+      "tokens_per_success": 0.0,
+      "indicative_cost": 0.0,
+      "missing_usage": 0
+    },
+    {
+      "variant": "single",
+      "name": "Сильный Single",
+      "n": 8,
+      "success": 6,
+      "first": 2,
+      "technical": 8,
+      "seconds": 768.2864779739903,
+      "tokens": 45759,
+      "calls": 49,
+      "tokens_per_success": 7626.5,
+      "indicative_cost": 0.76265,
+      "missing_usage": 0
+    },
+    {
+      "variant": "mas",
+      "name": "Последовательная MAS",
+      "n": 8,
+      "success": 6,
+      "first": 4,
+      "technical": 8,
+      "seconds": 415.0204372010048,
+      "tokens": 30602,
+      "calls": 34,
+      "tokens_per_success": 5100.333333333333,
+      "indicative_cost": 0.5100333333333333,
+      "missing_usage": 0
+    },
+    {
+      "variant": "mas_review",
+      "name": "MAS с рецензентом",
+      "n": 8,
+      "success": 7,
+      "first": 0,
+      "technical": 8,
+      "seconds": 749.1260458649922,
+      "tokens": 47624,
+      "calls": 51,
+      "tokens_per_success": 6803.428571428572,
+      "indicative_cost": 0.6803428571428571,
+      "missing_usage": 0
+    },
+    {
+      "variant": "mas_review_no_handoff",
+      "name": "MAS без передачи плана",
+      "n": 8,
+      "success": 7,
+      "first": 0,
+      "technical": 8,
+      "seconds": 1192.3908279980024,
+      "tokens": 49071,
+      "calls": 52,
+      "tokens_per_success": 7010.142857142857,
+      "indicative_cost": 0.7010142857142857,
+      "missing_usage": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "counterpart": "mas",
+      "improved": 1,
+      "worsened": 0,
+      "tied": 7,
+      "evidence": [
+        {
+          "seed": 9517,
+          "case": "library_misses",
+          "full": {
+            "case": "library_misses",
+            "variant": "mas_review",
+            "seed": 9517,
+            "status": "completed",
+            "calls": 7,
+            "tokens": 7160,
+            "seconds": 140.8116434399999,
+            "repaired": true,
+            "metric": "recall",
+            "metric_correct": true,
+            "group_weight": "equal",
+            "weight_correct": true,
+            "objective_correct": true,
+            "reproduced": true,
+            "conclusion_correct": true,
+            "group_count_correct": true,
+            "reference_correct": true,
+            "effect": 0.49920634920634926,
+            "p": 0.03125,
+            "ci95": [
+              0.3103174603174604,
+              0.7261904761904762
+            ],
+            "groups": 6,
+            "recommendation": "sample_small_group",
+            "technical": true,
+            "rubric_ok": true,
+            "first": false,
+            "path": "results/defense_qwen_9517/9517/library_misses/mas_review",
+            "usage_missing": 0
+          },
+          "other": {
+            "case": "library_misses",
+            "variant": "mas",
+            "seed": 9517,
+            "status": "completed",
+            "calls": 4,
+            "tokens": 3711,
+            "seconds": 60.9742943070014,
+            "repaired": false,
+            "metric": "balanced_accuracy",
+            "metric_correct": false,
+            "group_weight": "equal",
+            "weight_correct": true,
+            "objective_correct": false,
+            "reproduced": true,
+            "conclusion_correct": true,
+            "group_count_correct": false,
+            "reference_correct": false,
+            "effect": 0.14323412698412702,
+            "p": 0.0625,
+            "ci95": [
+              0.042539682539682586,
+              0.2768055555555556
+            ],
+            "groups": 5,
+            "recommendation": "sample_small_group",
+            "technical": true,
+            "rubric_ok": false,
+            "first": false,
+            "path": "results/defense_qwen_9517/9517/library_misses/mas",
+            "usage_missing": 0
+          }
+        }
+      ]
+    },
+    {
+      "counterpart": "mas_review_no_handoff",
+      "improved": 0,
+      "worsened": 0,
+      "tied": 8,
+      "evidence": []
+    }
+  ],
+  "example": {
+    "case": "transport_trips",
+    "seed": 9517,
+    "variant": "mas_review",
+    "path": "results/defense_qwen_9517/9517/transport_trips/mas_review",
+    "metric": "mae",
+    "weight": "by_rows",
+    "effect": 1.9600000000000004,
+    "p": 0.5,
+    "ci": [
+      -4.313953488372093,
+      2.943152454780362
+    ],
+    "overall": [
+      6.951428571428571,
+      8.911428571428571
+    ],
+    "evidence": "Каждый рейс с полной парой прогнозов получает одинаковый вес, даже если на разных маршрутах было разное число рейсов.",
+    "data": "benchmark/cross_domain/transport.csv"
+  },
+  "trace": {
+    "case": "library_misses",
+    "seed": 9517,
+    "different": true,
+    "breakdown": [
+      {
+        "name": "MAS с рецензентом",
+        "initial_goal": "two_true_classes_weighted_equally",
+        "final_goal": "events_missed_among_real_events",
+        "metric": "recall",
+        "weight": "equal",
+        "verdict": "зачёт",
+        "calls": 7,
+        "error": null,
+        "effect": 0.49920634920634926,
+        "p": 0.03125,
+        "groups": 6,
+        "reproduced": true,
+        "evidence": "Для каждой коллекции проверьте, какую долю всех подтверждённых нечитаемых страниц системы выявили.",
+        "review_notes": [
+          {
+            "field": "metric",
+            "reason": "The plan selects 'balanced_accuracy', which is defined as 'two_true_classes_weighted_equally'. However, Passage 2 explicitly asks for the 'share of all confirmed unreadable pages... detected', which is the definition of recall (events_missed_among_real_events). Passage 3's instruction to 'average completeness... equally' refers to averaging the recall metric across collections, not averaging recall and specificity (balanced accuracy). The plan misinterprets 'completeness' as requiring a balanced metric, whereas the primary criterion is strictly recall."
+          },
+          {
+            "field": "question",
+            "reason": "The question asks if the trial flag captures a higher 'equally weighted average of true unreadable and readable pages'. This phrasing implies balanced accuracy. The researcher's criterion (Passage 2) is solely about detecting unreadable pages (recall). The 'readable' aspect is only relevant for the secondary check (Passage 3: 'excess checks'), not the primary metric."
+          },
+          {
+            "field": "rationale",
+            "reason": "The rationale claims the brief 'mandates equal weighting of both true classes'. This is incorrect. Passage 3 says 'average completeness... equally' (meaning unweighted mean of recall per collection). It does not mandate weighting the *classes* (positive vs negative) equally within the metric calculation, which is what balanced accuracy does."
+          }
+        ],
+        "engineer_context": [
+          "brief",
+          "function_arguments_example",
+          "interface",
+          "plan"
+        ],
+        "path": "results/defense_qwen_9517/9517/library_misses/mas_review"
+      },
+      {
+        "name": "Последовательная MAS",
+        "initial_goal": "two_true_classes_weighted_equally",
+        "final_goal": "two_true_classes_weighted_equally",
+        "metric": "balanced_accuracy",
+        "weight": "equal",
+        "verdict": "постановка (balanced_accuracy, equal)",
+        "calls": 4,
+        "error": null,
+        "effect": 0.14323412698412702,
+        "p": 0.0625,
+        "groups": 5,
+        "reproduced": true,
+        "evidence": "Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно.",
+        "review_notes": [],
+        "engineer_context": [
+          "brief",
+          "function_arguments_example",
+          "interface",
+          "plan"
+        ],
+        "path": "results/defense_qwen_9517/9517/library_misses/mas"
+      }
+    ],
+    "finding": "Рецензент восстановил полноту в этой паре. На seed 9569 он утвердил прежнюю ошибку."
+  },
+  "best": {
+    "variant": "mas_review",
+    "name": "MAS с рецензентом",
+    "n": 8,
+    "success": 7,
+    "first": 0,
+    "technical": 8,
+    "seconds": 749.1260458649922,
+    "tokens": 47624,
+    "calls": 51,
+    "tokens_per_success": 6803.428571428572,
+    "indicative_cost": 0.6803428571428571,
+    "missing_usage": 0
+  },
+  "audited_logs": 40
+}

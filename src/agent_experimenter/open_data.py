@@ -1,4 +1,4 @@
-"""Input, descriptive profile and independent numerical checks for paired binary predictions."""
+"""Input, profiles and independent numerical checks for paired predictions."""
 import csv
 import json
 import math
@@ -27,7 +27,7 @@ def read_table(path):
     return [{k:"" if v is None else str(v).strip() for k,v in r.items()} for r in rows]
 
 
-def prepare(rows, roles):
+def prepare(rows, roles, task_type="binary"):
     names = rows[0]
     counts = {k:Counter(r[k] for r in rows) for k in names}
     profile = {"rows":len(rows),"columns":{}}
@@ -43,14 +43,24 @@ def prepare(rows, roles):
     complete = []
     for r in rows:
         group, *labels = (r[roles[k]] for k in ROLES)
-        if any(v not in ("","0","1") for v in labels):
-            raise ValueError("binary labels and predictions must use 0/1; positive class is 1")
+        if task_type == "numeric":
+            if not all_numeric(v for v in labels if v):
+                raise ValueError("numeric observations and predictions must be finite")
+            values = float
+        else:
+            if any(v not in ("", "0", "1") for v in labels):
+                raise ValueError("binary labels and predictions must use 0/1; positive class is 1")
+            values = int
         if group and all(labels):
-            complete.append([group,*map(int,labels)])
+            complete.append([group, *map(values, labels)])
     sizes = Counter(r[0] for r in complete)
-    positives = Counter(r[0] for r in complete if r[1]==1)
-    profile.update(complete_pairs=len(complete),excluded_incomplete=len(rows)-len(complete),
-                   groups={g:dict(n=n,positive=positives[g],negative=n-positives[g]) for g,n in sizes.items()})
+    groups = {g: {"n": n} for g, n in sizes.items()}
+    if task_type == "binary":
+        positives = Counter(r[0] for r in complete if r[1] == 1)
+        for group, info in groups.items():
+            info.update(positive=positives[group], negative=info["n"]-positives[group])
+    profile.update(complete_pairs=len(complete), excluded_incomplete=len(rows)-len(complete),
+                   groups=groups)
     return profile, complete, "" if len(sizes)>=2 else "Для парного вывода нужны хотя бы две группы с полными парами"
 
 
@@ -69,6 +79,8 @@ def eligible_groups(profile, metric):
 
 
 def metric_value(pairs, metric):
+    if metric == "mae":
+        return st.mean(abs(y-p) for y, p in pairs)
     n = len(pairs)
     pos = [(y,p) for y,p in pairs if y==1]
     neg = [(y,p) for y,p in pairs if y==0]
@@ -90,6 +102,8 @@ def scores(rows, metric):
     for g,records in sorted(groups.items()):
         pair = [metric_value([(r[0],r[j]) for r in records],metric) for j in (1,2)]
         if None not in pair:
+            if not all(math.isfinite(value) for value in pair):
+                raise ValueError(f"nonfinite reference metric for group {g}")
             result[g] = pair
     return result
 

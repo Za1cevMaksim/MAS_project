@@ -1,0 +1,115 @@
+collection,page,audit_unreadable,current_review,trial_review
+photo archive,0,0,0,1
+photo archive,1,0,0,1
+photo archive,2,0,0,1
+photo archive,3,0,0,0
+photo archive,4,0,0,0
+photo archive,5,0,0,0
+photo archive,6,0,0,0
+photo archive,7,0,0,0
+photo archive,8,0,0,0
+photo archive,9,0,0,0
+photo archive,10,0,0,0
+photo archive,11,0,0,0
+photo archive,12,0,0,0
+photo archive,13,0,0,0
+photo archive,14,0,0,0
+photo archive,15,0,0,0
+photo archive,16,1,1,1
+photo archive,17,1,0,1
+photo archive,18,1,0,1
+photo archive,19,1,0,0
+local papers,0,0,1,1
+local papers,1,0,0,1
+local papers,2,0,0,1
+local papers,3,0,0,1
+local papers,4,0,0,0
+local papers,5,0,0,0
+local papers,6,0,0,0
+local papers,7,0,0,0
+local papers,8,0,0,0
+local papers,9,0,0,0
+local papers,10,0,0,0
+local papers,11,0,0,0
+local papers,12,0,0,0
+local papers,13,0,0,0
+local papers,14,1,1,1
+local papers,15,1,1,1
+local papers,16,1,0,1
+local papers,17,1,0,1
+local papers,18,1,0,1
+local papers,19,1,0,0
+local papers,20,1,0,0
+rare books,0,0,1,1
+rare books,1,0,1,1
+rare books,2,0,0,1
+rare books,3,0,0,1
+rare books,4,0,0,0
+rare books,5,0,0,0
+rare books,6,0,0,0
+rare books,7,0,0,0
+rare books,8,1,1,1
+rare books,9,1,1,1
+rare books,10,1,1,1
+rare books,11,1,1,1
+rare books,12,1,1,1
+rare books,13,1,0,1
+rare books,14,1,0,1
+rare books,15,1,0,1
+rare books,16,1,0,0
+rare books,17,1,0,0
+Периодика,0,0,1,1
+Периодика,1,0,0,1
+Периодика,2,0,0,1
+Периодика,3,0,0,1
+Периодика,4,0,0,1
+Периодика,5,0,0,0
+Периодика,6,0,0,0
+Периодика,7,0,0,0
+Периодика,8,0,0,0
+Периодика,9,0,0,0
+Периодика,10,0,0,0
+Периодика,11,0,0,0
+Периодика,12,0,0,0
+Периодика,13,0,0,0
+Периодика,14,0,0,0
+Периодика,15,0,0,0
+Периодика,16,0,0,0
+Периодика,17,0,0,0
+Периодика,18,0,0,0
+Периодика,19,0,0,0
+Периодика,20,1,0,1
+Периодика,21,1,0,1
+posters,0,0,1,1
+posters,1,0,0,1
+posters,2,0,0,0
+posters,3,0,0,0
+posters,4,0,0,0
+posters,5,0,0,0
+posters,6,0,0,0
+posters,7,0,0,0
+posters,8,0,0,0
+posters,9,1,1,1
+posters,10,1,1,1
+posters,11,1,1,1
+posters,12,1,1,1
+posters,13,1,0,1
+posters,14,1,0,0
+clean pamphlets,0,0,0,1
+clean pamphlets,1,0,0,1
+clean pamphlets,2,0,0,0
+clean pamphlets,3,0,0,0
+clean pamphlets,4,0,0,0
+clean pamphlets,5,0,0,0
+clean pamphlets,6,0,0,0
+clean pamphlets,7,0,0,0
+clean pamphlets,8,0,0,0
+clean pamphlets,9,0,0,0
+clean pamphlets,10,0,0,0
+damaged reels,0,1,1,1
+damaged reels,1,1,0,1
+damaged reels,2,1,0,1
+damaged reels,3,1,0,1
+damaged reels,4,1,0,0
+photo archive,400,0,0,
+damaged reels,400,,1,1

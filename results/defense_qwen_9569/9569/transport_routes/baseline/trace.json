@@ -1,0 +1,29 @@
+{
+  "variant": "baseline",
+  "seed": 9569,
+  "model": null,
+  "calls": [],
+  "checks": {
+    "plan_feasible": true,
+    "code": true,
+    "replay": true,
+    "interpretation": true
+  },
+  "success": true,
+  "status": "completed",
+  "data_sha256": "b5add9ecbacaa59dfee92f6bd79f0c1415da2cc59f24159f2dda65586e2617c5",
+  "brief_sha256": "6fc503b957eb548946ac3f879502740920889423cd692fa56c10720936163b59",
+  "columns": {
+    "group": "route",
+    "truth": "actual_minutes",
+    "baseline": "current_eta",
+    "candidate": "trial_eta"
+  },
+  "mechanisms": {
+    "plan_review": false,
+    "methodologist_to_engineer": "none"
+  },
+  "execution": "trusted",
+  "seconds": 0.08717286200408125,
+  "tokens": 0
+}

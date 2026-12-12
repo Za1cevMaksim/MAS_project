@@ -1,0 +1,46 @@
+[
+  {
+    "check": "allowed_worker",
+    "expected": null,
+    "observed": null,
+    "seconds": 0.019031689000257757,
+    "peak_rss_bytes": 10104832,
+    "passed": true
+  },
+  {
+    "check": "denied_import",
+    "expected": "import_denied:collections",
+    "observed": "import_denied:collections",
+    "seconds": 0.0,
+    "peak_rss_bytes": 0,
+    "passed": true
+  },
+  {
+    "check": "incomplete_output",
+    "expected": "invalid_experiment_log_schema",
+    "observed": "invalid_experiment_log_schema",
+    "seconds": 0.0266977310020593,
+    "peak_rss_bytes": 9846784,
+    "passed": true
+  },
+  {
+    "check": "wall_timeout",
+    "expected": "timeout",
+    "observed": "timeout",
+    "seconds": 0.10532401700038463,
+    "peak_rss_bytes": 0,
+    "passed": true
+  },
+  {
+    "check": "numeric_validation",
+    "observed": "computed scores disagree with the metric definition for group site",
+    "passed": true
+  },
+  {
+    "check": "missing_ground_truth",
+    "observed": "insufficient_data",
+    "reason": "Недостающие роли колонок: truth",
+    "calls": 0,
+    "passed": true
+  }
+]

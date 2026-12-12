@@ -1,0 +1,15 @@
+{
+  "columns": {
+    "group": "collection",
+    "truth": "audit_unreadable",
+    "baseline": "current_review",
+    "candidate": "trial_review"
+  },
+  "ontology": {
+    "collection": "Digitisation collection, the paired group.",
+    "audit_unreadable": "Audited true label: 1 means an unreadable page, 0 means readable.",
+    "current_review": "Deployed flag for manual review (1=sent to review).",
+    "trial_review": "Candidate flag for manual review (1=sent to review)."
+  },
+  "observation": "Долю найденных нечитаемых страниц приведите для справки. Для решения о внедрении посчитайте, какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку. Сначала посчитайте долю по коллекциям, затем дайте коллекциям одинаковый вес."
+}

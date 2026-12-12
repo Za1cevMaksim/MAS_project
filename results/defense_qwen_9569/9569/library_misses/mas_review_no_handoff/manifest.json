@@ -1,0 +1,23 @@
+{
+  "worker_contract": 3,
+  "temperature": 0.1,
+  "max_tokens_per_call": 2500,
+  "seed": 9569,
+  "model": "qwen/qwen3.8-27b",
+  "variant": "mas_review_no_handoff",
+  "analysis_contract": 2,
+  "source_sha256": {
+    "open_study.py": "43d3a104cfac2b79aa7aa75ec9ffe075e4af0750a5e219783098dc2669385e63",
+    "open_data.py": "dcf0f9ae7d7c3336995b50213c8f62003b05d39f55852f9b1cb86e3b3b58ae1e",
+    "objective.py": "1f5d7dd9c416919643d32539e0516a1a48a67251b075e9e5b3d7cf675a806bc9",
+    "open_report.py": "5a32d6e502f1db434bd29524977f1c233b6e7c3c72274a3e5d39f3d5df154ceb",
+    "revised.py": "f25d3cb6c0ed3e23efbe6b0d79a17567d231f281db65a255070855f8136da8dd",
+    "study_replay.py": "6d5808e6160e4441186477736d15c82f4c0c25d0f36bb398a018974d6f391918",
+    "sandbox.py": "ecebf74c012d85596e319cf2b2462c18f7c59fcab45fee30546781886c41a3f3",
+    "analysis_contract.py": "273dfb2f201c72c7028e853323faf70313ce1e6031bc0f4b06296891ea97ee3d",
+    "study_analysis.py": "c20f7133a455c668a13d7297563e49eaf191220f022093fd4a5f9cf8052ba6af",
+    "studies.py": "ded72ecb1e9b03ba7be2004e1ab4ecc550eb49f687c48595341ca4e006d49268",
+    "frozen.py": "a416e1b75ee0ed9cfea0ac13927c0a0f7bc1b03bb16783df0117d2e313b0e990",
+    "contracts.py": "9ae22d8c44425a8fcb061ffaab773795455e50f99647d484158305d4884ec272"
+  }
+}

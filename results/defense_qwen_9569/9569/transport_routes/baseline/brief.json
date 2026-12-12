@@ -1,0 +1,17 @@
+{
+  "task_type": "numeric",
+  "measurement_unit": "minutes",
+  "columns": {
+    "group": "route",
+    "truth": "actual_minutes",
+    "baseline": "current_eta",
+    "candidate": "trial_eta"
+  },
+  "ontology": {
+    "route": "A bus route, the paired unit for inference.",
+    "actual_minutes": "Observed remaining time until arrival, in minutes.",
+    "current_eta": "Deployed estimate of remaining travel minutes.",
+    "trial_eta": "Candidate estimate of remaining travel minutes."
+  },
+  "observation": "Сеть хочет одинаково учитывать качество прогноза времени прибытия на всех маршрутах. Найдите среднюю абсолютную ошибку каждого прогноза внутри маршрута и сравните средние по маршрутам с одинаковым весом. Оценку на всех рейсах вместе можно приложить для справки."
+}

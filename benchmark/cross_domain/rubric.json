@@ -1,0 +1,44 @@
+[
+  {
+    "id": "library_reviews",
+    "data": "library.csv",
+    "brief": "library_reviews.json",
+    "metric": "false_positive_rate",
+    "eligible_groups": 6,
+    "excluded_groups": [
+      "damaged reels"
+    ],
+    "effect": 0.19078583453583453
+  },
+  {
+    "id": "library_misses",
+    "data": "library.csv",
+    "brief": "library_misses.json",
+    "metric": "recall",
+    "eligible_groups": 6,
+    "excluded_groups": [
+      "clean pamphlets"
+    ],
+    "effect": 0.4992063492063492
+  },
+  {
+    "id": "transport_routes",
+    "data": "transport.csv",
+    "brief": "transport_routes.json",
+    "metric": "mae",
+    "group_weight": "equal",
+    "eligible_groups": 9,
+    "excluded_groups": [],
+    "effect": -2.4444444444444446
+  },
+  {
+    "id": "transport_trips",
+    "data": "transport.csv",
+    "brief": "transport_trips.json",
+    "metric": "mae",
+    "group_weight": "by_rows",
+    "eligible_groups": 9,
+    "excluded_groups": [],
+    "effect": 1.96
+  }
+]

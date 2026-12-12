@@ -1,0 +1,847 @@
+{
+  "variant": "single",
+  "seed": 9517,
+  "model": "qwen/qwen3.8-27b",
+  "calls": [
+    {
+      "role": "researcher",
+      "instruction": "Match the primary research criterion to one option. Pick the passage containing the main goal; read neighbouring passages for scope. A check for reference or an appendix is secondary. events_missed_among_real_events: among items confirmed to have the event, count the missed ones (or equivalently maximize detections among them). false_alerts_among_event_free_items: among items confirmed NOT to have the event, count the ones wrongly flagged, rejected, or sent for a check. any_error_among_all_items: count either wrong decision per item, or count correct decisions per item. two_true_classes_weighted_equally: calculate two rates by true class, then give the rates equal weight. unspecified: no primary criterion is given (e.g. 'which model works better?'). unsupported: a specific criterion outside these definitions, e.g. false alarms among flagged items. Class imbalance and the kind of secondary check cannot supply a missing primary criterion.",
+      "input": {
+        "passages": {
+          "1": "Редакторы хотят уменьшить число нечитаемых страниц, прошедших без дополнительной проверки.",
+          "2": "Для каждой коллекции проверьте, какую долю всех подтверждённых нечитаемых страниц системы выявили.",
+          "3": "Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно."
+        },
+        "label_definition": "Audited true label: 1 means an unreadable page, 0 means readable."
+      },
+      "usage": {
+        "prompt_tokens": 307,
+        "completion_tokens": 22,
+        "total_tokens": 329,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\"passage_id\": \"3\", \"criterion\": \"two_true_classes_weighted_equally\"}",
+      "contract_errors": [],
+      "seconds": 3.615534235999803
+    },
+    {
+      "role": "researcher",
+      "instruction": "Formulate the research question. Choose a primary and a distinct sensitivity metric from the observation, explain why, competing interpretations and assumptions. Class 1 is the positive outcome defined in the data dictionary. Supported design: candidate minus baseline, equally weighted paired groups, two-sided test. Use only the brief and profile. Write one short sentence per text field. Limitations must be specific to these data. Use the locked primary metric in the question. Explain the chosen sensitivity metric.",
+      "input": {
+        "brief": {
+          "columns": {
+            "group": "collection",
+            "truth": "audit_unreadable",
+            "baseline": "current_review",
+            "candidate": "trial_review"
+          },
+          "ontology": {
+            "collection": "Digitisation collection, the paired group.",
+            "audit_unreadable": "Audited true label: 1 means an unreadable page, 0 means readable.",
+            "current_review": "Deployed flag for manual review (1=sent to review).",
+            "trial_review": "Candidate flag for manual review (1=sent to review)."
+          },
+          "observation": "Редакторы хотят уменьшить число нечитаемых страниц, прошедших без дополнительной проверки. Для каждой коллекции проверьте, какую долю всех подтверждённых нечитаемых страниц системы выявили. Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно."
+        },
+        "profile": {
+          "rows": 114,
+          "columns": {
+            "collection": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "page": {
+              "missing": 0,
+              "distinct": 23,
+              "kind": "numeric"
+            },
+            "audit_unreadable": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "current_review": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_review": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 112,
+          "excluded_incomplete": 2,
+          "groups": {
+            "photo archive": {
+              "n": 20,
+              "positive": 4,
+              "negative": 16
+            },
+            "local papers": {
+              "n": 21,
+              "positive": 7,
+              "negative": 14
+            },
+            "rare books": {
+              "n": 18,
+              "positive": 10,
+              "negative": 8
+            },
+            "Периодика": {
+              "n": 22,
+              "positive": 2,
+              "negative": 20
+            },
+            "posters": {
+              "n": 15,
+              "positive": 6,
+              "negative": 9
+            },
+            "clean pamphlets": {
+              "n": 11,
+              "positive": 0,
+              "negative": 11
+            },
+            "damaged reels": {
+              "n": 5,
+              "positive": 5,
+              "negative": 0
+            }
+          }
+        },
+        "research_objective": {
+          "passage_id": "3",
+          "primary_evidence": "Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно.",
+          "criterion": "two_true_classes_weighted_equally",
+          "error_to_reduce": "equal_class_error",
+          "denominator": "each_true_class_separately",
+          "error_cost_priority": "The two class-specific rates receive equal weight."
+        }
+      },
+      "usage": {
+        "prompt_tokens": 697,
+        "completion_tokens": 190,
+        "total_tokens": 887,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"question\": \"Does the trial review flag capture a higher equally weighted average of true unreadable and readable pages across collections compared to the current review flag?\",\n  \"metric\": \"balanced_accuracy\",\n  \"rationale\": \"This metric equally weights the detection of unreadable pages and the avoidance of false positives, aligning with the objective to reduce missed unreadable pages while tracking excess reviews separately.\",\n  \"ambiguity\": \"The term 'fullness' in the observation could be interpreted as recall only, but the research objective explicitly requires equal weighting of both true classes, necessitating a balanced accuracy approach rather than simple recall.\",\n  \"sensitivity_metric\": \"balanced_accuracy\",\n  \"limitation\": \"The 'clean pamphlets' collection contains zero positive cases, which forces its sensitivity to be undefined or zero, potentially skewing the equally weighted average despite the objective to treat classes equally.\"\n}",
+      "contract_errors": [],
+      "seconds": 24.83256319299835
+    },
+    {
+      "role": "researcher",
+      "instruction": "Check your current plan against the researcher's original criterion. Match the primary research criterion to one option. Pick the passage containing the main goal; read neighbouring passages for scope. A check for reference or an appendix is secondary. events_missed_among_real_events: among items confirmed to have the event, count the missed ones (or equivalently maximize detections among them). false_alerts_among_event_free_items: among items confirmed NOT to have the event, count the ones wrongly flagged, rejected, or sent for a check. any_error_among_all_items: count either wrong decision per item, or count correct decisions per item. two_true_classes_weighted_equally: calculate two rates by true class, then give the rates equal weight. unspecified: no primary criterion is given (e.g. 'which model works better?'). unsupported: a specific criterion outside these definitions, e.g. false alarms among flagged items. Class imbalance and the kind of secondary check cannot supply a missing primary criterion. List any material remaining plan problems.",
+      "input": {
+        "passages": {
+          "1": "Редакторы хотят уменьшить число нечитаемых страниц, прошедших без дополнительной проверки.",
+          "2": "Для каждой коллекции проверьте, какую долю всех подтверждённых нечитаемых страниц системы выявили.",
+          "3": "Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно."
+        },
+        "ontology": {
+          "collection": "Digitisation collection, the paired group.",
+          "audit_unreadable": "Audited true label: 1 means an unreadable page, 0 means readable.",
+          "current_review": "Deployed flag for manual review (1=sent to review).",
+          "trial_review": "Candidate flag for manual review (1=sent to review)."
+        },
+        "profile": {
+          "rows": 114,
+          "columns": {
+            "collection": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "page": {
+              "missing": 0,
+              "distinct": 23,
+              "kind": "numeric"
+            },
+            "audit_unreadable": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "current_review": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_review": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 112,
+          "excluded_incomplete": 2,
+          "groups": {
+            "photo archive": {
+              "n": 20,
+              "positive": 4,
+              "negative": 16
+            },
+            "local papers": {
+              "n": 21,
+              "positive": 7,
+              "negative": 14
+            },
+            "rare books": {
+              "n": 18,
+              "positive": 10,
+              "negative": 8
+            },
+            "Периодика": {
+              "n": 22,
+              "positive": 2,
+              "negative": 20
+            },
+            "posters": {
+              "n": 15,
+              "positive": 6,
+              "negative": 9
+            },
+            "clean pamphlets": {
+              "n": 11,
+              "positive": 0,
+              "negative": 11
+            },
+            "damaged reels": {
+              "n": 5,
+              "positive": 5,
+              "negative": 0
+            }
+          }
+        },
+        "plan": {
+          "question": "Does the trial review flag capture a higher equally weighted average of true unreadable and readable pages across collections compared to the current review flag?",
+          "metric": "balanced_accuracy",
+          "rationale": "This metric equally weights the detection of unreadable pages and the avoidance of false positives, aligning with the objective to reduce missed unreadable pages while tracking excess reviews separately.",
+          "ambiguity": "The term 'fullness' in the observation could be interpreted as recall only, but the research objective explicitly requires equal weighting of both true classes, necessitating a balanced accuracy approach rather than simple recall.",
+          "sensitivity_metric": "balanced_accuracy",
+          "limitation": "The 'clean pamphlets' collection contains zero positive cases, which forces its sensitivity to be undefined or zero, potentially skewing the equally weighted average despite the objective to treat classes equally."
+        }
+      },
+      "usage": {
+        "prompt_tokens": 873,
+        "completion_tokens": 398,
+        "total_tokens": 1271,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"passage_id\": \"3\",\n  \"criterion\": \"two_true_classes_weighted_equally\",\n  \"findings\": [\n    {\n      \"field\": \"metric\",\n      \"reason\": \"The plan correctly identifies 'balanced_accuracy' as the metric, which aligns with Passage 3's instruction to 'average completeness... equally' (implying equal weighting of the two classes) and Passage 1's goal to reduce missed unreadable pages while tracking excess reviews separately.\"\n    },\n    {\n      \"field\": \"rationale\",\n      \"reason\": \"The rationale correctly links the metric to the objective of equal weighting and separate tracking of false positives, consistent with the passages.\"\n    },\n    {\n      \"field\": \"ambiguity\",\n      \"reason\": \"The ambiguity note correctly identifies that 'fullness' (completeness) in Passage 2 might suggest recall, but Passage 3's instruction to average equally across collections and the overall goal of balancing missed positives and false negatives (implied by 'reduce unreadable pages... passed without check' vs 'excess checks') supports balanced accuracy. However, the plan's interpretation of 'fullness' as potentially recall-only is a valid observation, but the final choice of balanced accuracy is justified by the 'equal weighting' requirement in Passage 3.\"\n    },\n    {\n      \"field\": \"limitation\",\n      \"reason\": \"The limitation correctly identifies the issue with the 'clean pamphlets' collection having zero positive cases, which makes sensitivity (recall) undefined. This is a material problem for calculating balanced accuracy per collection and then averaging, as one of the components is undefined. The plan notes this but does not propose a solution (e.g., excluding the collection, using a different metric for that collection, or defining a convention for undefined sensitivity).\"\n    }\n  ]\n}",
+      "contract_errors": [],
+      "seconds": 48.297145878001174
+    },
+    {
+      "role": "researcher",
+      "instruction": "Formulate the research question. Choose a primary and a distinct sensitivity metric from the observation, explain why, competing interpretations and assumptions. Class 1 is the positive outcome defined in the data dictionary. Supported design: candidate minus baseline, equally weighted paired groups, two-sided test. Use only the brief and profile. Write one short sentence per text field. Limitations must be specific to these data. Use the reviewed criterion to revise the plan.",
+      "input": {
+        "brief": {
+          "columns": {
+            "group": "collection",
+            "truth": "audit_unreadable",
+            "baseline": "current_review",
+            "candidate": "trial_review"
+          },
+          "ontology": {
+            "collection": "Digitisation collection, the paired group.",
+            "audit_unreadable": "Audited true label: 1 means an unreadable page, 0 means readable.",
+            "current_review": "Deployed flag for manual review (1=sent to review).",
+            "trial_review": "Candidate flag for manual review (1=sent to review)."
+          },
+          "observation": "Редакторы хотят уменьшить число нечитаемых страниц, прошедших без дополнительной проверки. Для каждой коллекции проверьте, какую долю всех подтверждённых нечитаемых страниц системы выявили. Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно."
+        },
+        "profile": {
+          "rows": 114,
+          "columns": {
+            "collection": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "page": {
+              "missing": 0,
+              "distinct": 23,
+              "kind": "numeric"
+            },
+            "audit_unreadable": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "current_review": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_review": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 112,
+          "excluded_incomplete": 2,
+          "groups": {
+            "photo archive": {
+              "n": 20,
+              "positive": 4,
+              "negative": 16
+            },
+            "local papers": {
+              "n": 21,
+              "positive": 7,
+              "negative": 14
+            },
+            "rare books": {
+              "n": 18,
+              "positive": 10,
+              "negative": 8
+            },
+            "Периодика": {
+              "n": 22,
+              "positive": 2,
+              "negative": 20
+            },
+            "posters": {
+              "n": 15,
+              "positive": 6,
+              "negative": 9
+            },
+            "clean pamphlets": {
+              "n": 11,
+              "positive": 0,
+              "negative": 11
+            },
+            "damaged reels": {
+              "n": 5,
+              "positive": 5,
+              "negative": 0
+            }
+          }
+        },
+        "research_objective": {
+          "passage_id": "3",
+          "primary_evidence": "Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно.",
+          "criterion": "two_true_classes_weighted_equally",
+          "error_to_reduce": "equal_class_error",
+          "denominator": "each_true_class_separately",
+          "error_cost_priority": "The two class-specific rates receive equal weight."
+        },
+        "previous": {
+          "question": "Does the trial review flag capture a higher equally weighted average of true unreadable and readable pages across collections compared to the current review flag?",
+          "metric": "balanced_accuracy",
+          "rationale": "This metric equally weights the detection of unreadable pages and the avoidance of false positives, aligning with the objective to reduce missed unreadable pages while tracking excess reviews separately.",
+          "ambiguity": "The term 'fullness' in the observation could be interpreted as recall only, but the research objective explicitly requires equal weighting of both true classes, necessitating a balanced accuracy approach rather than simple recall.",
+          "sensitivity_metric": "balanced_accuracy",
+          "limitation": "The 'clean pamphlets' collection contains zero positive cases, which forces its sensitivity to be undefined or zero, potentially skewing the equally weighted average despite the objective to treat classes equally."
+        },
+        "review": {
+          "passage_id": "3",
+          "criterion": "two_true_classes_weighted_equally",
+          "findings": [
+            {
+              "field": "metric",
+              "reason": "The plan correctly identifies 'balanced_accuracy' as the metric, which aligns with Passage 3's instruction to 'average completeness... equally' (implying equal weighting of the two classes) and Passage 1's goal to reduce missed unreadable pages while tracking excess reviews separately."
+            },
+            {
+              "field": "rationale",
+              "reason": "The rationale correctly links the metric to the objective of equal weighting and separate tracking of false positives, consistent with the passages."
+            },
+            {
+              "field": "ambiguity",
+              "reason": "The ambiguity note correctly identifies that 'fullness' (completeness) in Passage 2 might suggest recall, but Passage 3's instruction to average equally across collections and the overall goal of balancing missed positives and false negatives (implied by 'reduce unreadable pages... passed without check' vs 'excess checks') supports balanced accuracy. However, the plan's interpretation of 'fullness' as potentially recall-only is a valid observation, but the final choice of balanced accuracy is justified by the 'equal weighting' requirement in Passage 3."
+            },
+            {
+              "field": "limitation",
+              "reason": "The limitation correctly identifies the issue with the 'clean pamphlets' collection having zero positive cases, which makes sensitivity (recall) undefined. This is a material problem for calculating balanced accuracy per collection and then averaging, as one of the components is undefined. The plan notes this but does not propose a solution (e.g., excluding the collection, using a different metric for that collection, or defining a convention for undefined sensitivity)."
+            }
+          ]
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1222,
+        "completion_tokens": 191,
+        "total_tokens": 1413,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"question\": \"Does the trial review flag achieve a higher equally weighted average of true unreadable and readable page detection across collections compared to the current review flag?\",\n  \"metric\": \"balanced_accuracy\",\n  \"rationale\": \"This metric equally weights the detection of unreadable pages and the avoidance of false positives, aligning with the objective to reduce missed unreadable pages while tracking excess reviews separately.\",\n  \"ambiguity\": \"The term 'fullness' in the observation could be interpreted as recall only, but the research objective explicitly requires equal weighting of both true classes, necessitating a balanced accuracy approach rather than simple recall.\",\n  \"sensitivity_metric\": \"balanced_accuracy\",\n  \"limitation\": \"The 'clean pamphlets' collection contains zero positive cases, which forces its sensitivity to be undefined or zero, potentially skewing the equally weighted average despite the objective to treat classes equally.\"\n}",
+      "contract_errors": [],
+      "seconds": 21.79721409099875
+    },
+    {
+      "role": "researcher",
+      "instruction": "Keep the primary metric. Select a different sensitivity measure and explain which assumption it tests.",
+      "input": {
+        "brief": {
+          "columns": {
+            "group": "collection",
+            "truth": "audit_unreadable",
+            "baseline": "current_review",
+            "candidate": "trial_review"
+          },
+          "ontology": {
+            "collection": "Digitisation collection, the paired group.",
+            "audit_unreadable": "Audited true label: 1 means an unreadable page, 0 means readable.",
+            "current_review": "Deployed flag for manual review (1=sent to review).",
+            "trial_review": "Candidate flag for manual review (1=sent to review)."
+          },
+          "observation": "Редакторы хотят уменьшить число нечитаемых страниц, прошедших без дополнительной проверки. Для каждой коллекции проверьте, какую долю всех подтверждённых нечитаемых страниц системы выявили. Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно."
+        },
+        "profile": {
+          "rows": 114,
+          "columns": {
+            "collection": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "page": {
+              "missing": 0,
+              "distinct": 23,
+              "kind": "numeric"
+            },
+            "audit_unreadable": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "current_review": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_review": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 112,
+          "excluded_incomplete": 2,
+          "groups": {
+            "photo archive": {
+              "n": 20,
+              "positive": 4,
+              "negative": 16
+            },
+            "local papers": {
+              "n": 21,
+              "positive": 7,
+              "negative": 14
+            },
+            "rare books": {
+              "n": 18,
+              "positive": 10,
+              "negative": 8
+            },
+            "Периодика": {
+              "n": 22,
+              "positive": 2,
+              "negative": 20
+            },
+            "posters": {
+              "n": 15,
+              "positive": 6,
+              "negative": 9
+            },
+            "clean pamphlets": {
+              "n": 11,
+              "positive": 0,
+              "negative": 11
+            },
+            "damaged reels": {
+              "n": 5,
+              "positive": 5,
+              "negative": 0
+            }
+          }
+        },
+        "research_objective": {
+          "passage_id": "3",
+          "primary_evidence": "Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно.",
+          "criterion": "two_true_classes_weighted_equally",
+          "error_to_reduce": "equal_class_error",
+          "denominator": "each_true_class_separately",
+          "error_cost_priority": "The two class-specific rates receive equal weight."
+        },
+        "previous": {
+          "question": "Does the trial review flag achieve a higher equally weighted average of true unreadable and readable page detection across collections compared to the current review flag?",
+          "metric": "balanced_accuracy",
+          "rationale": "This metric equally weights the detection of unreadable pages and the avoidance of false positives, aligning with the objective to reduce missed unreadable pages while tracking excess reviews separately.",
+          "ambiguity": "The term 'fullness' in the observation could be interpreted as recall only, but the research objective explicitly requires equal weighting of both true classes, necessitating a balanced accuracy approach rather than simple recall.",
+          "sensitivity_metric": "balanced_accuracy",
+          "limitation": "The 'clean pamphlets' collection contains zero positive cases, which forces its sensitivity to be undefined or zero, potentially skewing the equally weighted average despite the objective to treat classes equally."
+        },
+        "contract_errors": [
+          "duplicate primary and sensitivity metric"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 810,
+        "completion_tokens": 135,
+        "total_tokens": 945,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"sensitivity_metric\": \"recall\",\n  \"sensitivity_rationale\": \"Recall (True Positive Rate) measures the proportion of actual unreadable pages that were correctly flagged for review. This directly tests the assumption that the system's primary failure mode is missing unreadable content (false negatives), which aligns with the editors' goal to reduce unreadable pages passing without check. Unlike balanced accuracy, recall isolates the performance on the positive class (unreadable pages) without being diluted by the performance on the negative class (readable pages), allowing for a clearer assessment of the 'fullness' of detection for the critical error type.\"\n}",
+      "contract_errors": [],
+      "seconds": 19.03652589500416
+    },
+    {
+      "role": "researcher",
+      "instruction": "Define a Python function summarize(rows, metric) which returns the group dictionary directly: {group:[baseline_score,candidate_score]}. Rows are complete records [group,y,baseline,candidate] with arbitrary string group IDs and binary integers. Compute the metric specified in the plan within each group; omit groups with an undefined denominator. The runner handles all stdin, JSON and printing. Return only function definitions. Use builtins only. Group records with a plain dictionary, for example groups.setdefault(group, []).append((y, baseline, candidate)). Implement the locked metric and return the requested dictionary. Do not call the function yourself.",
+      "input": {
+        "plan": {
+          "question": "Does the trial review flag achieve a higher equally weighted average of true unreadable and readable page detection across collections compared to the current review flag?",
+          "metric": "balanced_accuracy",
+          "rationale": "This metric equally weights the detection of unreadable pages and the avoidance of false positives, aligning with the objective to reduce missed unreadable pages while tracking excess reviews separately.",
+          "ambiguity": "The term 'fullness' in the observation could be interpreted as recall only, but the research objective explicitly requires equal weighting of both true classes, necessitating a balanced accuracy approach rather than simple recall.",
+          "sensitivity_metric": "recall",
+          "limitation": "The 'clean pamphlets' collection contains zero positive cases, which forces its sensitivity to be undefined or zero, potentially skewing the equally weighted average despite the objective to treat classes equally.",
+          "sensitivity_rationale": "Recall (True Positive Rate) measures the proportion of actual unreadable pages that were correctly flagged for review. This directly tests the assumption that the system's primary failure mode is missing unreadable content (false negatives), which aligns with the editors' goal to reduce unreadable pages passing without check. Unlike balanced accuracy, recall isolates the performance on the positive class (unreadable pages) without being diluted by the performance on the negative class (readable pages), allowing for a clearer assessment of the 'fullness' of detection for the critical error type.",
+          "research_objective": {
+            "passage_id": "3",
+            "primary_evidence": "Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно.",
+            "criterion": "two_true_classes_weighted_equally",
+            "error_to_reduce": "equal_class_error",
+            "denominator": "each_true_class_separately",
+            "error_cost_priority": "The two class-specific rates receive equal weight."
+          },
+          "positive_label": 1,
+          "estimand": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review)",
+          "h0": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review) = 0",
+          "h1": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review) != 0",
+          "alternative": "two_sided",
+          "alpha": 0.05,
+          "group_weight": "equal",
+          "missing": "complete paired observations",
+          "columns": {
+            "group": "collection",
+            "truth": "audit_unreadable",
+            "baseline": "current_review",
+            "candidate": "trial_review"
+          }
+        },
+        "brief": {
+          "columns": {
+            "group": "collection",
+            "truth": "audit_unreadable",
+            "baseline": "current_review",
+            "candidate": "trial_review"
+          },
+          "ontology": {
+            "collection": "Digitisation collection, the paired group.",
+            "audit_unreadable": "Audited true label: 1 means an unreadable page, 0 means readable.",
+            "current_review": "Deployed flag for manual review (1=sent to review).",
+            "trial_review": "Candidate flag for manual review (1=sent to review)."
+          },
+          "observation": "Редакторы хотят уменьшить число нечитаемых страниц, прошедших без дополнительной проверки. Для каждой коллекции проверьте, какую долю всех подтверждённых нечитаемых страниц системы выявили. Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно."
+        },
+        "interface": "Define a Python function summarize(rows, metric) which returns the group dictionary directly: {group:[baseline_score,candidate_score]}. Rows are complete records [group,y,baseline,candidate] with arbitrary string group IDs and binary integers. Compute the metric specified in the plan within each group; omit groups with an undefined denominator. The runner handles all stdin, JSON and printing. Return only function definitions. Use builtins only. Group records with a plain dictionary, for example groups.setdefault(group, []).append((y, baseline, candidate)). Implement the locked metric and return the requested dictionary. Do not call the function yourself.",
+        "function_arguments_example": {
+          "rows": [
+            [
+              "example_group",
+              1,
+              0,
+              1
+            ],
+            [
+              "example_group",
+              0,
+              0,
+              0
+            ]
+          ],
+          "metric": "balanced_accuracy"
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1036,
+        "completion_tokens": 364,
+        "total_tokens": 1400,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n    \"code\": \"def summarize(rows, metric):\\n    groups = {}\\n    for row in rows:\\n        group, y, baseline, candidate = row\\n        groups.setdefault(group, []).append((y, baseline, candidate))\\n    \\n    def balanced_accuracy(records):\\n        tp = sum(1 for y, pred, _ in records if y == 1 and pred == 1)\\n        fn = sum(1 for y, pred, _ in records if y == 1 and pred == 0)\\n        tn = sum(1 for y, pred, _ in records if y == 0 and pred == 0)\\n        fp = sum(1 for y, pred, _ in records if y == 0 and pred == 1)\\n        \\n        if tp + fn == 0 or tn + fp == 0:\\n            return None\\n        \\n        tpr = tp / (tp + fn)\\n        tnr = tn / (tn + fp)\\n        return (tpr + tnr) / 2\\n    \\n    result = {}\\n    for group, records in groups.items():\\n        baseline_records = [(y, b, c) for (y, b, c) in records]\\n        candidate_records = [(y, c, b) for (y, b, c) in records]\\n        \\n        baseline_score = balanced_accuracy(baseline_records)\\n        candidate_score = balanced_accuracy(candidate_records)\\n        \\n        if baseline_score is not None and candidate_score is not None:\\n            result[group] = [baseline_score, candidate_score]\\n    \\n    return result\"\n}",
+      "contract_errors": [],
+      "seconds": 38.31037948100129
+    },
+    {
+      "role": "researcher",
+      "instruction": "Select the most useful next experiment using the measured log. Return its recommendation_id and the most relevant limitation_id from the available options. Prefer investigating a measured group-level regression or an undersampled site when it plausibly guides the next experiment. The runner will write the test decision and all numbers.",
+      "input": {
+        "log": {
+          "effect": 0.14323412698412702,
+          "p": 0.0625,
+          "ci95": [
+            0.042539682539682586,
+            0.2768055555555556
+          ],
+          "iqr_flagged_units": [
+            "Периодика"
+          ],
+          "test": "exact paired sign flip",
+          "unit_scores": {
+            "local papers": {
+              "baseline": 0.6071428571428572,
+              "candidate": 0.7142857142857143,
+              "candidate_minus_baseline": 0.1071428571428571,
+              "complete_pairs": 21
+            },
+            "photo archive": {
+              "baseline": 0.625,
+              "candidate": 0.78125,
+              "candidate_minus_baseline": 0.15625,
+              "complete_pairs": 20
+            },
+            "posters": {
+              "baseline": 0.7777777777777777,
+              "candidate": 0.8055555555555556,
+              "candidate_minus_baseline": 0.0277777777777779,
+              "complete_pairs": 15
+            },
+            "rare books": {
+              "baseline": 0.625,
+              "candidate": 0.65,
+              "candidate_minus_baseline": 0.025000000000000022,
+              "complete_pairs": 18
+            },
+            "Периодика": {
+              "baseline": 0.475,
+              "candidate": 0.875,
+              "candidate_minus_baseline": 0.4,
+              "complete_pairs": 22
+            }
+          },
+          "metric": "balanced_accuracy",
+          "measurement_unit": "fraction",
+          "alpha": 0.05,
+          "contrast": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review)",
+          "metric_preference": "higher",
+          "profile": {
+            "rows": 114,
+            "columns": {
+              "collection": {
+                "missing": 0,
+                "distinct": 7,
+                "kind": "text"
+              },
+              "page": {
+                "missing": 0,
+                "distinct": 23,
+                "kind": "numeric"
+              },
+              "audit_unreadable": {
+                "missing": 1,
+                "distinct": 2,
+                "kind": "binary"
+              },
+              "current_review": {
+                "missing": 0,
+                "distinct": 2,
+                "kind": "binary"
+              },
+              "trial_review": {
+                "missing": 1,
+                "distinct": 2,
+                "kind": "binary"
+              }
+            },
+            "complete_pairs": 112,
+            "excluded_incomplete": 2,
+            "groups": {
+              "photo archive": {
+                "n": 20,
+                "positive": 4,
+                "negative": 16
+              },
+              "local papers": {
+                "n": 21,
+                "positive": 7,
+                "negative": 14
+              },
+              "rare books": {
+                "n": 18,
+                "positive": 10,
+                "negative": 8
+              },
+              "Периодика": {
+                "n": 22,
+                "positive": 2,
+                "negative": 20
+              },
+              "posters": {
+                "n": 15,
+                "positive": 6,
+                "negative": 9
+              },
+              "clean pamphlets": {
+                "n": 11,
+                "positive": 0,
+                "negative": 11
+              },
+              "damaged reels": {
+                "n": 5,
+                "positive": 5,
+                "negative": 0
+              }
+            }
+          },
+          "sensitivity": {
+            "recall": {
+              "groups": [
+                "damaged reels",
+                "local papers",
+                "photo archive",
+                "posters",
+                "rare books",
+                "Периодика"
+              ],
+              "effect": 0.49920634920634926
+            },
+            "false_positive_rate": {
+              "groups": [
+                "clean pamphlets",
+                "local papers",
+                "photo archive",
+                "posters",
+                "rare books",
+                "Периодика"
+              ],
+              "effect": 0.19078583453583453
+            }
+          },
+          "excluded_groups": [
+            "clean pamphlets",
+            "damaged reels"
+          ],
+          "statistical_facts": {
+            "test_rejects_h0": false,
+            "interval_contains_zero": false,
+            "effect": 0.14323412698412702,
+            "measurement_unit": "fraction"
+          }
+        },
+        "recommendations": {
+          "replicate": {
+            "group": null,
+            "action": "Повторить парное сравнение с тем же критерием на новых площадках."
+          },
+          "sample_small_group": {
+            "group": "posters",
+            "action": "Набрать новые размеченные наблюдения на площадке posters и повторить парное сравнение с тем же критерием."
+          },
+          "audit_missingness": {
+            "group": null,
+            "action": "Изучить причины неполных пар, восстановить недостающую разметку при возможности и сравнить результаты на исходных полных и дополненных наблюдениях."
+          }
+        },
+        "limitations": {
+          "few_groups": "Число парных групп ограничивает точность и переносимость оценки.",
+          "group_dependence": "Общие для площадок условия могут нарушать допущение о независимости парных групп.",
+          "incomplete_pairs": "Вывод относится к полным парам наблюдений. Пропуски могут влиять на оценку, если они систематичны."
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1278,
+        "completion_tokens": 20,
+        "total_tokens": 1298,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\"recommendation_id\": \"sample_small_group\", \"limitation_id\": \"few_groups\"}",
+      "contract_errors": [],
+      "seconds": 5.667237508001563
+    }
+  ],
+  "checks": {
+    "plan_feasible": true,
+    "code": true,
+    "replay": true,
+    "interpretation": true
+  },
+  "success": true,
+  "status": "completed",
+  "data_sha256": "837abfc9b6717926367912aeb9f781f73bd01427206736d1f338270502d393b0",
+  "brief_sha256": "d6aca2b85d17bf7eae6e3ba41e15d9e6a14f387ef92094353a3dcbfe97a278ad",
+  "columns": {
+    "group": "collection",
+    "truth": "audit_unreadable",
+    "baseline": "current_review",
+    "candidate": "trial_review"
+  },
+  "initial_objective": {
+    "passage_id": "3",
+    "primary_evidence": "Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно.",
+    "criterion": "two_true_classes_weighted_equally",
+    "error_to_reduce": "equal_class_error",
+    "denominator": "each_true_class_separately",
+    "error_cost_priority": "The two class-specific rates receive equal weight."
+  },
+  "initial_plan": {
+    "question": "Does the trial review flag capture a higher equally weighted average of true unreadable and readable pages across collections compared to the current review flag?",
+    "metric": "balanced_accuracy",
+    "rationale": "This metric equally weights the detection of unreadable pages and the avoidance of false positives, aligning with the objective to reduce missed unreadable pages while tracking excess reviews separately.",
+    "ambiguity": "The term 'fullness' in the observation could be interpreted as recall only, but the research objective explicitly requires equal weighting of both true classes, necessitating a balanced accuracy approach rather than simple recall.",
+    "sensitivity_metric": "balanced_accuracy",
+    "limitation": "The 'clean pamphlets' collection contains zero positive cases, which forces its sensitivity to be undefined or zero, potentially skewing the equally weighted average despite the objective to treat classes equally."
+  },
+  "review": {
+    "passage_id": "3",
+    "criterion": "two_true_classes_weighted_equally",
+    "findings": [
+      {
+        "field": "metric",
+        "reason": "The plan correctly identifies 'balanced_accuracy' as the metric, which aligns with Passage 3's instruction to 'average completeness... equally' (implying equal weighting of the two classes) and Passage 1's goal to reduce missed unreadable pages while tracking excess reviews separately."
+      },
+      {
+        "field": "rationale",
+        "reason": "The rationale correctly links the metric to the objective of equal weighting and separate tracking of false positives, consistent with the passages."
+      },
+      {
+        "field": "ambiguity",
+        "reason": "The ambiguity note correctly identifies that 'fullness' (completeness) in Passage 2 might suggest recall, but Passage 3's instruction to average equally across collections and the overall goal of balancing missed positives and false negatives (implied by 'reduce unreadable pages... passed without check' vs 'excess checks') supports balanced accuracy. However, the plan's interpretation of 'fullness' as potentially recall-only is a valid observation, but the final choice of balanced accuracy is justified by the 'equal weighting' requirement in Passage 3."
+      },
+      {
+        "field": "limitation",
+        "reason": "The limitation correctly identifies the issue with the 'clean pamphlets' collection having zero positive cases, which makes sensitivity (recall) undefined. This is a material problem for calculating balanced accuracy per collection and then averaging, as one of the components is undefined. The plan notes this but does not propose a solution (e.g., excluding the collection, using a different metric for that collection, or defining a convention for undefined sensitivity)."
+      }
+    ]
+  },
+  "research_objective": {
+    "passage_id": "3",
+    "primary_evidence": "Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно.",
+    "criterion": "two_true_classes_weighted_equally",
+    "error_to_reduce": "equal_class_error",
+    "denominator": "each_true_class_separately",
+    "error_cost_priority": "The two class-specific rates receive equal weight."
+  },
+  "mechanisms": {
+    "plan_review": true,
+    "methodologist_to_engineer": "plan_and_brief"
+  },
+  "executions": [
+    {
+      "seconds": 0.02194952400168404,
+      "rss": 11894784
+    }
+  ],
+  "execution": "worker",
+  "seconds": 161.70383431899972,
+  "tokens": 7543
+}

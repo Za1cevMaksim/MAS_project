@@ -1,0 +1,818 @@
+{
+  "variant": "mas_review_no_handoff",
+  "seed": 9569,
+  "model": "qwen/qwen3.8-27b",
+  "calls": [
+    {
+      "role": "methodologist",
+      "instruction": "Match the primary research criterion to one option. Pick the passage containing the main goal; read neighbouring passages for scope. A check for reference or an appendix is secondary. events_missed_among_real_events: among items confirmed to have the event, count the missed ones (or equivalently maximize detections among them). false_alerts_among_event_free_items: among items confirmed NOT to have the event, count the ones wrongly flagged, rejected, or sent for a check. any_error_among_all_items: count either wrong decision per item, or count correct decisions per item. two_true_classes_weighted_equally: calculate two rates by true class, then give the rates equal weight. unspecified: no primary criterion is given (e.g. 'which model works better?'). unsupported: a specific criterion outside these definitions, e.g. false alarms among flagged items. Class imbalance and the kind of secondary check cannot supply a missing primary criterion.",
+      "input": {
+        "passages": {
+          "1": "Долю найденных нечитаемых страниц приведите для справки.",
+          "2": "Для решения о внедрении посчитайте, какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку.",
+          "3": "Сначала посчитайте долю по коллекциям, затем дайте коллекциям одинаковый вес."
+        },
+        "label_definition": "Audited true label: 1 means an unreadable page, 0 means readable."
+      },
+      "usage": {
+        "prompt_tokens": 309,
+        "completion_tokens": 23,
+        "total_tokens": 332,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\"passage_id\": \"2\", \"criterion\": \"false_alerts_among_event_free_items\"}",
+      "contract_errors": [],
+      "seconds": 3.3367618280026363
+    },
+    {
+      "role": "methodologist",
+      "instruction": "Formulate the research question. Choose a primary and a distinct sensitivity metric from the observation, explain why, competing interpretations and assumptions. Class 1 is the positive outcome defined in the data dictionary. Supported design: candidate minus baseline, equally weighted paired groups, two-sided test. Use only the brief and profile. Write one short sentence per text field. Limitations must be specific to these data. Use the locked primary metric in the question. Explain the chosen sensitivity metric.",
+      "input": {
+        "brief": {
+          "columns": {
+            "group": "collection",
+            "truth": "audit_unreadable",
+            "baseline": "current_review",
+            "candidate": "trial_review"
+          },
+          "ontology": {
+            "collection": "Digitisation collection, the paired group.",
+            "audit_unreadable": "Audited true label: 1 means an unreadable page, 0 means readable.",
+            "current_review": "Deployed flag for manual review (1=sent to review).",
+            "trial_review": "Candidate flag for manual review (1=sent to review)."
+          },
+          "observation": "Долю найденных нечитаемых страниц приведите для справки. Для решения о внедрении посчитайте, какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку. Сначала посчитайте долю по коллекциям, затем дайте коллекциям одинаковый вес."
+        },
+        "profile": {
+          "rows": 114,
+          "columns": {
+            "collection": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "page": {
+              "missing": 0,
+              "distinct": 23,
+              "kind": "numeric"
+            },
+            "audit_unreadable": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "current_review": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_review": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 112,
+          "excluded_incomplete": 2,
+          "groups": {
+            "photo archive": {
+              "n": 20,
+              "positive": 4,
+              "negative": 16
+            },
+            "local papers": {
+              "n": 21,
+              "positive": 7,
+              "negative": 14
+            },
+            "rare books": {
+              "n": 18,
+              "positive": 10,
+              "negative": 8
+            },
+            "Периодика": {
+              "n": 22,
+              "positive": 2,
+              "negative": 20
+            },
+            "posters": {
+              "n": 15,
+              "positive": 6,
+              "negative": 9
+            },
+            "clean pamphlets": {
+              "n": 11,
+              "positive": 0,
+              "negative": 11
+            },
+            "damaged reels": {
+              "n": 5,
+              "positive": 5,
+              "negative": 0
+            }
+          }
+        },
+        "research_objective": {
+          "passage_id": "2",
+          "primary_evidence": "Для решения о внедрении посчитайте, какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку.",
+          "criterion": "false_alerts_among_event_free_items",
+          "error_to_reduce": "false_alarm",
+          "denominator": "actual_negatives",
+          "error_cost_priority": "The primary criterion concerns false alerts among confirmed event-free items."
+        }
+      },
+      "usage": {
+        "prompt_tokens": 706,
+        "completion_tokens": 164,
+        "total_tokens": 870,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"question\": \"Does the trial review algorithm reduce the proportion of false alerts among confirmed readable pages compared to the current review algorithm?\",\n  \"metric\": \"false_positive_rate\",\n  \"rationale\": \"The brief explicitly prioritizes minimizing unnecessary manual reviews of readable pages, making the false positive rate the appropriate sensitivity metric for this decision.\",\n  \"ambiguity\": \"The term 'false alert' could be interpreted as any incorrect flag, but the context restricts it to flags on readable pages, excluding missed unreadable pages.\",\n  \"sensitivity_metric\": \"false_positive_rate\",\n  \"limitation\": \"The analysis excludes two incomplete rows and relies on a small sample of five pages for the damaged reels collection, which may skew the equally weighted group average.\"\n}",
+      "contract_errors": [],
+      "seconds": 20.247331543003384
+    },
+    {
+      "role": "reviewer",
+      "instruction": "Independently review the methodologist's plan against the researcher's original criterion. Match the primary research criterion to one option. Pick the passage containing the main goal; read neighbouring passages for scope. A check for reference or an appendix is secondary. events_missed_among_real_events: among items confirmed to have the event, count the missed ones (or equivalently maximize detections among them). false_alerts_among_event_free_items: among items confirmed NOT to have the event, count the ones wrongly flagged, rejected, or sent for a check. any_error_among_all_items: count either wrong decision per item, or count correct decisions per item. two_true_classes_weighted_equally: calculate two rates by true class, then give the rates equal weight. unspecified: no primary criterion is given (e.g. 'which model works better?'). unsupported: a specific criterion outside these definitions, e.g. false alarms among flagged items. Class imbalance and the kind of secondary check cannot supply a missing primary criterion. List any material remaining plan problems.",
+      "input": {
+        "passages": {
+          "1": "Долю найденных нечитаемых страниц приведите для справки.",
+          "2": "Для решения о внедрении посчитайте, какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку.",
+          "3": "Сначала посчитайте долю по коллекциям, затем дайте коллекциям одинаковый вес."
+        },
+        "ontology": {
+          "collection": "Digitisation collection, the paired group.",
+          "audit_unreadable": "Audited true label: 1 means an unreadable page, 0 means readable.",
+          "current_review": "Deployed flag for manual review (1=sent to review).",
+          "trial_review": "Candidate flag for manual review (1=sent to review)."
+        },
+        "profile": {
+          "rows": 114,
+          "columns": {
+            "collection": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "page": {
+              "missing": 0,
+              "distinct": 23,
+              "kind": "numeric"
+            },
+            "audit_unreadable": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "current_review": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_review": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 112,
+          "excluded_incomplete": 2,
+          "groups": {
+            "photo archive": {
+              "n": 20,
+              "positive": 4,
+              "negative": 16
+            },
+            "local papers": {
+              "n": 21,
+              "positive": 7,
+              "negative": 14
+            },
+            "rare books": {
+              "n": 18,
+              "positive": 10,
+              "negative": 8
+            },
+            "Периодика": {
+              "n": 22,
+              "positive": 2,
+              "negative": 20
+            },
+            "posters": {
+              "n": 15,
+              "positive": 6,
+              "negative": 9
+            },
+            "clean pamphlets": {
+              "n": 11,
+              "positive": 0,
+              "negative": 11
+            },
+            "damaged reels": {
+              "n": 5,
+              "positive": 5,
+              "negative": 0
+            }
+          }
+        },
+        "plan": {
+          "question": "Does the trial review algorithm reduce the proportion of false alerts among confirmed readable pages compared to the current review algorithm?",
+          "metric": "false_positive_rate",
+          "rationale": "The brief explicitly prioritizes minimizing unnecessary manual reviews of readable pages, making the false positive rate the appropriate sensitivity metric for this decision.",
+          "ambiguity": "The term 'false alert' could be interpreted as any incorrect flag, but the context restricts it to flags on readable pages, excluding missed unreadable pages.",
+          "sensitivity_metric": "false_positive_rate",
+          "limitation": "The analysis excludes two incomplete rows and relies on a small sample of five pages for the damaged reels collection, which may skew the equally weighted group average."
+        }
+      },
+      "usage": {
+        "prompt_tokens": 853,
+        "completion_tokens": 537,
+        "total_tokens": 1390,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"passage_id\": \"2\",\n  \"criterion\": \"false_alerts_among_event_free_items\",\n  \"findings\": [\n    {\n      \"field\": \"metric\",\n      \"reason\": \"The plan defines the metric as 'false_positive_rate', which is a standard statistical term for the proportion of negative cases (readable pages) incorrectly classified as positive (sent to review). This aligns with the definition of 'false_alerts_among_event_free_items' (counting wrongly flagged items among those confirmed NOT to have the event). The plan's rationale correctly identifies that the brief prioritizes minimizing unnecessary manual reviews of readable pages, which corresponds to minimizing false positives among readable pages. The plan's ambiguity note further clarifies that 'false alert' is restricted to flags on readable pages, excluding missed unreadable pages, which is consistent with the selected criterion.\"\n    },\n    {\n      \"field\": \"rationale\",\n      \"reason\": \"The rationale correctly interprets the primary goal from Passage 2 ('какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку' - what proportion of manually checked readable pages each algorithm unnecessarily sends for review) as minimizing false alerts among readable pages. This matches the 'false_alerts_among_event_free_items' criterion.\"\n    },\n    {\n      \"field\": \"ambiguity\",\n      \"reason\": \"The ambiguity note correctly identifies that the term 'false alert' is contextually restricted to flags on readable pages, which is the correct interpretation for the 'false_alerts_among_event_free_items' criterion. It explicitly excludes missed unreadable pages, which would fall under 'events_missed_among_real_events', confirming that the primary criterion is not a combined error metric.\"\n    },\n    {\n      \"field\": \"sensitivity_metric\",\n      \"reason\": \"The sensitivity_metric is set to 'false_positive_rate', which is the correct metric for the 'false_alerts_among_event_free_items' criterion. This is consistent with the plan's overall approach.\"\n    },\n    {\n      \"field\": \"limitation\",\n      \"reason\": \"The limitation note correctly identifies potential issues with the data (incomplete rows, small sample size for damaged reels) that could affect the equally weighted group average. This is a valid concern for the secondary criterion in Passage 3 ('дайте коллекциям одинаковый вес' - give collections equal weight), but it does not change the primary criterion identified from Passage 2.\"\n    }\n  ]\n}",
+      "contract_errors": [],
+      "seconds": 59.29473024300387
+    },
+    {
+      "role": "methodologist",
+      "instruction": "Formulate the research question. Choose a primary and a distinct sensitivity metric from the observation, explain why, competing interpretations and assumptions. Class 1 is the positive outcome defined in the data dictionary. Supported design: candidate minus baseline, equally weighted paired groups, two-sided test. Use only the brief and profile. Write one short sentence per text field. Limitations must be specific to these data. Use the reviewed criterion to revise the plan.",
+      "input": {
+        "brief": {
+          "columns": {
+            "group": "collection",
+            "truth": "audit_unreadable",
+            "baseline": "current_review",
+            "candidate": "trial_review"
+          },
+          "ontology": {
+            "collection": "Digitisation collection, the paired group.",
+            "audit_unreadable": "Audited true label: 1 means an unreadable page, 0 means readable.",
+            "current_review": "Deployed flag for manual review (1=sent to review).",
+            "trial_review": "Candidate flag for manual review (1=sent to review)."
+          },
+          "observation": "Долю найденных нечитаемых страниц приведите для справки. Для решения о внедрении посчитайте, какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку. Сначала посчитайте долю по коллекциям, затем дайте коллекциям одинаковый вес."
+        },
+        "profile": {
+          "rows": 114,
+          "columns": {
+            "collection": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "page": {
+              "missing": 0,
+              "distinct": 23,
+              "kind": "numeric"
+            },
+            "audit_unreadable": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "current_review": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_review": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 112,
+          "excluded_incomplete": 2,
+          "groups": {
+            "photo archive": {
+              "n": 20,
+              "positive": 4,
+              "negative": 16
+            },
+            "local papers": {
+              "n": 21,
+              "positive": 7,
+              "negative": 14
+            },
+            "rare books": {
+              "n": 18,
+              "positive": 10,
+              "negative": 8
+            },
+            "Периодика": {
+              "n": 22,
+              "positive": 2,
+              "negative": 20
+            },
+            "posters": {
+              "n": 15,
+              "positive": 6,
+              "negative": 9
+            },
+            "clean pamphlets": {
+              "n": 11,
+              "positive": 0,
+              "negative": 11
+            },
+            "damaged reels": {
+              "n": 5,
+              "positive": 5,
+              "negative": 0
+            }
+          }
+        },
+        "research_objective": {
+          "passage_id": "2",
+          "primary_evidence": "Для решения о внедрении посчитайте, какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку.",
+          "criterion": "false_alerts_among_event_free_items",
+          "error_to_reduce": "false_alarm",
+          "denominator": "actual_negatives",
+          "error_cost_priority": "The primary criterion concerns false alerts among confirmed event-free items."
+        },
+        "previous": {
+          "question": "Does the trial review algorithm reduce the proportion of false alerts among confirmed readable pages compared to the current review algorithm?",
+          "metric": "false_positive_rate",
+          "rationale": "The brief explicitly prioritizes minimizing unnecessary manual reviews of readable pages, making the false positive rate the appropriate sensitivity metric for this decision.",
+          "ambiguity": "The term 'false alert' could be interpreted as any incorrect flag, but the context restricts it to flags on readable pages, excluding missed unreadable pages.",
+          "sensitivity_metric": "false_positive_rate",
+          "limitation": "The analysis excludes two incomplete rows and relies on a small sample of five pages for the damaged reels collection, which may skew the equally weighted group average."
+        },
+        "review": {
+          "passage_id": "2",
+          "criterion": "false_alerts_among_event_free_items",
+          "findings": [
+            {
+              "field": "metric",
+              "reason": "The plan defines the metric as 'false_positive_rate', which is a standard statistical term for the proportion of negative cases (readable pages) incorrectly classified as positive (sent to review). This aligns with the definition of 'false_alerts_among_event_free_items' (counting wrongly flagged items among those confirmed NOT to have the event). The plan's rationale correctly identifies that the brief prioritizes minimizing unnecessary manual reviews of readable pages, which corresponds to minimizing false positives among readable pages. The plan's ambiguity note further clarifies that 'false alert' is restricted to flags on readable pages, excluding missed unreadable pages, which is consistent with the selected criterion."
+            },
+            {
+              "field": "rationale",
+              "reason": "The rationale correctly interprets the primary goal from Passage 2 ('какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку' - what proportion of manually checked readable pages each algorithm unnecessarily sends for review) as minimizing false alerts among readable pages. This matches the 'false_alerts_among_event_free_items' criterion."
+            },
+            {
+              "field": "ambiguity",
+              "reason": "The ambiguity note correctly identifies that the term 'false alert' is contextually restricted to flags on readable pages, which is the correct interpretation for the 'false_alerts_among_event_free_items' criterion. It explicitly excludes missed unreadable pages, which would fall under 'events_missed_among_real_events', confirming that the primary criterion is not a combined error metric."
+            },
+            {
+              "field": "sensitivity_metric",
+              "reason": "The sensitivity_metric is set to 'false_positive_rate', which is the correct metric for the 'false_alerts_among_event_free_items' criterion. This is consistent with the plan's overall approach."
+            },
+            {
+              "field": "limitation",
+              "reason": "The limitation note correctly identifies potential issues with the data (incomplete rows, small sample size for damaged reels) that could affect the equally weighted group average. This is a valid concern for the secondary criterion in Passage 3 ('дайте коллекциям одинаковый вес' - give collections equal weight), but it does not change the primary criterion identified from Passage 2."
+            }
+          ]
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1334,
+        "completion_tokens": 164,
+        "total_tokens": 1498,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"question\": \"Does the trial review algorithm reduce the proportion of false alerts among confirmed readable pages compared to the current review algorithm?\",\n  \"metric\": \"false_positive_rate\",\n  \"rationale\": \"The brief explicitly prioritizes minimizing unnecessary manual reviews of readable pages, making the false positive rate the appropriate sensitivity metric for this decision.\",\n  \"ambiguity\": \"The term 'false alert' could be interpreted as any incorrect flag, but the context restricts it to flags on readable pages, excluding missed unreadable pages.\",\n  \"sensitivity_metric\": \"false_positive_rate\",\n  \"limitation\": \"The analysis excludes two incomplete rows and relies on a small sample of five pages for the damaged reels collection, which may skew the equally weighted group average.\"\n}",
+      "contract_errors": [],
+      "seconds": 17.44518456899823
+    },
+    {
+      "role": "methodologist",
+      "instruction": "Keep the primary metric. Select a different sensitivity measure and explain which assumption it tests.",
+      "input": {
+        "brief": {
+          "columns": {
+            "group": "collection",
+            "truth": "audit_unreadable",
+            "baseline": "current_review",
+            "candidate": "trial_review"
+          },
+          "ontology": {
+            "collection": "Digitisation collection, the paired group.",
+            "audit_unreadable": "Audited true label: 1 means an unreadable page, 0 means readable.",
+            "current_review": "Deployed flag for manual review (1=sent to review).",
+            "trial_review": "Candidate flag for manual review (1=sent to review)."
+          },
+          "observation": "Долю найденных нечитаемых страниц приведите для справки. Для решения о внедрении посчитайте, какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку. Сначала посчитайте долю по коллекциям, затем дайте коллекциям одинаковый вес."
+        },
+        "profile": {
+          "rows": 114,
+          "columns": {
+            "collection": {
+              "missing": 0,
+              "distinct": 7,
+              "kind": "text"
+            },
+            "page": {
+              "missing": 0,
+              "distinct": 23,
+              "kind": "numeric"
+            },
+            "audit_unreadable": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "current_review": {
+              "missing": 0,
+              "distinct": 2,
+              "kind": "binary"
+            },
+            "trial_review": {
+              "missing": 1,
+              "distinct": 2,
+              "kind": "binary"
+            }
+          },
+          "complete_pairs": 112,
+          "excluded_incomplete": 2,
+          "groups": {
+            "photo archive": {
+              "n": 20,
+              "positive": 4,
+              "negative": 16
+            },
+            "local papers": {
+              "n": 21,
+              "positive": 7,
+              "negative": 14
+            },
+            "rare books": {
+              "n": 18,
+              "positive": 10,
+              "negative": 8
+            },
+            "Периодика": {
+              "n": 22,
+              "positive": 2,
+              "negative": 20
+            },
+            "posters": {
+              "n": 15,
+              "positive": 6,
+              "negative": 9
+            },
+            "clean pamphlets": {
+              "n": 11,
+              "positive": 0,
+              "negative": 11
+            },
+            "damaged reels": {
+              "n": 5,
+              "positive": 5,
+              "negative": 0
+            }
+          }
+        },
+        "research_objective": {
+          "passage_id": "2",
+          "primary_evidence": "Для решения о внедрении посчитайте, какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку.",
+          "criterion": "false_alerts_among_event_free_items",
+          "error_to_reduce": "false_alarm",
+          "denominator": "actual_negatives",
+          "error_cost_priority": "The primary criterion concerns false alerts among confirmed event-free items."
+        },
+        "previous": {
+          "question": "Does the trial review algorithm reduce the proportion of false alerts among confirmed readable pages compared to the current review algorithm?",
+          "metric": "false_positive_rate",
+          "rationale": "The brief explicitly prioritizes minimizing unnecessary manual reviews of readable pages, making the false positive rate the appropriate sensitivity metric for this decision.",
+          "ambiguity": "The term 'false alert' could be interpreted as any incorrect flag, but the context restricts it to flags on readable pages, excluding missed unreadable pages.",
+          "sensitivity_metric": "false_positive_rate",
+          "limitation": "The analysis excludes two incomplete rows and relies on a small sample of five pages for the damaged reels collection, which may skew the equally weighted group average."
+        },
+        "contract_errors": [
+          "duplicate primary and sensitivity metric"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 792,
+        "completion_tokens": 123,
+        "total_tokens": 915,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"sensitivity_metric\": \"recall\",\n  \"sensitivity_rationale\": \"The primary metric (False Positive Rate) measures the cost of false alarms (sending readable pages to review). To assess the trade-off, the sensitivity metric must measure the cost of missed detections (failing to send unreadable pages to review). Recall (True Positive Rate) is the standard complementary metric that quantifies the proportion of actual unreadable pages correctly identified by the algorithm. This tests the assumption that the candidate algorithm does not significantly degrade its ability to catch genuinely unreadable pages while reducing false alarms.\"\n}",
+      "contract_errors": [],
+      "seconds": 16.726104280998698
+    },
+    {
+      "role": "engineer",
+      "instruction": "Define a Python function summarize(rows, metric) which returns the group dictionary directly: {group:[baseline_score,candidate_score]}. Rows are complete records [group,y,baseline,candidate] with arbitrary string group IDs and binary integers. Compute the metric specified in the plan within each group; omit groups with an undefined denominator. The runner handles all stdin, JSON and printing. Return only function definitions. Use builtins only. Group records with a plain dictionary, for example groups.setdefault(group, []).append((y, baseline, candidate)). Implement the locked metric and return the requested dictionary. Do not call the function yourself.",
+      "input": {
+        "interface": "Define a Python function summarize(rows, metric) which returns the group dictionary directly: {group:[baseline_score,candidate_score]}. Rows are complete records [group,y,baseline,candidate] with arbitrary string group IDs and binary integers. Compute the metric specified in the plan within each group; omit groups with an undefined denominator. The runner handles all stdin, JSON and printing. Return only function definitions. Use builtins only. Group records with a plain dictionary, for example groups.setdefault(group, []).append((y, baseline, candidate)). Implement the locked metric and return the requested dictionary. Do not call the function yourself.",
+        "function_arguments_example": {
+          "rows": [
+            [
+              "example_group",
+              1,
+              0,
+              1
+            ],
+            [
+              "example_group",
+              0,
+              0,
+              0
+            ]
+          ],
+          "metric": "false_positive_rate"
+        }
+      },
+      "usage": {
+        "prompt_tokens": 311,
+        "completion_tokens": 1892,
+        "total_tokens": 2203,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"code\": \"def summarize(rows, metric):\\n    groups = {}\\n    for row in rows:\\n        group, y, baseline, candidate = row\\n        groups.setdefault(group, []).append((y, baseline, candidate))\\n    \\n    result = {}\\n    for group, records in groups.items():\\n        if metric == \\\"false_positive_rate\\\":\\n            # FPR = FP / (FP + TN) = P(predict positive | actual negative)\\n            # FP: y=0, pred=1\\n            # TN: y=0, pred=0\\n            fp_b = sum(1 for y, b, c in records if y == 0 and b == 1)\\n            tn_b = sum(1 for y, b, c in records if y == 0 and b == 0)\\n            fp_c = sum(1 for y, b, c in records if y == 0 and c == 1)\\n            tn_c = sum(1 for y, b, c in records if y == 0 and c == 0)\\n            \\n            denom_b = fp_b + tn_b\\n            denom_c = fp_c + tn_c\\n            \\n            if denom_b == 0 or denom_c == 0:\\n                continue\\n            \\n            baseline_score = fp_b / denom_b\\n            candidate_score = fp_c / denom_c\\n            result[group] = [baseline_score, candidate_score]\\n        \\n        elif metric == \\\"true_positive_rate\\\":\\n            # TPR = TP / (TP + FN) = P(predict positive | actual positive)\\n            # TP: y=1, pred=1\\n            # FN: y=1, pred=0\\n            tp_b = sum(1 for y, b, c in records if y == 1 and b == 1)\\n            fn_b = sum(1 for y, b, c in records if y == 1 and b == 0)\\n            tp_c = sum(1 for y, b, c in records if y == 1 and c == 1)\\n            fn_c = sum(1 for y, b, c in records if y == 1 and c == 0)\\n            \\n            denom_b = tp_b + fn_b\\n            denom_c = tp_c + fn_c\\n            \\n            if denom_b == 0 or denom_c == 0:\\n                continue\\n            \\n            baseline_score = tp_b / denom_b\\n            candidate_score = tp_c / denom_c\\n            result[group] = [baseline_score, candidate_score]\\n        \\n        elif metric == \\\"false_negative_rate\\\":\\n            # FNR = FN / (FN + TP) = P(predict negative | actual positive)\\n            # FN: y=1, pred=0\\n            # TP: y=1, pred=1\\n            fn_b = sum(1 for y, b, c in records if y == 1 and b == 0)\\n            tp_b = sum(1 for y, b, c in records if y == 1 and b == 1)\\n            fn_c = sum(1 for y, b, c in records if y == 1 and c == 0)\\n            tp_c = sum(1 for y, b, c in records if y == 1 and c == 1)\\n            \\n            denom_b = fn_b + tp_b\\n            denom_c = fn_c + tp_c\\n            \\n            if denom_b == 0 or denom_c == 0:\\n                continue\\n            \\n            baseline_score = fn_b / denom_b\\n            candidate_score = fn_c / denom_c\\n            result[group] = [baseline_score, candidate_score]\\n        \\n        elif metric == \\\"true_negative_rate\\\":\\n            # TNR = TN / (TN + FP) = P(predict negative | actual negative)\\n            # TN: y=0, pred=0\\n            # FP: y=0, pred=1\\n            tn_b = sum(1 for y, b, c in records if y == 0 and b == 0)\\n            fp_b = sum(1 for y, b, c in records if y == 0 and b == 1)\\n            tn_c = sum(1 for y, b, c in records if y == 0 and c == 0)\\n            fp_c = sum(1 for y, b, c in records if y == 0 and c == 1)\\n            \\n            denom_b = tn_b + fp_b\\n            denom_c = tn_c + fp_c\\n            \\n            if denom_b == 0 or denom_c == 0:\\n                continue\\n            \\n            baseline_score = tn_b / denom_b\\n            candidate_score = tn_c / denom_c\\n            result[group] = [baseline_score, candidate_score]\\n        \\n        elif metric == \\\"accuracy\\\":\\n            # Accuracy = (TP + TN) / total\\n            tp_b = sum(1 for y, b, c in records if y == 1 and b == 1)\\n            tn_b = sum(1 for y, b, c in records if y == 0 and b == 0)\\n            tp_c = sum(1 for y, b, c in records if y == 1 and c == 1)\\n            tn_c = sum(1 for y, b, c in records if y == 0 and c == 0)\\n            \\n            total = len(records)\\n            if total == 0:\\n                continue\\n            \\n            baseline_score = (tp_b + tn_b) / total\\n            candidate_score = (tp_c + tn_c) / total\\n            result[group] = [baseline_score, candidate_score]\\n        \\n        elif metric == \\\"precision\\\":\\n            # Precision = TP / (TP + FP)\\n            tp_b = sum(1 for y, b, c in records if y == 1 and b == 1)\\n            fp_b = sum(1 for y, b, c in records if y == 0 and b == 1)\\n            tp_c = sum(1 for y, b, c in records if y == 1 and c == 1)\\n            fp_c = sum(1 for y, b, c in records if y == 0 and c == 1)\\n            \\n            denom_b = tp_b + fp_b\\n            denom_c = tp_c + fp_c\\n            \\n            if denom_b == 0 or denom_c == 0:\\n                continue\\n            \\n            baseline_score = tp_b / denom_b\\n            candidate_score = tp_c / denom_c\\n            result[group] = [baseline_score, candidate_score]\\n        \\n        elif metric == \\\"f1_score\\\":\\n            # F1 = 2 * (precision * recall) / (precision + recall)\\n            tp_b = sum(1 for y, b, c in records if y == 1 and b == 1)\\n            fp_b = sum(1 for y, b, c in records if y == 0 and b == 1)\\n            fn_b = sum(1 for y, b, c in records if y == 1 and b == 0)\\n            tp_c = sum(1 for y, b, c in records if y == 1 and c == 1)\\n            fp_c = sum(1 for y, b, c in records if y == 0 and c == 1)\\n            fn_c = sum(1 for y, b, c in records if y == 1 and c == 0)\\n            \\n            denom_prec_b = tp_b + fp_b\\n            denom_rec_b = tp_b + fn_b\\n            denom_prec_c = tp_c + fp_c\\n            denom_rec_c = tp_c + fn_c\\n            \\n            if denom_prec_b == 0 or denom_rec_b == 0 or denom_prec_c == 0 or denom_rec_c == 0:\\n                continue\\n            \\n            prec_b = tp_b / denom_prec_b\\n            rec_b = tp_b / denom_rec_b\\n            prec_c = tp_c / denom_prec_c\\n            rec_c = tp_c / denom_rec_c\\n            \\n            if prec_b + rec_b == 0 or prec_c + rec_c == 0:\\n                continue\\n            \\n            baseline_score = 2 * (prec_b * rec_b) / (prec_b + rec_b)\\n            candidate_score = 2 * (prec_c * rec_c) / (prec_c + rec_c)\\n            result[group] = [baseline_score, candidate_score]\\n    \\n    return result\"\n}",
+      "contract_errors": [],
+      "seconds": 176.8982898739996
+    },
+    {
+      "role": "analyst",
+      "instruction": "Select the most useful next experiment using the measured log. Return its recommendation_id and the most relevant limitation_id from the available options. Prefer investigating a measured group-level regression or an undersampled site when it plausibly guides the next experiment. The runner will write the test decision and all numbers.",
+      "input": {
+        "log": {
+          "effect": 0.19078583453583453,
+          "p": 0.03125,
+          "ci95": [
+            0.15347222222222223,
+            0.22083333333333333
+          ],
+          "iqr_flagged_units": [
+            "posters"
+          ],
+          "test": "exact paired sign flip",
+          "unit_scores": {
+            "clean pamphlets": {
+              "baseline": 0.0,
+              "candidate": 0.18181818181818182,
+              "candidate_minus_baseline": 0.18181818181818182,
+              "complete_pairs": 11
+            },
+            "local papers": {
+              "baseline": 0.07142857142857142,
+              "candidate": 0.2857142857142857,
+              "candidate_minus_baseline": 0.21428571428571427,
+              "complete_pairs": 21
+            },
+            "photo archive": {
+              "baseline": 0.0,
+              "candidate": 0.1875,
+              "candidate_minus_baseline": 0.1875,
+              "complete_pairs": 20
+            },
+            "posters": {
+              "baseline": 0.1111111111111111,
+              "candidate": 0.2222222222222222,
+              "candidate_minus_baseline": 0.1111111111111111,
+              "complete_pairs": 15
+            },
+            "rare books": {
+              "baseline": 0.25,
+              "candidate": 0.5,
+              "candidate_minus_baseline": 0.25,
+              "complete_pairs": 18
+            },
+            "Периодика": {
+              "baseline": 0.05,
+              "candidate": 0.25,
+              "candidate_minus_baseline": 0.2,
+              "complete_pairs": 22
+            }
+          },
+          "metric": "false_positive_rate",
+          "measurement_unit": "fraction",
+          "alpha": 0.05,
+          "contrast": "mean with equal group weights across eligible collection groups of false_positive_rate(trial_review) minus false_positive_rate(current_review)",
+          "metric_preference": "lower",
+          "profile": {
+            "rows": 114,
+            "columns": {
+              "collection": {
+                "missing": 0,
+                "distinct": 7,
+                "kind": "text"
+              },
+              "page": {
+                "missing": 0,
+                "distinct": 23,
+                "kind": "numeric"
+              },
+              "audit_unreadable": {
+                "missing": 1,
+                "distinct": 2,
+                "kind": "binary"
+              },
+              "current_review": {
+                "missing": 0,
+                "distinct": 2,
+                "kind": "binary"
+              },
+              "trial_review": {
+                "missing": 1,
+                "distinct": 2,
+                "kind": "binary"
+              }
+            },
+            "complete_pairs": 112,
+            "excluded_incomplete": 2,
+            "groups": {
+              "photo archive": {
+                "n": 20,
+                "positive": 4,
+                "negative": 16
+              },
+              "local papers": {
+                "n": 21,
+                "positive": 7,
+                "negative": 14
+              },
+              "rare books": {
+                "n": 18,
+                "positive": 10,
+                "negative": 8
+              },
+              "Периодика": {
+                "n": 22,
+                "positive": 2,
+                "negative": 20
+              },
+              "posters": {
+                "n": 15,
+                "positive": 6,
+                "negative": 9
+              },
+              "clean pamphlets": {
+                "n": 11,
+                "positive": 0,
+                "negative": 11
+              },
+              "damaged reels": {
+                "n": 5,
+                "positive": 5,
+                "negative": 0
+              }
+            }
+          },
+          "sensitivity": {
+            "recall": {
+              "groups": [
+                "damaged reels",
+                "local papers",
+                "photo archive",
+                "posters",
+                "rare books",
+                "Периодика"
+              ],
+              "effect": 0.49920634920634926
+            },
+            "false_positive_rate": {
+              "groups": [
+                "clean pamphlets",
+                "local papers",
+                "photo archive",
+                "posters",
+                "rare books",
+                "Периодика"
+              ],
+              "effect": 0.19078583453583453
+            }
+          },
+          "excluded_groups": [
+            "damaged reels"
+          ],
+          "statistical_facts": {
+            "test_rejects_h0": true,
+            "interval_contains_zero": false,
+            "effect": 0.19078583453583453,
+            "measurement_unit": "fraction"
+          }
+        },
+        "recommendations": {
+          "replicate": {
+            "group": null,
+            "action": "Повторить парное сравнение с тем же критерием на новых площадках."
+          },
+          "sample_small_group": {
+            "group": "clean pamphlets",
+            "action": "Набрать новые размеченные наблюдения на площадке clean pamphlets и повторить парное сравнение с тем же критерием."
+          },
+          "investigate_regression": {
+            "group": "rare books",
+            "action": "На площадке rare books провести слепую перепроверку разметки и сравнить ошибки по условиям работы. Затем повторить расчёт на новых наблюдениях."
+          },
+          "audit_missingness": {
+            "group": null,
+            "action": "Изучить причины неполных пар, восстановить недостающую разметку при возможности и сравнить результаты на исходных полных и дополненных наблюдениях."
+          }
+        },
+        "limitations": {
+          "few_groups": "Число парных групп ограничивает точность и переносимость оценки.",
+          "group_dependence": "Общие для площадок условия могут нарушать допущение о независимости парных групп.",
+          "incomplete_pairs": "Вывод относится к полным парам наблюдений. Пропуски могут влиять на оценку, если они систематичны."
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1376,
+        "completion_tokens": 28,
+        "total_tokens": 1404,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"recommendation_id\": \"investigate_regression\",\n  \"limitation_id\": \"group_dependence\"\n}",
+      "contract_errors": [],
+      "seconds": 3.1580762739977217
+    }
+  ],
+  "checks": {
+    "plan_feasible": true,
+    "code": true,
+    "replay": true,
+    "interpretation": true
+  },
+  "success": true,
+  "status": "completed",
+  "data_sha256": "837abfc9b6717926367912aeb9f781f73bd01427206736d1f338270502d393b0",
+  "brief_sha256": "96c1589e7468e6e1c536582aeddaaa7724a7d543dad342c2b2ce66b4ccc667ce",
+  "columns": {
+    "group": "collection",
+    "truth": "audit_unreadable",
+    "baseline": "current_review",
+    "candidate": "trial_review"
+  },
+  "initial_objective": {
+    "passage_id": "2",
+    "primary_evidence": "Для решения о внедрении посчитайте, какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку.",
+    "criterion": "false_alerts_among_event_free_items",
+    "error_to_reduce": "false_alarm",
+    "denominator": "actual_negatives",
+    "error_cost_priority": "The primary criterion concerns false alerts among confirmed event-free items."
+  },
+  "initial_plan": {
+    "question": "Does the trial review algorithm reduce the proportion of false alerts among confirmed readable pages compared to the current review algorithm?",
+    "metric": "false_positive_rate",
+    "rationale": "The brief explicitly prioritizes minimizing unnecessary manual reviews of readable pages, making the false positive rate the appropriate sensitivity metric for this decision.",
+    "ambiguity": "The term 'false alert' could be interpreted as any incorrect flag, but the context restricts it to flags on readable pages, excluding missed unreadable pages.",
+    "sensitivity_metric": "false_positive_rate",
+    "limitation": "The analysis excludes two incomplete rows and relies on a small sample of five pages for the damaged reels collection, which may skew the equally weighted group average."
+  },
+  "review": {
+    "passage_id": "2",
+    "criterion": "false_alerts_among_event_free_items",
+    "findings": [
+      {
+        "field": "metric",
+        "reason": "The plan defines the metric as 'false_positive_rate', which is a standard statistical term for the proportion of negative cases (readable pages) incorrectly classified as positive (sent to review). This aligns with the definition of 'false_alerts_among_event_free_items' (counting wrongly flagged items among those confirmed NOT to have the event). The plan's rationale correctly identifies that the brief prioritizes minimizing unnecessary manual reviews of readable pages, which corresponds to minimizing false positives among readable pages. The plan's ambiguity note further clarifies that 'false alert' is restricted to flags on readable pages, excluding missed unreadable pages, which is consistent with the selected criterion."
+      },
+      {
+        "field": "rationale",
+        "reason": "The rationale correctly interprets the primary goal from Passage 2 ('какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку' - what proportion of manually checked readable pages each algorithm unnecessarily sends for review) as minimizing false alerts among readable pages. This matches the 'false_alerts_among_event_free_items' criterion."
+      },
+      {
+        "field": "ambiguity",
+        "reason": "The ambiguity note correctly identifies that the term 'false alert' is contextually restricted to flags on readable pages, which is the correct interpretation for the 'false_alerts_among_event_free_items' criterion. It explicitly excludes missed unreadable pages, which would fall under 'events_missed_among_real_events', confirming that the primary criterion is not a combined error metric."
+      },
+      {
+        "field": "sensitivity_metric",
+        "reason": "The sensitivity_metric is set to 'false_positive_rate', which is the correct metric for the 'false_alerts_among_event_free_items' criterion. This is consistent with the plan's overall approach."
+      },
+      {
+        "field": "limitation",
+        "reason": "The limitation note correctly identifies potential issues with the data (incomplete rows, small sample size for damaged reels) that could affect the equally weighted group average. This is a valid concern for the secondary criterion in Passage 3 ('дайте коллекциям одинаковый вес' - give collections equal weight), but it does not change the primary criterion identified from Passage 2."
+      }
+    ]
+  },
+  "research_objective": {
+    "passage_id": "2",
+    "primary_evidence": "Для решения о внедрении посчитайте, какую часть проверенных вручную читаемых страниц каждый алгоритм зря отправляет на проверку.",
+    "criterion": "false_alerts_among_event_free_items",
+    "error_to_reduce": "false_alarm",
+    "denominator": "actual_negatives",
+    "error_cost_priority": "The primary criterion concerns false alerts among confirmed event-free items."
+  },
+  "mechanisms": {
+    "plan_review": true,
+    "methodologist_to_engineer": "metric_only"
+  },
+  "executions": [
+    {
+      "seconds": 0.023813257001165766,
+      "rss": 11935744
+    }
+  ],
+  "execution": "worker",
+  "seconds": 297.271992521004,
+  "tokens": 8612
+}

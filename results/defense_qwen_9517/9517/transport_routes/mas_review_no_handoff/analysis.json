@@ -1,0 +1,19 @@
+{
+  "decision": "insufficient",
+  "direction": "unclear",
+  "measurement_unit": "minutes",
+  "interpretation": "Парный тест не выявил статистически значимого различия по основной метрике.",
+  "ci_position": "excludes_zero",
+  "limitation": "Число парных групп ограничивает точность и переносимость оценки.",
+  "next_experiment": "Набрать новые размеченные наблюдения на площадке R02 и повторить парное сравнение с тем же критерием.",
+  "evidence_group": "R02",
+  "decision_source": "measured log",
+  "group_evidence": {
+    "baseline": 6.25,
+    "candidate": 2.25,
+    "candidate_minus_baseline": -4.0,
+    "complete_pairs": 2
+  },
+  "recommendation_id": "sample_small_group",
+  "limitation_id": "few_groups"
+}

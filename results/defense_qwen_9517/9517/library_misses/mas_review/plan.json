@@ -1,0 +1,31 @@
+{
+  "question": "Does the trial review flag detect a higher equally weighted average of confirmed unreadable pages across collections compared to the current review flag?",
+  "metric": "recall",
+  "rationale": "The primary criterion defines completeness as the share of confirmed unreadable pages detected, which is the definition of recall.",
+  "ambiguity": "The instruction to average completeness equally refers to an unweighted mean of per-collection recall, not a balanced accuracy metric.",
+  "sensitivity_metric": "false_positive_rate",
+  "limitation": "The 'clean pamphlets' collection has zero positive cases, making recall undefined and requiring exclusion from the equally weighted average.",
+  "sensitivity_rationale": "The primary metric (recall) measures the system's ability to catch true unreadable pages (sensitivity to positives). The sensitivity metric must be distinct and test a different assumption. The False Positive Rate (FPR) tests the assumption that the system does not over-flag readable pages as unreadable. This is critical because the brief explicitly asks to show 'extra checks' (lišnie provery) separately, which corresponds to false positives. By using FPR, we evaluate the cost of the system's aggressiveness in flagging, which is the inverse trade-off to recall.",
+  "research_objective": {
+    "passage_id": "2",
+    "primary_evidence": "Для каждой коллекции проверьте, какую долю всех подтверждённых нечитаемых страниц системы выявили.",
+    "criterion": "events_missed_among_real_events",
+    "error_to_reduce": "missed_positive",
+    "denominator": "actual_positives",
+    "error_cost_priority": "The primary criterion concerns missed events among confirmed events."
+  },
+  "positive_label": 1,
+  "estimand": "mean with equal group weights across eligible collection groups of recall(trial_review) minus recall(current_review)",
+  "h0": "mean with equal group weights across eligible collection groups of recall(trial_review) minus recall(current_review) = 0",
+  "h1": "mean with equal group weights across eligible collection groups of recall(trial_review) minus recall(current_review) != 0",
+  "alternative": "two_sided",
+  "alpha": 0.05,
+  "group_weight": "equal",
+  "missing": "complete paired observations",
+  "columns": {
+    "group": "collection",
+    "truth": "audit_unreadable",
+    "baseline": "current_review",
+    "candidate": "trial_review"
+  }
+}

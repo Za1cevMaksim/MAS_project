@@ -1,4 +1,0 @@
-variant,protocol_version,backend,model,tasks,first_attempt_success_rate,final_success_rate,conclusion_accuracy,total_time_s,mean_time_s,total_tokens,estimated_cost_usd,failed_attempts
-baseline,2.0,workflow,none,1,1.0,1.0,1.0,0.25722947899976134,0.25722947899976134,0,0.0,0
-single,2.0,lmstudio,google/gemma-4-12b-qat,1,0.0,0.0,1.0,19.757298595000066,19.757298595000066,1656,0.0,0
-mas,2.0,lmstudio,google/gemma-4-12b-qat,1,1.0,1.0,1.0,22.682908193000003,22.682908193000003,2210,0.0,0

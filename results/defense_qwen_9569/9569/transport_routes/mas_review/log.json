@@ -1,0 +1,150 @@
+{
+  "effect": -2.444444444444444,
+  "p": 0.05859375,
+  "ci95": [
+    -4.222222222222222,
+    -0.1111111111111111
+  ],
+  "iqr_flagged_units": [
+    "Central 1",
+    "Central 2"
+  ],
+  "test": "exact paired sign flip",
+  "overall": [
+    6.761491402116402,
+    4.317046957671958
+  ],
+  "group_weight": "equal",
+  "group_sizes": {
+    "Central 1": 64,
+    "Central 2": 80,
+    "Night x": 7,
+    "R 19": 4,
+    "R/11": 3,
+    "R02": 2,
+    "R23": 5,
+    "Ring-E": 6,
+    "М12": 4
+  },
+  "unit_scores": {
+    "Central 1": [
+      6.984375,
+      9.984375
+    ],
+    "Central 2": [
+      7.0,
+      10.5
+    ],
+    "Night x": [
+      6.785714285714286,
+      2.2857142857142856
+    ],
+    "R 19": [
+      6.75,
+      3.75
+    ],
+    "R/11": [
+      6.5,
+      3.0
+    ],
+    "R02": [
+      6.25,
+      2.25
+    ],
+    "R23": [
+      7.0,
+      2.0
+    ],
+    "Ring-E": [
+      6.833333333333333,
+      2.8333333333333335
+    ],
+    "М12": [
+      6.75,
+      2.25
+    ]
+  },
+  "metric": "mae",
+  "measurement_unit": "minutes",
+  "alpha": 0.05,
+  "contrast": "mean with equal group weights across eligible route groups of mae(trial_eta) minus mae(current_eta)",
+  "metric_preference": "lower",
+  "profile": {
+    "rows": 177,
+    "columns": {
+      "route": {
+        "missing": 0,
+        "distinct": 9,
+        "kind": "text"
+      },
+      "trip": {
+        "missing": 0,
+        "distinct": 81,
+        "kind": "numeric"
+      },
+      "actual_minutes": {
+        "missing": 1,
+        "distinct": 49,
+        "kind": "numeric"
+      },
+      "current_eta": {
+        "missing": 1,
+        "distinct": 65,
+        "kind": "numeric"
+      },
+      "trial_eta": {
+        "missing": 0,
+        "distinct": 117,
+        "kind": "numeric"
+      }
+    },
+    "complete_pairs": 175,
+    "excluded_incomplete": 2,
+    "groups": {
+      "R02": {
+        "n": 2
+      },
+      "R/11": {
+        "n": 3
+      },
+      "М12": {
+        "n": 4
+      },
+      "R 19": {
+        "n": 4
+      },
+      "R23": {
+        "n": 5
+      },
+      "Ring-E": {
+        "n": 6
+      },
+      "Night x": {
+        "n": 7
+      },
+      "Central 1": {
+        "n": 64
+      },
+      "Central 2": {
+        "n": 80
+      }
+    }
+  },
+  "sensitivity": {
+    "mae/by_rows": {
+      "groups": [
+        "Central 1",
+        "Central 2",
+        "Night x",
+        "R 19",
+        "R/11",
+        "R02",
+        "R23",
+        "Ring-E",
+        "М12"
+      ],
+      "effect": 1.96
+    }
+  },
+  "excluded_groups": []
+}

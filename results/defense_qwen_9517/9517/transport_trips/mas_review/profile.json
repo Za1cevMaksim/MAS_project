@@ -1,0 +1,61 @@
+{
+  "rows": 177,
+  "columns": {
+    "route": {
+      "missing": 0,
+      "distinct": 9,
+      "kind": "text"
+    },
+    "trip": {
+      "missing": 0,
+      "distinct": 81,
+      "kind": "numeric"
+    },
+    "actual_minutes": {
+      "missing": 1,
+      "distinct": 49,
+      "kind": "numeric"
+    },
+    "current_eta": {
+      "missing": 1,
+      "distinct": 65,
+      "kind": "numeric"
+    },
+    "trial_eta": {
+      "missing": 0,
+      "distinct": 117,
+      "kind": "numeric"
+    }
+  },
+  "complete_pairs": 175,
+  "excluded_incomplete": 2,
+  "groups": {
+    "R02": {
+      "n": 2
+    },
+    "R/11": {
+      "n": 3
+    },
+    "М12": {
+      "n": 4
+    },
+    "R 19": {
+      "n": 4
+    },
+    "R23": {
+      "n": 5
+    },
+    "Ring-E": {
+      "n": 6
+    },
+    "Night x": {
+      "n": 7
+    },
+    "Central 1": {
+      "n": 64
+    },
+    "Central 2": {
+      "n": 80
+    }
+  }
+}

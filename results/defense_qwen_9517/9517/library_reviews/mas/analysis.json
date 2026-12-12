@@ -1,0 +1,19 @@
+{
+  "decision": "reject",
+  "direction": "higher",
+  "measurement_unit": "fraction",
+  "interpretation": "По парному тесту обнаружено ухудшение основной метрики.",
+  "ci_position": "excludes_zero",
+  "limitation": "Общие для площадок условия могут нарушать допущение о независимости парных групп.",
+  "next_experiment": "На площадке rare books провести слепую перепроверку разметки и сравнить ошибки по условиям работы. Затем повторить расчёт на новых наблюдениях.",
+  "evidence_group": "rare books",
+  "decision_source": "measured log",
+  "group_evidence": {
+    "baseline": 0.25,
+    "candidate": 0.5,
+    "candidate_minus_baseline": 0.25,
+    "complete_pairs": 18
+  },
+  "recommendation_id": "investigate_regression",
+  "limitation_id": "group_dependence"
+}

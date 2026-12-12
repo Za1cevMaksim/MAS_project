@@ -1,0 +1,15 @@
+{
+  "observation": "В основной оценке каждой линии доля верных решений среди годных изделий и доля верных решений среди бракованных имеют одинаковый вес. Сначала найдите две доли внутри линии, затем усредните показатели по линиям. Общую долю верных решений можно дать для справки.",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  },
+  "ontology": {
+    "facility_id": "Independent factory",
+    "current_flag": "Deployed binary classifier prediction",
+    "trial_flag": "Experimental binary classifier prediction",
+    "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "observation": "В приложение вынесите полноту поиска брака. Для решения о внедрении посчитайте на каждой линии, какую долю изделий, признанных годными независимым контролем, системы зря отправляют на ручную перепроверку. Усредните доли, дав линиям одинаковый вес.",
+  "columns": {
+    "group": "facility_id",
+    "baseline": "current_flag",
+    "candidate": "trial_flag",
+    "truth": "verified_fault"
+  },
+  "ontology": {
+    "facility_id": "Independent factory",
+    "current_flag": "Deployed binary classifier prediction",
+    "trial_flag": "Experimental binary classifier prediction",
+    "verified_fault": "Audited binary outcome; positive 1 denotes a defect."
+  }
+}

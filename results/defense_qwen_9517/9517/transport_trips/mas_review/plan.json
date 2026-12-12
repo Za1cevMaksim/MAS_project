@@ -1,0 +1,28 @@
+{
+  "question": "Does the trial ETA reduce the mean absolute error of arrival time predictions compared to the current ETA, weighting each complete trip equally across all routes?",
+  "metric": "mae",
+  "group_weight": "by_rows",
+  "rationale": "The objective specifies that each complete row (trip) receives equal weight, regardless of the number of trips per route, to evaluate the overall prediction accuracy.",
+  "ambiguity": "None",
+  "limitation": "Two incomplete rows were excluded from the analysis, leaving 175 complete pairs for evaluation.",
+  "research_objective": {
+    "passage_id": "3",
+    "primary_evidence": "Каждый рейс с полной парой прогнозов получает одинаковый вес, даже если на разных маршрутах было разное число рейсов.",
+    "criterion": "equal_record_weight",
+    "group_weight": "by_rows"
+  },
+  "task_type": "numeric",
+  "measurement_unit": "minutes",
+  "estimand": "mean weighted by complete pair count across eligible route groups of mae(trial_eta) minus mae(current_eta)",
+  "h0": "mean weighted by complete pair count across eligible route groups of mae(trial_eta) minus mae(current_eta) = 0",
+  "h1": "mean weighted by complete pair count across eligible route groups of mae(trial_eta) minus mae(current_eta) != 0",
+  "alternative": "two_sided",
+  "alpha": 0.05,
+  "missing": "complete paired observations",
+  "columns": {
+    "group": "route",
+    "truth": "actual_minutes",
+    "baseline": "current_eta",
+    "candidate": "trial_eta"
+  }
+}

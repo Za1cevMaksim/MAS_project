@@ -75,3 +75,22 @@ pool = [pair for pairs in groups.values() for pair in pairs]
                 evaluate(program(wrong),case,9517,{"executions":[]})
             self.assertEqual(evaluate(program(not wrong),case,9517,{"executions":[]}),
                              evaluate(None,case,9517,{}))
+
+    def test_analyst_schema_supports_hours_in_panel(self):
+        _, fields, example = design(HOLDOUT)
+        plan = fields | dict(h0="equal", h1="different", example_score=example)
+        row = dict(case=HOLDOUT, variant="conditional", checks={}, seed=9517)
+
+        def reply(args, record, role, prompt, payload, schema):
+            if role == "engineer":
+                return {"code": "sample"}, []
+            self.assertEqual(schema["properties"]["measurement_unit"]["enum"], ["hours"])
+            answer = dict(decision="insufficient", direction="unclear", ci_position="includes_zero",
+                          measurement_unit="hours", interpretation="Difference of two hours.",
+                          limitation="Few sites.", next_experiment="Repeat across sites.")
+            return answer, v.defects(answer, schema)
+
+        log = dict(p=.5, effect=2, ci95=[-1,4])
+        with patch.object(v, "ask", side_effect=reply), patch.object(v, "evaluate", return_value=log):
+            v.downstream(None, row, plan)
+        self.assertTrue(row["checks"]["interpretation"])

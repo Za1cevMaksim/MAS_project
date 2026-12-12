@@ -6,6 +6,7 @@ import math
 import os
 import tempfile
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -59,7 +60,7 @@ def ask(args, row, role, prompt, payload, schema):
     start = time.monotonic()
     body = dict(model=args.model, seed=row["seed"], temperature=0.1, max_tokens=2500,
                 reasoning_effort="none", messages=[dict(role="system",content=prompt),
-                dict(role="user",content=json.dumps(payload))], response_format=dict(type="json_schema",
+                dict(role="user",content=json.dumps(payload,ensure_ascii=False))], response_format=dict(type="json_schema",
                 json_schema=dict(name=role,strict=True,schema=schema)))
     headers = {"Content-Type":"application/json"}
     if key := os.getenv("AGENT_EXPERIMENTER_API_KEY"):
@@ -78,6 +79,10 @@ def ask(args, row, role, prompt, payload, schema):
             value = raw
         event["contract_errors"] = defects(value,schema)
         return value, event["contract_errors"]
+    except urllib.error.HTTPError as exc:
+        resource = exc.read(2000).decode(errors="replace")
+        event["http_error"] = dict(status=exc.code, body=resource)
+        raise
     finally:
         event["seconds"] = time.monotonic()-start
 
@@ -151,7 +156,11 @@ def downstream(args, row, plan):
                metric=plan["metric"], better=plan["better"],contrast="candidate minus baseline",alpha=.05)
     row["log"] = log
     log["statistical_facts"] = analysis_contract.evidence(log)
-    report_schema = obj(**frozen.REPORT5["properties"],ci_position=choice("includes_zero","excludes_zero"))
+    report_fields = frozen.REPORT5["properties"] | {
+        "measurement_unit": choice(log["measurement_unit"]),
+        "ci_position": choice("includes_zero", "excludes_zero"),
+    }
+    report_schema = obj(**report_fields)
     prompt = ("Interpret this log. Report reject iff test_rejects_h0 is true, otherwise insufficient. "
               "If insufficient, direction must be unclear. Check CI inclusion using interval_contains_zero. "
               "The paired test and bootstrap interval are different procedures. Copy the unit literally with "

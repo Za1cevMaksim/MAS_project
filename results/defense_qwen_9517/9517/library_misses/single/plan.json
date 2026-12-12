@@ -1,0 +1,31 @@
+{
+  "question": "Does the trial review flag achieve a higher equally weighted average of true unreadable and readable page detection across collections compared to the current review flag?",
+  "metric": "balanced_accuracy",
+  "rationale": "This metric equally weights the detection of unreadable pages and the avoidance of false positives, aligning with the objective to reduce missed unreadable pages while tracking excess reviews separately.",
+  "ambiguity": "The term 'fullness' in the observation could be interpreted as recall only, but the research objective explicitly requires equal weighting of both true classes, necessitating a balanced accuracy approach rather than simple recall.",
+  "sensitivity_metric": "recall",
+  "limitation": "The 'clean pamphlets' collection contains zero positive cases, which forces its sensitivity to be undefined or zero, potentially skewing the equally weighted average despite the objective to treat classes equally.",
+  "sensitivity_rationale": "Recall (True Positive Rate) measures the proportion of actual unreadable pages that were correctly flagged for review. This directly tests the assumption that the system's primary failure mode is missing unreadable content (false negatives), which aligns with the editors' goal to reduce unreadable pages passing without check. Unlike balanced accuracy, recall isolates the performance on the positive class (unreadable pages) without being diluted by the performance on the negative class (readable pages), allowing for a clearer assessment of the 'fullness' of detection for the critical error type.",
+  "research_objective": {
+    "passage_id": "3",
+    "primary_evidence": "Усредните полноту по коллекциям поровну, лишние проверки покажите отдельно.",
+    "criterion": "two_true_classes_weighted_equally",
+    "error_to_reduce": "equal_class_error",
+    "denominator": "each_true_class_separately",
+    "error_cost_priority": "The two class-specific rates receive equal weight."
+  },
+  "positive_label": 1,
+  "estimand": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review)",
+  "h0": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review) = 0",
+  "h1": "mean with equal group weights across eligible collection groups of balanced_accuracy(trial_review) minus balanced_accuracy(current_review) != 0",
+  "alternative": "two_sided",
+  "alpha": 0.05,
+  "group_weight": "equal",
+  "missing": "complete paired observations",
+  "columns": {
+    "group": "collection",
+    "truth": "audit_unreadable",
+    "baseline": "current_review",
+    "candidate": "trial_review"
+  }
+}

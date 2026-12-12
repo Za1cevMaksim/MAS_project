@@ -1,0 +1,474 @@
+{
+  "variant": "mas",
+  "seed": 9517,
+  "model": "qwen/qwen3.8-27b",
+  "calls": [
+    {
+      "role": "methodologist",
+      "instruction": "Identify the main requested way to aggregate absolute errors of paired numeric predictions. equal_group_weight means compute MAE within each group, then average the group MAEs equally regardless of group size. equal_record_weight means each record contributes equally across the whole table, equivalently weight group MAEs by their number of complete records. Choose the requested primary aggregation. A secondary slice or sensitivity check is not the main goal. Use unspecified if neither weighting is defined and unsupported if the requested main measure is not MAE. Choose the numbered passage that best supports the main criterion.",
+      "input": {
+        "passages": {
+          "1": "Сеть хочет одинаково учитывать качество прогноза времени прибытия на всех маршрутах.",
+          "2": "Найдите среднюю абсолютную ошибку каждого прогноза внутри маршрута и сравните средние по маршрутам с одинаковым весом.",
+          "3": "Оценку на всех рейсах вместе можно приложить для справки."
+        },
+        "label_definition": "Observed remaining time until arrival, in minutes."
+      },
+      "usage": {
+        "prompt_tokens": 219,
+        "completion_tokens": 18,
+        "total_tokens": 237,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\"passage_id\": \"2\", \"criterion\": \"equal_group_weight\"}",
+      "contract_errors": [],
+      "seconds": 2.5641311130020767
+    },
+    {
+      "role": "methodologist",
+      "instruction": "Formulate the comparison of paired numeric predictions as candidate minus baseline using MAE. group_weight=equal gives each group equal weight. group_weight=by_rows gives each complete row equal weight across groups. Inference is paired at group level in both designs. Write one short sentence per text field. Use MAE and the specified weighting when formulating the research question.",
+      "input": {
+        "brief": {
+          "task_type": "numeric",
+          "measurement_unit": "minutes",
+          "columns": {
+            "group": "route",
+            "truth": "actual_minutes",
+            "baseline": "current_eta",
+            "candidate": "trial_eta"
+          },
+          "ontology": {
+            "route": "A bus route, the paired unit for inference.",
+            "actual_minutes": "Observed remaining time until arrival, in minutes.",
+            "current_eta": "Deployed estimate of remaining travel minutes.",
+            "trial_eta": "Candidate estimate of remaining travel minutes."
+          },
+          "observation": "Сеть хочет одинаково учитывать качество прогноза времени прибытия на всех маршрутах. Найдите среднюю абсолютную ошибку каждого прогноза внутри маршрута и сравните средние по маршрутам с одинаковым весом. Оценку на всех рейсах вместе можно приложить для справки."
+        },
+        "profile": {
+          "rows": 177,
+          "columns": {
+            "route": {
+              "missing": 0,
+              "distinct": 9,
+              "kind": "text"
+            },
+            "trip": {
+              "missing": 0,
+              "distinct": 81,
+              "kind": "numeric"
+            },
+            "actual_minutes": {
+              "missing": 1,
+              "distinct": 49,
+              "kind": "numeric"
+            },
+            "current_eta": {
+              "missing": 1,
+              "distinct": 65,
+              "kind": "numeric"
+            },
+            "trial_eta": {
+              "missing": 0,
+              "distinct": 117,
+              "kind": "numeric"
+            }
+          },
+          "complete_pairs": 175,
+          "excluded_incomplete": 2,
+          "groups": {
+            "R02": {
+              "n": 2
+            },
+            "R/11": {
+              "n": 3
+            },
+            "М12": {
+              "n": 4
+            },
+            "R 19": {
+              "n": 4
+            },
+            "R23": {
+              "n": 5
+            },
+            "Ring-E": {
+              "n": 6
+            },
+            "Night x": {
+              "n": 7
+            },
+            "Central 1": {
+              "n": 64
+            },
+            "Central 2": {
+              "n": 80
+            }
+          }
+        },
+        "research_objective": {
+          "passage_id": "2",
+          "primary_evidence": "Найдите среднюю абсолютную ошибку каждого прогноза внутри маршрута и сравните средние по маршрутам с одинаковым весом.",
+          "criterion": "equal_group_weight",
+          "group_weight": "equal"
+        }
+      },
+      "usage": {
+        "prompt_tokens": 570,
+        "completion_tokens": 112,
+        "total_tokens": 682,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"question\": \"Does the trial ETA reduce the mean absolute error compared to the current ETA when each route is given equal weight?\",\n  \"metric\": \"mae\",\n  \"group_weight\": \"equal\",\n  \"rationale\": \"The objective requires comparing the mean absolute error of the candidate versus the baseline with equal weight assigned to each route group.\",\n  \"ambiguity\": \"None\",\n  \"limitation\": \"Two rows with missing values are excluded from the analysis.\"\n}",
+      "contract_errors": [],
+      "seconds": 14.586304276999726
+    },
+    {
+      "role": "engineer",
+      "instruction": "Define a Python function summarize(rows, metric) which returns the group dictionary directly: {group:[baseline_score,candidate_score]}. Rows are complete records [group,y,baseline,candidate] with arbitrary string group IDs and finite numbers. For each model within a group, average abs(prediction - y) over complete rows. Return these two group MAEs. The runner applies group weights after calling summarize. The runner handles all stdin, JSON and printing. Return only function definitions. Use builtins only. Group records with a plain dictionary, for example groups.setdefault(group, []).append((y, baseline, candidate)). Implement the locked metric and return the requested dictionary. Do not call the function yourself.",
+      "input": {
+        "plan": {
+          "question": "Does the trial ETA reduce the mean absolute error compared to the current ETA when each route is given equal weight?",
+          "metric": "mae",
+          "group_weight": "equal",
+          "rationale": "The objective requires comparing the mean absolute error of the candidate versus the baseline with equal weight assigned to each route group.",
+          "ambiguity": "None",
+          "limitation": "Two rows with missing values are excluded from the analysis.",
+          "research_objective": {
+            "passage_id": "2",
+            "primary_evidence": "Найдите среднюю абсолютную ошибку каждого прогноза внутри маршрута и сравните средние по маршрутам с одинаковым весом.",
+            "criterion": "equal_group_weight",
+            "group_weight": "equal"
+          },
+          "task_type": "numeric",
+          "measurement_unit": "minutes",
+          "estimand": "mean with equal group weights across eligible route groups of mae(trial_eta) minus mae(current_eta)",
+          "h0": "mean with equal group weights across eligible route groups of mae(trial_eta) minus mae(current_eta) = 0",
+          "h1": "mean with equal group weights across eligible route groups of mae(trial_eta) minus mae(current_eta) != 0",
+          "alternative": "two_sided",
+          "alpha": 0.05,
+          "missing": "complete paired observations",
+          "columns": {
+            "group": "route",
+            "truth": "actual_minutes",
+            "baseline": "current_eta",
+            "candidate": "trial_eta"
+          }
+        },
+        "brief": {
+          "task_type": "numeric",
+          "measurement_unit": "minutes",
+          "columns": {
+            "group": "route",
+            "truth": "actual_minutes",
+            "baseline": "current_eta",
+            "candidate": "trial_eta"
+          },
+          "ontology": {
+            "route": "A bus route, the paired unit for inference.",
+            "actual_minutes": "Observed remaining time until arrival, in minutes.",
+            "current_eta": "Deployed estimate of remaining travel minutes.",
+            "trial_eta": "Candidate estimate of remaining travel minutes."
+          },
+          "observation": "Сеть хочет одинаково учитывать качество прогноза времени прибытия на всех маршрутах. Найдите среднюю абсолютную ошибку каждого прогноза внутри маршрута и сравните средние по маршрутам с одинаковым весом. Оценку на всех рейсах вместе можно приложить для справки."
+        },
+        "interface": "Define a Python function summarize(rows, metric) which returns the group dictionary directly: {group:[baseline_score,candidate_score]}. Rows are complete records [group,y,baseline,candidate] with arbitrary string group IDs and finite numbers. For each model within a group, average abs(prediction - y) over complete rows. Return these two group MAEs. The runner applies group weights after calling summarize. The runner handles all stdin, JSON and printing. Return only function definitions. Use builtins only. Group records with a plain dictionary, for example groups.setdefault(group, []).append((y, baseline, candidate)). Implement the locked metric and return the requested dictionary. Do not call the function yourself.",
+        "function_arguments_example": {
+          "rows": [
+            [
+              "example_group",
+              12.5,
+              13.0,
+              10.0
+            ]
+          ],
+          "metric": "mae"
+        }
+      },
+      "usage": {
+        "prompt_tokens": 819,
+        "completion_tokens": 145,
+        "total_tokens": 964,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"code\": \"def summarize(rows, metric):\\n    groups = {}\\n    for row in rows:\\n        group, y, baseline, candidate = row\\n        groups.setdefault(group, []).append((y, baseline, candidate))\\n    result = {}\\n    for group, records in groups.items():\\n        n = len(records)\\n        baseline_mae = sum(abs(baseline - y) for y, baseline, candidate in records) / n\\n        candidate_mae = sum(abs(candidate - y) for y, baseline, candidate in records) / n\\n        result[group] = [baseline_mae, candidate_mae]\\n    return result\"\n}",
+      "contract_errors": [],
+      "seconds": 13.929549143002077
+    },
+    {
+      "role": "analyst",
+      "instruction": "Select the most useful next experiment using the measured log. Return its recommendation_id and the most relevant limitation_id from the available options. Prefer investigating a measured group-level regression or an undersampled site when it plausibly guides the next experiment. The runner will write the test decision and all numbers.",
+      "input": {
+        "log": {
+          "effect": -2.444444444444444,
+          "p": 0.05859375,
+          "ci95": [
+            -4.222222222222222,
+            -0.055555555555555504
+          ],
+          "iqr_flagged_units": [
+            "Central 1",
+            "Central 2"
+          ],
+          "test": "exact paired sign flip",
+          "overall": [
+            6.761491402116402,
+            4.317046957671958
+          ],
+          "group_weight": "equal",
+          "group_sizes": {
+            "Central 1": 64,
+            "Central 2": 80,
+            "Night x": 7,
+            "R 19": 4,
+            "R/11": 3,
+            "R02": 2,
+            "R23": 5,
+            "Ring-E": 6,
+            "М12": 4
+          },
+          "unit_scores": {
+            "Central 1": {
+              "baseline": 6.984375,
+              "candidate": 9.984375,
+              "candidate_minus_baseline": 3.0,
+              "complete_pairs": 64
+            },
+            "Central 2": {
+              "baseline": 7.0,
+              "candidate": 10.5,
+              "candidate_minus_baseline": 3.5,
+              "complete_pairs": 80
+            },
+            "Night x": {
+              "baseline": 6.785714285714286,
+              "candidate": 2.2857142857142856,
+              "candidate_minus_baseline": -4.5,
+              "complete_pairs": 7
+            },
+            "R 19": {
+              "baseline": 6.75,
+              "candidate": 3.75,
+              "candidate_minus_baseline": -3.0,
+              "complete_pairs": 4
+            },
+            "R/11": {
+              "baseline": 6.5,
+              "candidate": 3.0,
+              "candidate_minus_baseline": -3.5,
+              "complete_pairs": 3
+            },
+            "R02": {
+              "baseline": 6.25,
+              "candidate": 2.25,
+              "candidate_minus_baseline": -4.0,
+              "complete_pairs": 2
+            },
+            "R23": {
+              "baseline": 7.0,
+              "candidate": 2.0,
+              "candidate_minus_baseline": -5.0,
+              "complete_pairs": 5
+            },
+            "Ring-E": {
+              "baseline": 6.833333333333333,
+              "candidate": 2.8333333333333335,
+              "candidate_minus_baseline": -3.9999999999999996,
+              "complete_pairs": 6
+            },
+            "М12": {
+              "baseline": 6.75,
+              "candidate": 2.25,
+              "candidate_minus_baseline": -4.5,
+              "complete_pairs": 4
+            }
+          },
+          "metric": "mae",
+          "measurement_unit": "minutes",
+          "alpha": 0.05,
+          "contrast": "mean with equal group weights across eligible route groups of mae(trial_eta) minus mae(current_eta)",
+          "metric_preference": "lower",
+          "profile": {
+            "rows": 177,
+            "columns": {
+              "route": {
+                "missing": 0,
+                "distinct": 9,
+                "kind": "text"
+              },
+              "trip": {
+                "missing": 0,
+                "distinct": 81,
+                "kind": "numeric"
+              },
+              "actual_minutes": {
+                "missing": 1,
+                "distinct": 49,
+                "kind": "numeric"
+              },
+              "current_eta": {
+                "missing": 1,
+                "distinct": 65,
+                "kind": "numeric"
+              },
+              "trial_eta": {
+                "missing": 0,
+                "distinct": 117,
+                "kind": "numeric"
+              }
+            },
+            "complete_pairs": 175,
+            "excluded_incomplete": 2,
+            "groups": {
+              "R02": {
+                "n": 2
+              },
+              "R/11": {
+                "n": 3
+              },
+              "М12": {
+                "n": 4
+              },
+              "R 19": {
+                "n": 4
+              },
+              "R23": {
+                "n": 5
+              },
+              "Ring-E": {
+                "n": 6
+              },
+              "Night x": {
+                "n": 7
+              },
+              "Central 1": {
+                "n": 64
+              },
+              "Central 2": {
+                "n": 80
+              }
+            }
+          },
+          "sensitivity": {
+            "mae/by_rows": {
+              "groups": [
+                "Central 1",
+                "Central 2",
+                "Night x",
+                "R 19",
+                "R/11",
+                "R02",
+                "R23",
+                "Ring-E",
+                "М12"
+              ],
+              "effect": 1.96
+            }
+          },
+          "excluded_groups": [],
+          "statistical_facts": {
+            "test_rejects_h0": false,
+            "interval_contains_zero": false,
+            "effect": -2.444444444444444,
+            "measurement_unit": "minutes"
+          }
+        },
+        "recommendations": {
+          "replicate": {
+            "group": null,
+            "action": "Повторить парное сравнение с тем же критерием на новых площадках."
+          },
+          "sample_small_group": {
+            "group": "R02",
+            "action": "Набрать новые размеченные наблюдения на площадке R02 и повторить парное сравнение с тем же критерием."
+          },
+          "investigate_regression": {
+            "group": "Central 2",
+            "action": "На площадке Central 2 провести слепую перепроверку разметки и сравнить ошибки по условиям работы. Затем повторить расчёт на новых наблюдениях."
+          },
+          "audit_missingness": {
+            "group": null,
+            "action": "Изучить причины неполных пар, восстановить недостающую разметку при возможности и сравнить результаты на исходных полных и дополненных наблюдениях."
+          }
+        },
+        "limitations": {
+          "few_groups": "Число парных групп ограничивает точность и переносимость оценки.",
+          "group_dependence": "Общие для площадок условия могут нарушать допущение о независимости парных групп.",
+          "incomplete_pairs": "Вывод относится к полным парам наблюдений. Пропуски могут влиять на оценку, если они систематичны."
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1451,
+        "completion_tokens": 27,
+        "total_tokens": 1478,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "output_text": "{\n  \"recommendation_id\": \"sample_small_group\",\n  \"limitation_id\": \"few_groups\"\n}",
+      "contract_errors": [],
+      "seconds": 3.0994324479979696
+    }
+  ],
+  "checks": {
+    "plan_feasible": true,
+    "code": true,
+    "replay": true,
+    "interpretation": true
+  },
+  "success": true,
+  "status": "completed",
+  "data_sha256": "b5add9ecbacaa59dfee92f6bd79f0c1415da2cc59f24159f2dda65586e2617c5",
+  "brief_sha256": "6fc503b957eb548946ac3f879502740920889423cd692fa56c10720936163b59",
+  "columns": {
+    "group": "route",
+    "truth": "actual_minutes",
+    "baseline": "current_eta",
+    "candidate": "trial_eta"
+  },
+  "initial_objective": {
+    "passage_id": "2",
+    "primary_evidence": "Найдите среднюю абсолютную ошибку каждого прогноза внутри маршрута и сравните средние по маршрутам с одинаковым весом.",
+    "criterion": "equal_group_weight",
+    "group_weight": "equal"
+  },
+  "initial_plan": {
+    "question": "Does the trial ETA reduce the mean absolute error compared to the current ETA when each route is given equal weight?",
+    "metric": "mae",
+    "group_weight": "equal",
+    "rationale": "The objective requires comparing the mean absolute error of the candidate versus the baseline with equal weight assigned to each route group.",
+    "ambiguity": "None",
+    "limitation": "Two rows with missing values are excluded from the analysis.",
+    "research_objective": {
+      "passage_id": "2",
+      "primary_evidence": "Найдите среднюю абсолютную ошибку каждого прогноза внутри маршрута и сравните средние по маршрутам с одинаковым весом.",
+      "criterion": "equal_group_weight",
+      "group_weight": "equal"
+    }
+  },
+  "research_objective": {
+    "passage_id": "2",
+    "primary_evidence": "Найдите среднюю абсолютную ошибку каждого прогноза внутри маршрута и сравните средние по маршрутам с одинаковым весом.",
+    "criterion": "equal_group_weight",
+    "group_weight": "equal"
+  },
+  "mechanisms": {
+    "plan_review": false,
+    "methodologist_to_engineer": "plan_and_brief"
+  },
+  "executions": [
+    {
+      "seconds": 0.020716787003038917,
+      "rss": 12009472
+    }
+  ],
+  "execution": "worker",
+  "seconds": 34.36069969700475,
+  "tokens": 3361
+}
